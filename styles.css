@@ -172,6 +172,7 @@ h1 em span, .contact-inner h2 span { color: var(--copper); }
 .copy-status { color: #f5c3a7; font-size: 13px; }
 .contact-profiles { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; padding: 0; list-style: none; }
 .contact-profiles a { display: inline-flex; gap: 5px; align-items: center; min-height: 36px; color: #e4e1d3; font-size: 14px; }
+.discord-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #e4e1d3; font-size: 14px; }
 .contact-profiles .icon { width: 14px; height: 14px; }
 .contact-profiles a:hover { color: #f3ac86; }
 .contact-mark { width: clamp(62px, 8.5vw, 130px); height: auto; filter: brightness(1.5); }

@@ -123,21 +123,24 @@ $('.form-nav').addEventListener('keydown', event => {
   }
 });
 
-const email = $('#contact-email');
-let copyTimer;
-$('#copy-email').addEventListener('click', async () => {
-  clearTimeout(copyTimer);
-  const status = $('#copy-status');
-  try {
-    await navigator.clipboard.writeText(email.href.slice(7));
-    status.textContent = 'Correo copiado';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(email);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent = 'Correo seleccionado para copiar';
-  }
-  copyTimer = setTimeout(() => { status.textContent = ''; }, 3200);
-});
+function bindCopy(button, source, status, success, fallback) {
+  let timer;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(source.textContent.trim());
+      status.textContent = success;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = fallback;
+    }
+    timer = setTimeout(() => { status.textContent = ''; }, 3200);
+  });
+}
+
+bindCopy($('#copy-email'), $('#contact-email'), $('#copy-status'), 'Correo copiado', 'Correo seleccionado para copiar');
+bindCopy($('#copy-discord'), $('#discord-user'), $('#discord-status'), 'Usuario copiado', 'Usuario seleccionado para copiar');
