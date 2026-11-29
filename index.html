@@ -53,7 +53,7 @@
   <main id="contenido">
     <section class="hero wrap" aria-labelledby="hero-name">
       <div class="hero-copy">
-        <p class="kicker mono"><span class="live-dot" aria-hidden="true"></span>Santiago, Chile</p>
+        <p class="kicker mono"><span class="live-dot" aria-hidden="true"></span>Informática y Telecomunicaciones · UDP · Santiago</p>
         <h1 id="hero-name">Matías<br>Vigneau</h1>
         <p class="hero-intro">Desarrollo software, estudio redes y resuelvo problemas con sistemas y computadores de verdad.</p>
         <div class="hero-actions">
@@ -88,6 +88,24 @@
           <h2 id="projects-title">Proyectos <span class="section-count mono">03</span></h2>
           <p class="section-lead">Tres trabajos que se pueden abrir, verificar o ver en funcionamiento.</p>
         </div>
+
+        <nav class="project-index" aria-label="Índice de proyectos">
+          <a class="index-item" href="#proyecto-teclea">
+            <span class="index-num mono">01</span>
+            <span class="index-copy"><strong>Teclea.io</strong><span>Web y duelos 1v1</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+          <a class="index-item" href="#proyecto-dns">
+            <span class="index-num mono">02</span>
+            <span class="index-copy"><strong>DNS protector</strong><span>Práctica en redes</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+          <a class="index-item" href="#proyecto-orsay">
+            <span class="index-num mono">03</span>
+            <span class="index-copy"><strong>Samsung Orsay</strong><span>Jellyfin en red local</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+        </nav>
 
         <div class="showcase-stack">
           <!-- 01 · TECLEA.IO -->
@@ -150,7 +168,7 @@
                 <p class="showcase-summary">Medí cómo nueve servicios DNS filtran un mismo conjunto de 548 dominios para evaluar control parental sin bloquear sitios educativos.</p>
               </div>
               <div class="showcase-actions">
-                <a class="pill" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Ver estudio en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+                <a class="pill" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Ver estudio y código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
               </div>
             </header>
 
@@ -276,8 +294,12 @@
         <h2 id="about-title">Sobre mí</h2>
         <p class="about-intro">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales, en Santiago. Me muevo entre el software, las redes y los computadores de verdad: me importa entender cómo funciona un sistema completo y dejarlo andando bien.</p>
 
-        <figure class="court-figure">
-          <svg class="court-svg" viewBox="0 0 440 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración editorial de media cancha de básquetbol en rojo con el arco de tres puntos, trayectoria de tiro, balón y aro">
+        <figure class="court-figure" aria-labelledby="court-caption">
+          <figcaption class="court-lead" id="court-caption">
+            Me gusta el básquet, así que armé esta media cancha interactiva: elige un punto o toca la cancha para lanzar al aro.
+          </figcaption>
+
+          <svg class="court-svg" id="court-svg" viewBox="0 0 440 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Media cancha de básquetbol interactiva en rojo con arco de tres puntos, trayectoria de tiro, balón y aro">
             <rect x="8" y="8" width="424" height="260" rx="8" fill="#fbf9f6" stroke="#d9d3cb" stroke-width="1.5"/>
             <g stroke="#efebe5" stroke-width="1">
               <line x1="68" y1="9" x2="68" y2="267"/><line x1="128" y1="9" x2="128" y2="267"/>
@@ -298,13 +320,17 @@
             <path d="M 196 36 A 24 24 0 0 0 244 36" fill="none" stroke="#c92228" stroke-width="1.5" stroke-opacity="0.52"/>
             <line x1="220" y1="8" x2="220" y2="24" stroke="#57534e" stroke-width="2.5"/>
             <line x1="190" y1="24" x2="250" y2="24" stroke="#151413" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="364" cy="208" r="4.5" fill="none" stroke="#c92228" stroke-width="2"/>
-            <circle cx="364" cy="208" r="1.8" fill="#c92228"/>
-            <path d="M 364 208 Q 340 84 226 42" fill="none" stroke="#151413" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.68"/>
+
+            <circle id="shot-origin-ring" cx="364" cy="208" r="5" fill="none" stroke="#c92228" stroke-width="2"/>
+            <circle id="shot-origin-dot" cx="364" cy="208" r="2" fill="#c92228"/>
+            <path id="shot-arc" d="M 364 208 Q 324 84 220 39" fill="none" stroke="#151413" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" opacity="0.68"/>
+
+            <circle id="hoop-pulse" class="hoop-pulse" cx="220" cy="39" r="12" fill="none" stroke="#c92228" stroke-width="2.4"/>
             <circle cx="220" cy="39" r="11.5" fill="#ffffff" stroke="#c92228" stroke-width="3.2"/>
             <circle cx="220" cy="39" r="6.5" fill="none" stroke="#c92228" stroke-width="1" stroke-dasharray="2.5 2.5" opacity="0.65"/>
             <line x1="220" y1="24" x2="220" y2="28" stroke="#c92228" stroke-width="2.8"/>
-            <g transform="translate(324 113) rotate(-18)">
+
+            <g id="court-ball" transform="translate(324 113) rotate(-18)">
               <circle cx="0" cy="0" r="17" fill="#c92228" stroke="#151413" stroke-width="1.6"/>
               <line x1="-16.5" y1="0" x2="16.5" y2="0" stroke="#151413" stroke-width="1.45"/>
               <line x1="0" y1="-16.5" x2="0" y2="16.5" stroke="#151413" stroke-width="1.45"/>
@@ -313,6 +339,12 @@
               <path d="M -9 -8 A 12 12 0 0 1 -2 -12" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
             </g>
           </svg>
+
+          <div class="court-controls">
+            <div class="court-spots" id="court-spots" role="group" aria-label="Posiciones de tiro"></div>
+            <button type="button" class="court-shoot-btn" id="court-shoot">Lanzar tiro</button>
+          </div>
+          <p class="court-status mono" id="court-status" aria-live="polite">Ala · 3 pts · 7,2 m al aro</p>
         </figure>
       </div>
 

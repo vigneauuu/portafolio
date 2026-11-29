@@ -11,6 +11,17 @@ export const TYPING_LINES = [
   'teclear con ritmo en español y con tildes'
 ];
 
+export const KB_ROWS = [
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ñ'],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm'],
+  [' ']
+];
+
+export const STRIP_ACCENT = {
+  'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u'
+};
+
 // Finger guidance map for ISO Spanish home-row teaching (mirrors Teclea.io)
 export const FINGER_MAP = {
   'q': 'Meñique izq.', 'a': 'Meñique izq.', 'z': 'Meñique izq.', 'á': 'Meñique izq.',
@@ -120,3 +131,22 @@ export const ORSAY_VIEWS = {
     alt: 'Imagen referencial del mismo televisor mostrando el selector de idioma de audio en español o inglés y el menú de subtítulos activos.'
   }
 };
+
+// Interactive half-court geometry (SVG viewBox 440 x 276)
+export const COURT_GEOMETRY = {
+  hoopX: 220,
+  hoopY: 39,
+  arcCenterX: 220,
+  arcCenterY: 42,
+  threePtRadius: 176,
+  cornerLeftX: 46,
+  cornerRightX: 394,
+  cornerEndY: 66
+};
+
+export const COURT_SPOTS = [
+  { id: 'ala', label: 'Ala', x: 364, y: 208 },
+  { id: 'esquina', label: 'Esquina', x: 412, y: 54 },
+  { id: 'frontal', label: 'Frontal', x: 220, y: 236 },
+  { id: 'libre', label: 'Tiro libre', x: 220, y: 130 }
+];
