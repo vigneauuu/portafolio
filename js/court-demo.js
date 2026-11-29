@@ -379,17 +379,35 @@ export function initCourtDemo(cfg) {
     }
     ctx.stroke();
 
-    // Parquet floor strip
-    ctx.fillStyle = '#f3eee7';
+    // Warm hardwood maple parquet floor strip
+    ctx.fillStyle = '#efe3cf';
     ctx.fillRect(0, floorY, W, H - floorY);
 
+    // Subtle hardwood plank grain lines
+    ctx.strokeStyle = 'rgba(138, 102, 56, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let y = floorY + 9; y < H; y += 9) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+    }
+    for (let x = 28; x < W; x += 56) {
+      ctx.moveTo(x, floorY);
+      ctx.lineTo(x, floorY + 9);
+      ctx.moveTo(x + 28, floorY + 9);
+      ctx.lineTo(x + 28, floorY + 18);
+      ctx.moveTo(x + 12, floorY + 18);
+      ctx.lineTo(x + 12, floorY + 27);
+    }
+    ctx.stroke();
+
     // Paint zone highlight on floor
-    ctx.fillStyle = '#fdeced';
+    ctx.fillStyle = 'rgba(201, 34, 40, 0.13)';
     ctx.fillRect(freeThrowX, floorY, W - freeThrowX, H - floorY);
 
     // Floor baseline
-    ctx.strokeStyle = '#c8c1b8';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#b99f7c';
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(0, floorY);
     ctx.lineTo(W, floorY);

@@ -15,6 +15,7 @@ import { initTypingDemo } from './js/typing-demo.js';
 import { initDnsExplorer } from './js/dns-explorer.js';
 import { initOrsayViewer } from './js/orsay-viewer.js';
 import { initCourtDemo } from './js/court-demo.js';
+import { initScrollThemes } from './js/scroll-themes.js';
 
 initParticlesUI(PARTICLE_FORMS);
 initTypingDemo({
@@ -26,6 +27,7 @@ initTypingDemo({
 initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
 initOrsayViewer(ORSAY_VIEWS);
 initCourtDemo(COURT_CONFIG);
+initScrollThemes();
 
 bindCopy($('#copy-email'), $('#contact-email'), $('#copy-status'), 'Correo copiado', 'Correo seleccionado para copiar');
 bindCopy($('#copy-discord'), $('#discord-user'), $('#discord-status'), 'Usuario copiado', 'Usuario seleccionado para copiar');

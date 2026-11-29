@@ -14,7 +14,7 @@ Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abr
 - `app.js`: punto de entrada que conecta los módulos de interacción y los botones de copiado.
 - `data.js`: única fuente de datos para formas de partículas, frases y mapa del teclado de Teclea.io, benchmark público de `vigneauuu/Practica_DNS_VPN` (`benchmark-pdns-2026-11-26.json`), vistas de Orsay y parámetros de física de la cancha.
 - `molecules.js`: motor de partículas interactivo sobre `requestAnimationFrame` con integración por tiempo transcurrido, respuesta inmediata al puntero y toque, pausa fuera de pantalla y respeto a `prefers-reduced-motion`.
-- `js/`: módulos pequeños por responsabilidad (`dom.js`, `particles-ui.js`, `typing-demo.js`, `dns-explorer.js`, `orsay-viewer.js`, `court-demo.js`).
+- `js/`: módulos pequeños por responsabilidad (`dom.js`, `particles-ui.js`, `typing-demo.js`, `dns-explorer.js`, `orsay-viewer.js`, `court-demo.js`, `scroll-themes.js`).
 - `favicon.svg`: letra tipográfica `V` limpia para la pestaña del navegador.
 - `assets/`: captura real de Teclea.io, composiciones referenciales del televisor Samsung Orsay y tipografías locales (`Space Grotesk`, `IBM Plex Sans`, `IBM Plex Mono`).
 - `vistas/`: capturas públicas de escritorio (`escritorio.webp`), móvil (`celular.webp`) y tarjeta social (`portada.jpg`).

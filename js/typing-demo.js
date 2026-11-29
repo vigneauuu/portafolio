@@ -7,6 +7,7 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
   const accEl = $('#typing-acc');
   const fingerEl = $('#typing-finger');
   const statusEl = $('#typing-status');
+  const progressEl = $('#typing-progress');
   const keyboardEl = $('#mini-keyboard');
   const resetBtn = $('#typing-reset');
   const nextBtn = $('#typing-next');
@@ -62,6 +63,10 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
 
     const done = typed.length >= target.length;
     const nextChar = target[typed.length];
+    if (progressEl) {
+      const pct = target.length ? Math.round((typed.length / target.length) * 100) : 0;
+      progressEl.style.width = `${pct}%`;
+    }
     if (fingerEl) fingerEl.textContent = done ? 'Completado' : fingerFor(nextChar);
     highlightKey(done ? '' : nextChar);
 

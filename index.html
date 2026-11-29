@@ -41,7 +41,10 @@
 
   <header class="site-header" id="inicio">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#inicio" aria-label="Vigneau, inicio">Vigneau</a>
+      <div class="brand-cluster">
+        <a class="wordmark" href="#inicio" aria-label="Vigneau, inicio">Vigneau</a>
+        <span class="world-pill mono" id="world-pill" hidden aria-hidden="true"></span>
+      </div>
       <nav class="site-nav" aria-label="Principal">
         <a href="#proyectos">Proyectos</a>
         <a href="#sobre-mi">Sobre mí</a>
@@ -51,7 +54,7 @@
   </header>
 
   <main id="contenido">
-    <section class="hero wrap" aria-labelledby="hero-name">
+    <section class="hero wrap" data-world="hero" aria-labelledby="hero-name">
       <div class="hero-copy">
         <p class="kicker mono"><span class="live-dot" aria-hidden="true"></span>Informática y Telecomunicaciones · UDP · Santiago</p>
         <h1 id="hero-name">Matías<br>Vigneau</h1>
@@ -83,224 +86,257 @@
     </section>
 
     <section class="projects-section" id="proyectos" aria-labelledby="projects-title">
-      <div class="wrap">
+      <div class="projects-intro wrap">
         <div class="section-head">
           <h2 id="projects-title">Proyectos <span class="section-count mono">03</span></h2>
           <p class="section-lead">Tres trabajos que se pueden abrir, verificar o ver en funcionamiento.</p>
         </div>
 
         <nav class="project-index" aria-label="Índice de proyectos">
-          <a class="index-item" href="#proyecto-teclea">
+          <a class="index-item index-teclea" href="#proyecto-teclea">
+            <span class="index-swatch" aria-hidden="true"></span>
             <span class="index-num mono">01</span>
-            <span class="index-copy"><strong>Teclea.io</strong><span>Web y duelos 1v1</span></span>
+            <span class="index-copy"><strong>Teclea.io</strong><span>Teclado y duelos 1v1</span></span>
             <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
           </a>
-          <a class="index-item" href="#proyecto-dns">
+          <a class="index-item index-dns" href="#proyecto-dns">
+            <span class="index-swatch" aria-hidden="true"></span>
             <span class="index-num mono">02</span>
-            <span class="index-copy"><strong>DNS protector</strong><span>Práctica en redes</span></span>
+            <span class="index-copy"><strong>DNS protector</strong><span>Laboratorio de redes</span></span>
             <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
           </a>
-          <a class="index-item" href="#proyecto-orsay">
+          <a class="index-item index-orsay" href="#proyecto-orsay">
+            <span class="index-swatch" aria-hidden="true"></span>
             <span class="index-num mono">03</span>
-            <span class="index-copy"><strong>Samsung Orsay</strong><span>Jellyfin en red local</span></span>
+            <span class="index-copy"><strong>Samsung Orsay</strong><span>Cine en red local</span></span>
             <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
           </a>
         </nav>
+      </div>
 
-        <div class="showcase-stack">
-          <!-- 01 · TECLEA.IO (Taller de mecanografía) -->
-          <article class="showcase showcase-theme-teclea" id="proyecto-teclea" aria-labelledby="title-teclea">
-            <header class="showcase-head">
-              <div class="showcase-meta">
-                <div class="theme-kicker-row">
-                  <span class="showcase-index mono">01 · Mecanografía web</span>
-                  <span class="keycap-deco mono" aria-hidden="true"><kbd class="deco-cap anchor">f</kbd><kbd class="deco-cap anchor">j</kbd><kbd class="deco-cap">ñ</kbd></span>
-                </div>
-                <h3 id="title-teclea">Teclea.io</h3>
-                <p class="showcase-summary">Escuela de mecanografía en español con manos vectoriales sobre tu teclado físico y duelos 1v1 en vivo.</p>
+      <!-- 01 · MUNDO TECLEA.IO (Bosque grafito + fósforo lima + teclado físico) -->
+      <article class="project-band band-teclea" id="proyecto-teclea" data-world="teclea" aria-labelledby="title-teclea">
+        <div class="band-rail teclea-rail mono" aria-hidden="true">
+          <div class="wrap band-rail-inner">
+            <span class="rail-live"><i class="rail-dot"></i>FILA GUÍA · ISO ESPAÑOL · 18 CLASES · DUELOS 1V1</span>
+            <span class="rail-meta">teclea-io.vercel.app</span>
+          </div>
+        </div>
+
+        <div class="wrap band-inner">
+          <header class="showcase-head">
+            <div class="showcase-meta">
+              <div class="theme-kicker-row">
+                <span class="showcase-index mono">01 · Mecanografía web</span>
+                <span class="keycap-deco mono" aria-hidden="true"><kbd class="deco-cap anchor">f</kbd><kbd class="deco-cap anchor">j</kbd><kbd class="deco-cap">ñ</kbd></span>
               </div>
-              <div class="showcase-actions">
-                <a class="pill primary" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir demo <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-                <span class="quiet-note mono">Código privado</span>
-              </div>
-            </header>
+              <h3 id="title-teclea">Teclea.io<span class="typing-caret" aria-hidden="true"></span></h3>
+              <p class="showcase-summary">Escuela de mecanografía en español con manos vectoriales sobre tu teclado físico y duelos 1v1 en vivo.</p>
+            </div>
+            <div class="showcase-actions">
+              <a class="pill primary" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir demo <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <span class="quiet-note mono">Código privado</span>
+            </div>
+          </header>
 
-            <div class="showcase-body showcase-teclea">
-              <figure class="device-frame app-frame">
-                <img src="./assets/teclea-clase.webp" width="1280" height="906" alt="Captura real de Teclea.io en la clase 1 de mecanografía, con el texto en curso, métricas en vivo y manos vectoriales indicando el dedo derecho sobre la tecla J en teclado español latinoamericano." decoding="async">
-                <figcaption class="frame-caption">
-                  <span>Captura real · Clase 1 de 18 con manos vectoriales en teclado ISO español</span>
-                  <span class="mono">teclea-io.vercel.app</span>
-                </figcaption>
-              </figure>
+          <div class="showcase-body showcase-teclea">
+            <figure class="device-frame app-frame">
+              <img src="./assets/teclea-clase.webp" width="1280" height="906" alt="Captura real de Teclea.io en la clase 1 de mecanografía, con el texto en curso, métricas en vivo y manos vectoriales indicando el dedo derecho sobre la tecla J en teclado español latinoamericano." decoding="async">
+              <figcaption class="frame-caption">
+                <span>Captura real · Clase 1 de 18 con manos vectoriales en teclado ISO español</span>
+                <span class="mono">teclea-io.vercel.app</span>
+              </figcaption>
+            </figure>
 
-              <div class="demo-panel typing-bench" id="typing-bench">
-                <div class="demo-head">
-                  <span class="mono demo-tag">Prueba una línea</span>
-                  <div class="typing-stats mono" aria-live="off">
-                    <span><strong id="typing-wpm">0</strong> ppm</span>
-                    <span><strong id="typing-acc">100%</strong></span>
-                    <span class="finger-pill" id="typing-finger">Meñique izq.</span>
-                  </div>
+            <div class="demo-panel typing-bench" id="typing-bench">
+              <div class="demo-head">
+                <span class="mono demo-tag">Prueba una línea</span>
+                <div class="typing-stats mono" aria-live="off">
+                  <span><strong id="typing-wpm">0</strong> ppm</span>
+                  <span><strong id="typing-acc">100%</strong></span>
+                  <span class="finger-pill" id="typing-finger">Meñique izq.</span>
                 </div>
+              </div>
 
-                <label class="typing-surface" for="typing-input">
-                  <input id="typing-input" class="typing-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe la línea de muestra de Teclea.io">
-                  <div class="typing-line mono" id="typing-line" aria-hidden="true"></div>
-                </label>
+              <label class="typing-surface" for="typing-input">
+                <input id="typing-input" class="typing-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe la línea de muestra de Teclea.io">
+                <div class="typing-line mono" id="typing-line" aria-hidden="true"></div>
+              </label>
 
-                <div class="mini-keyboard" id="mini-keyboard" aria-hidden="true"></div>
+              <div class="typing-progress-track" aria-hidden="true"><span id="typing-progress"></span></div>
 
-                <div class="demo-foot">
-                  <span class="typing-status" id="typing-status" aria-live="polite">18 clases progresivas, test libre y salas 1v1 por código.</span>
-                  <div class="demo-controls">
-                    <button type="button" class="mini-btn" id="typing-next">Otra frase</button>
-                    <button type="button" class="mini-btn icon-only" id="typing-reset" aria-label="Reiniciar línea"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
-                  </div>
+              <div class="mini-keyboard" id="mini-keyboard" aria-hidden="true"></div>
+
+              <div class="demo-foot">
+                <span class="typing-status" id="typing-status" aria-live="polite">18 clases progresivas, test libre y salas 1v1 por código.</span>
+                <div class="demo-controls">
+                  <button type="button" class="mini-btn" id="typing-next">Otra frase</button>
+                  <button type="button" class="mini-btn icon-only" id="typing-reset" aria-label="Reiniciar línea"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
                 </div>
               </div>
             </div>
-          </article>
+          </div>
+        </div>
+      </article>
 
-          <!-- 02 · DNS PROTECTOR (Laboratorio de redes y resolución DNS) -->
-          <article class="showcase showcase-theme-dns" id="proyecto-dns" aria-labelledby="title-dns">
-            <div class="dns-telemetry-bar mono" aria-hidden="true">
-              <span class="telemetry-live"><i class="telemetry-dot"></i>DNS · DoH HTTP/2 · TCP/53 · DoT/853</span>
-              <span class="telemetry-meta">548 dominios · 9 proveedores · 99,99 % RX</span>
-            </div>
-            <header class="showcase-head">
-              <div class="showcase-meta">
+      <!-- 02 · MUNDO DNS PROTECTOR (Laboratorio técnico de papel milimetrado y telemetría) -->
+      <article class="project-band band-dns" id="proyecto-dns" data-world="dns" aria-labelledby="title-dns">
+        <div class="band-rail dns-rail mono" aria-hidden="true">
+          <div class="wrap band-rail-inner">
+            <span class="rail-live"><i class="rail-dot"></i>DNS · DoH HTTP/2 · TCP/53 · DoT/853</span>
+            <span class="rail-meta">548 dominios · 9 proveedores · 99,99 % RX</span>
+          </div>
+        </div>
+
+        <div class="wrap band-inner">
+          <header class="showcase-head">
+            <div class="showcase-meta">
+              <div class="theme-kicker-row">
                 <span class="showcase-index mono">02 · Práctica laboral · Redes</span>
-                <h3 id="title-dns">DNS protector</h3>
-                <p class="showcase-summary">Medí cómo nueve servicios DNS filtran un mismo conjunto de 548 dominios para evaluar control parental sin bloquear sitios educativos.</p>
+                <span class="dns-tag-chip mono" aria-hidden="true">BENCHMARK · REGISTROS A</span>
               </div>
-              <div class="showcase-actions">
-                <a class="pill" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Ver estudio y código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <h3 id="title-dns">DNS protector</h3>
+              <p class="showcase-summary">Medí cómo nueve servicios DNS filtran un mismo conjunto de 548 dominios para evaluar control parental sin bloquear sitios educativos.</p>
+            </div>
+            <div class="showcase-actions">
+              <a class="pill" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Ver estudio y código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
+          </header>
+
+          <div class="showcase-body showcase-dns">
+            <div class="fact-strip">
+              <div class="fact fact-accent">
+                <span class="fact-code mono" aria-hidden="true">RX · DoH HTTP/2</span>
+                <strong class="mono">43.840</strong>
+                <span>consultas medidas en 20 perfiles</span>
               </div>
-            </header>
-
-            <div class="showcase-body showcase-dns">
-              <div class="fact-strip">
-                <div class="fact">
-                  <strong class="mono">43.840</strong>
-                  <span>consultas DoH HTTP/2 en 20 perfiles</span>
-                </div>
-                <div class="fact">
-                  <strong class="mono">0 / 166</strong>
-                  <span>falsos positivos en universidades</span>
-                </div>
-                <div class="fact">
-                  <strong class="mono">100 %</strong>
-                  <span>paridad entre TCP/53, DoH y DoT</span>
-                </div>
+              <div class="fact">
+                <span class="fact-code mono" aria-hidden="true">FP · CRUCH / IPEDS</span>
+                <strong class="mono">0 / 166</strong>
+                <span>falsos positivos en universidades</span>
               </div>
-
-              <div class="dns-explorer" id="dns-explorer">
-                <div class="dns-compare-bar">
-                  <div class="dns-picker">
-                    <label class="mono" for="dns-select-a">Perfil A</label>
-                    <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
-                    <span class="dns-signal mono" id="dns-signal-a"></span>
-                  </div>
-                  <span class="dns-vs mono" aria-hidden="true">vs</span>
-                  <div class="dns-picker">
-                    <label class="mono" for="dns-select-b">Perfil B</label>
-                    <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
-                    <span class="dns-signal mono" id="dns-signal-b"></span>
-                  </div>
-                </div>
-
-                <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
-
-                <div class="dns-matrix-wrap">
-                  <div class="dns-matrix-head">
-                    <span class="mono">Proporción bloqueada en registros A · 9 proveedores</span>
-                    <span class="mono dns-matrix-note">Clic en una fila para comparar</span>
-                  </div>
-                  <div class="dns-table-scroll">
-                    <table class="dns-matrix" id="dns-matrix">
-                      <caption class="sr-only">Proporción de dominios bloqueados por nueve perfiles DNS en seis categorías del benchmark público.</caption>
-                      <thead>
-                        <tr id="dns-matrix-cols"></tr>
-                      </thead>
-                      <tbody id="dns-matrix-body"></tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <p class="frame-caption dns-source">
-                  <span>Resultado real · sin documentación privada ni datos personales</span>
-                  <span class="mono">vigneauuu/Practica_DNS_VPN · benchmark-pdns-2026-11-26.json</span>
-                </p>
+              <div class="fact">
+                <span class="fact-code mono" aria-hidden="true">TCP/53 · DoH · DoT</span>
+                <strong class="mono">100 %</strong>
+                <span>paridad entre los tres protocolos</span>
               </div>
             </div>
-          </article>
 
-          <!-- 03 · SAMSUNG ORSAY + JELLYFIN (Sala de cine en casa) -->
-          <article class="showcase showcase-theme-orsay" id="proyecto-orsay" aria-labelledby="title-orsay">
-            <div class="cinema-rail" aria-hidden="true">
-              <span class="cinema-tag mono"><i></i>CINE EN RED LOCAL · 1080P · AUDIO Y SUBTÍTULOS</span>
-              <span class="cinema-format mono">H.264 · AAC · SRT</span>
-            </div>
-            <header class="showcase-head">
-              <div class="showcase-meta">
-                <span class="showcase-index mono">03 · Proyecto personal en uso</span>
-                <h3 id="title-orsay">Jellyfin en Samsung Orsay</h3>
-                <p class="showcase-summary">Volví a usar un televisor Samsung antiguo para ver mi biblioteca de películas y series con audio y subtítulos desde mi PC por red local.</p>
-              </div>
-              <div class="showcase-actions">
-                <span class="quiet-note mono">Uso doméstico · solo red local</span>
-              </div>
-            </header>
-
-            <div class="showcase-body showcase-orsay">
-              <figure class="device-frame tv-frame">
-                <div class="tv-viewport">
-                  <img id="orsay-image" src="./assets/orsay-catalogo.webp" width="1200" height="750" alt="Imagen referencial de un televisor Samsung de pantalla plana mostrando el catálogo de Jellyfin adaptado a Orsay con cinco películas de ejemplo y guía del control remoto." decoding="async">
+            <div class="dns-explorer" id="dns-explorer">
+              <div class="dns-compare-bar">
+                <div class="dns-picker">
+                  <label class="mono" for="dns-select-a">Perfil A</label>
+                  <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
+                  <span class="dns-signal mono" id="dns-signal-a"></span>
                 </div>
-                <figcaption class="tv-bar">
+                <span class="dns-vs mono" aria-hidden="true">vs</span>
+                <div class="dns-picker">
+                  <label class="mono" for="dns-select-b">Perfil B</label>
+                  <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
+                  <span class="dns-signal mono" id="dns-signal-b"></span>
+                </div>
+              </div>
+
+              <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
+
+              <div class="dns-matrix-wrap">
+                <div class="dns-matrix-head">
+                  <span class="mono">Proporción bloqueada en registros A · 9 proveedores</span>
+                  <span class="mono dns-matrix-note">Clic en una fila para comparar</span>
+                </div>
+                <div class="dns-table-scroll">
+                  <table class="dns-matrix" id="dns-matrix">
+                    <caption class="sr-only">Proporción de dominios bloqueados por nueve perfiles DNS en seis categorías del benchmark público.</caption>
+                    <thead>
+                      <tr id="dns-matrix-cols"></tr>
+                    </thead>
+                    <tbody id="dns-matrix-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <p class="frame-caption dns-source">
+                <span>Resultado real · sin documentación privada ni datos personales</span>
+                <span class="mono">vigneauuu/Practica_DNS_VPN · benchmark-pdns-2026-11-26.json</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 · MUNDO SAMSUNG ORSAY + JELLYFIN (Sala oscura de cine en casa + luz trasera TV) -->
+      <article class="project-band band-orsay" id="proyecto-orsay" data-world="orsay" aria-labelledby="title-orsay">
+        <div class="band-rail orsay-rail mono" aria-hidden="true">
+          <div class="wrap band-rail-inner">
+            <span class="rail-live"><i class="rail-dot"></i>SALA EN RED LOCAL · 1080P · AUDIO Y SUBTÍTULOS</span>
+            <span class="rail-meta">H.264 · AAC · SRT</span>
+          </div>
+        </div>
+
+        <div class="wrap band-inner">
+          <header class="showcase-head">
+            <div class="showcase-meta">
+              <span class="showcase-index mono">03 · Proyecto personal en uso</span>
+              <h3 id="title-orsay">Jellyfin en Samsung Orsay</h3>
+              <p class="showcase-summary">Volví a usar un televisor Samsung antiguo para ver mi biblioteca de películas y series con audio y subtítulos desde mi PC por red local.</p>
+            </div>
+            <div class="showcase-actions">
+              <span class="quiet-note mono">Uso doméstico · solo red local</span>
+            </div>
+          </header>
+
+          <div class="showcase-body showcase-orsay">
+            <figure class="device-frame tv-frame">
+              <div class="tv-viewport">
+                <img id="orsay-image" src="./assets/orsay-catalogo.webp" width="1200" height="750" alt="Imagen referencial de un televisor Samsung de pantalla plana mostrando el catálogo de Jellyfin adaptado a Orsay con cinco películas de ejemplo y guía del control remoto." decoding="async">
+              </div>
+              <figcaption class="tv-bar">
+                <div class="remote-cluster">
                   <div class="remote-switch" role="group" aria-label="Vista de pantalla Orsay">
                     <button type="button" class="remote-btn" data-orsay="catalogo" aria-pressed="true">Catálogo</button>
                     <button type="button" class="remote-btn" data-orsay="idioma" aria-pressed="false">Audio y subtítulos</button>
                   </div>
-                  <span class="ref-caption">Imagen referencial · interfaz Orsay con biblioteca de ejemplo</span>
-                </figcaption>
-              </figure>
+                  <span class="remote-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <span class="ref-caption">Imagen referencial · interfaz Orsay con biblioteca de ejemplo</span>
+              </figcaption>
+            </figure>
 
-              <div class="hardware-notes">
-                <p class="hardware-story">Rehice la interfaz del cliente para un motor antiguo de 1920×1080 fijo (sin flexbox ni fuentes externas), preparé pistas de audio y subtítulos compatibles con FFmpeg y dejé Jellyfin como servicio de usuario en Linux.</p>
-                <ol class="lan-flow mono" aria-label="Recorrido en red local">
-                  <li>
-                    <span class="node-label">01 · PC Linux</span>
-                    <strong>Jellyfin + FFmpeg</strong>
-                  </li>
-                  <li class="flow-arrow" aria-hidden="true">→</li>
-                  <li>
-                    <span class="node-label">02 · Red local</span>
-                    <strong>LAN doméstica</strong>
-                  </li>
-                  <li class="flow-arrow" aria-hidden="true">→</li>
-                  <li>
-                    <span class="node-label">03 · Televisor</span>
-                    <strong>Cliente Orsay</strong>
-                  </li>
-                </ol>
-              </div>
+            <div class="hardware-notes">
+              <p class="hardware-story">Rehice la interfaz del cliente para un motor antiguo de 1920×1080 fijo (sin flexbox ni fuentes externas), preparé pistas de audio y subtítulos compatibles con FFmpeg y dejé Jellyfin como servicio de usuario en Linux.</p>
+              <ol class="lan-flow mono" aria-label="Recorrido en red local">
+                <li>
+                  <span class="node-label">01 · PC Linux</span>
+                  <strong>Jellyfin + FFmpeg</strong>
+                </li>
+                <li class="flow-arrow" aria-hidden="true">→</li>
+                <li>
+                  <span class="node-label">02 · Red local</span>
+                  <strong>LAN doméstica</strong>
+                </li>
+                <li class="flow-arrow" aria-hidden="true">→</li>
+                <li>
+                  <span class="node-label">03 · Televisor</span>
+                  <strong>Cliente Orsay</strong>
+                </li>
+              </ol>
             </div>
-          </article>
+          </div>
         </div>
+      </article>
 
-        <noscript>
+      <noscript>
+        <div class="wrap">
           <p class="noscript-note">Puedes probar <a href="https://teclea-io.vercel.app">Teclea.io</a> y revisar el estudio de DNS protector en <a href="https://github.com/vigneauuu/Practica_DNS_VPN">GitHub</a>.</p>
-        </noscript>
-      </div>
+        </div>
+      </noscript>
     </section>
 
     <div class="particle-horizon" aria-hidden="true">
       <canvas class="field-canvas" id="horizon-field"></canvas>
     </div>
 
-    <section class="about-section wrap" id="sobre-mi" aria-labelledby="about-title">
+    <section class="about-section wrap" id="sobre-mi" data-world="about" aria-labelledby="about-title">
       <div class="about-lead">
         <h2 id="about-title">Sobre mí</h2>
         <p class="about-intro">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales, en Santiago. Me muevo entre el software, las redes y los computadores de verdad: me importa entender cómo funciona un sistema completo y dejarlo andando bien.</p>
@@ -347,7 +383,7 @@
       </dl>
     </section>
 
-    <section class="contact-section" id="contacto" aria-labelledby="contact-title">
+    <section class="contact-section" id="contacto" data-world="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div class="contact-copy">
           <h2 id="contact-title">¿Conversamos?</h2>
