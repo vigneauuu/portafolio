@@ -5,9 +5,11 @@ export function initOrsayViewer(views) {
   const switcher = $('.remote-switch');
   if (!img || !switcher) return;
 
-  if (views.idioma?.src) {
-    const preload = new Image();
-    preload.src = views.idioma.src;
+  for (const key of Object.keys(views)) {
+    if (key !== 'catalogo' && views[key]?.src) {
+      const preload = new Image();
+      preload.src = views[key].src;
+    }
   }
 
   switcher.addEventListener('click', event => {

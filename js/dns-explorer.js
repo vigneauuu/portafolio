@@ -86,6 +86,17 @@ export function initDnsExplorer({ categories, profiles }) {
       nextSwapSlot = 'b';
     }
     render();
+    if (window.innerWidth <= 900) {
+      const compareBar = selectA.closest('.dns-compare-bar');
+      const headerH = document.querySelector('.site-header')?.offsetHeight || 88;
+      if (compareBar) {
+        const top = compareBar.getBoundingClientRect().top;
+        if (top < headerH) {
+          const targetY = Math.max(0, window.scrollY + top - headerH - 8);
+          requestAnimationFrame(() => window.scrollTo({ top: targetY, behavior: 'smooth' }));
+        }
+      }
+    }
   }
 
   selectA.addEventListener('change', () => { profAId = selectA.value; render(); });

@@ -124,11 +124,15 @@ export const DNS_PROFILES = [
 export const ORSAY_VIEWS = {
   catalogo: {
     src: './assets/orsay-catalogo.webp',
-    alt: 'Imagen referencial de un televisor Samsung de pantalla plana mostrando el catálogo de Jellyfin adaptado a Orsay con cinco películas de ejemplo y guía del control remoto.'
+    alt: 'Televisor Samsung mostrando la interfaz de Jellyfin adaptada a Orsay con cinco películas reales de la biblioteca: Interstellar, Evil Dead: En llamas, Rebel Ridge, El robo perfecto 2 y La noche del demonio.'
+  },
+  series: {
+    src: './assets/orsay-series.webp',
+    alt: 'Televisor Samsung mostrando la sección Series de Jellyfin en Orsay con Ozark, Rebelde y el selector directo de capítulos de la temporada 1.'
   },
   idioma: {
     src: './assets/orsay-idioma.webp',
-    alt: 'Imagen referencial del mismo televisor mostrando el selector de idioma de audio en español o inglés y el menú de subtítulos activos.'
+    alt: 'Televisor Samsung mostrando el selector de idioma de audio (Español latino y Original inglés) y subtítulos SRT activos sobre Interstellar.'
   }
 };
 
