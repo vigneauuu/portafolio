@@ -377,6 +377,132 @@ h1 {
   padding: clamp(20px, 3vw, 34px);
   box-shadow: 0 2px 10px rgba(21, 20, 19, 0.035);
 }
+
+/* Bespoke block themes — distinct material character per project */
+/* 01 · Teclea.io: tactile keycap studio */
+.showcase-theme-teclea {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(21, 20, 19, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, #ffffff 0%, #faf8f4 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+.theme-kicker-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 6px;
+}
+.theme-kicker-row .showcase-index { margin-bottom: 0; }
+.keycap-deco {
+  display: inline-flex; gap: 4px;
+}
+.deco-cap {
+  min-width: 21px; height: 21px; padding: 0 5px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 2px 0 var(--rule-strong);
+  font: 500 11px/1 var(--mono);
+  color: var(--ink);
+}
+.deco-cap.anchor { border-bottom: 2px solid var(--red); }
+
+/* 02 · DNS protector: network telemetry lab sheet */
+.showcase-theme-dns {
+  padding-top: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(21, 20, 19, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21, 20, 19, 0.025) 1px, transparent 1px),
+    #ffffff;
+  background-size: 26px 26px;
+}
+.dns-telemetry-bar {
+  margin-inline: calc(clamp(20px, 3vw, 34px) * -1);
+  margin-bottom: clamp(18px, 2.5vw, 26px);
+  padding: 10px clamp(20px, 3vw, 34px);
+  background: #141313;
+  color: #e8e3df;
+  border-bottom: 2px solid var(--red);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 6px 16px;
+  font-size: 11px; letter-spacing: 0.05em;
+}
+.telemetry-live { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.telemetry-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 0 3px rgba(255, 107, 111, 0.22);
+}
+.telemetry-meta { color: #b7b0a9; }
+
+/* 03 · Samsung Orsay + Jellyfin: dark home-cinema screening room */
+.showcase-theme-orsay {
+  padding-top: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 34% 42%, rgba(201, 34, 40, 0.10), transparent 58%),
+    linear-gradient(180deg, #13151a 0%, #0e1014 100%);
+  border-color: #262930;
+  color: #f4f1ed;
+  box-shadow: 0 18px 42px rgba(14, 16, 20, 0.22);
+}
+.cinema-rail {
+  margin-inline: calc(clamp(20px, 3vw, 34px) * -1);
+  margin-bottom: clamp(18px, 2.5vw, 26px);
+  padding: 10px clamp(20px, 3vw, 34px);
+  background: #0a0b0e;
+  border-bottom: 1px dashed rgba(255, 240, 238, 0.16);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 6px 14px;
+  font-size: 10.5px; letter-spacing: 0.08em; color: #b7b3ae;
+}
+.cinema-tag { display: inline-flex; align-items: center; gap: 8px; color: #f2ebe6; }
+.cinema-tag i {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ember);
+}
+.showcase-theme-orsay .showcase-head { border-bottom-color: #252830; }
+.showcase-theme-orsay .showcase-index { color: var(--ember-bright); }
+.showcase-theme-orsay h3 { color: #ffffff; }
+.showcase-theme-orsay .showcase-summary,
+.showcase-theme-orsay .hardware-story { color: #c4c0ba; }
+.showcase-theme-orsay .quiet-note {
+  background: rgba(255, 255, 255, 0.07);
+  color: #d8d4ce;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.showcase-theme-orsay .tv-frame {
+  border-color: #2b303a;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+.showcase-theme-orsay .tv-bar {
+  background: #171a20;
+  border-top-color: #282c36;
+}
+.showcase-theme-orsay .remote-btn {
+  background: #20242c;
+  border-color: #343946;
+  color: #cfc9c2;
+}
+.showcase-theme-orsay .remote-btn:hover { border-color: #6b7280; color: #ffffff; }
+.showcase-theme-orsay .remote-btn[aria-pressed="true"] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+  box-shadow: none;
+}
+.showcase-theme-orsay .ref-caption { color: #a8a49e; }
+.showcase-theme-orsay .lan-flow {
+  background: #171a20;
+  border-color: #282c36;
+}
+.showcase-theme-orsay .lan-flow li:not(.flow-arrow) {
+  background: #111318;
+  border-color: #282c36;
+}
+.showcase-theme-orsay .node-label { color: #a7a39d; }
+.showcase-theme-orsay .lan-flow strong { color: #f6f3ef; }
+.showcase-theme-orsay .flow-arrow { color: var(--ember-bright); }
 .showcase-head {
   display: flex; align-items: flex-end; justify-content: space-between;
   flex-wrap: wrap; gap: 16px 28px;
@@ -711,66 +837,41 @@ h1 {
 }
 .court-figure {
   margin-top: 24px;
-  padding: 14px;
+  padding: 12px 14px 14px;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 12px;
-  max-width: 460px;
+  max-width: 480px;
+}
+.court-top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; margin-bottom: 10px;
 }
 .court-lead {
-  font-size: 13.5px;
-  line-height: 1.45;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.35;
   color: var(--ink);
-  margin-bottom: 10px;
 }
-.court-svg {
-  width: 100%; height: auto; display: block;
-  cursor: pointer;
-  touch-action: pan-y pinch-zoom;
+.court-score {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--red);
+  white-space: nowrap;
+}
+.court-canvas {
+  width: 100%;
+  aspect-ratio: 480 / 280;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  background: #fbf9f6;
+  cursor: grab;
+  touch-action: none;
   user-select: none;
 }
-.hoop-pulse {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.hoop-pulse.swish {
-  animation: hoop-swish .48s ease-out forwards;
-}
-@keyframes hoop-swish {
-  0% { opacity: 0.9; transform: scale(1); }
-  100% { opacity: 0; transform: scale(2.15); }
-}
-.court-controls {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 8px;
-  margin-top: 10px;
-}
-.court-spots {
-  display: flex; flex-wrap: wrap; gap: 5px;
-}
-.court-spot-btn {
-  padding: 5px 10px; border-radius: 999px;
-  border: 1px solid var(--rule-strong); background: var(--bg);
-  font-size: 12px; font-weight: 500; color: var(--muted);
-  transition: border-color .15s, background .15s, color .15s;
-}
-.court-spot-btn:hover { border-color: var(--ink); color: var(--ink); }
-.court-spot-btn[aria-pressed="true"] {
-  border-color: var(--red); background: var(--red-soft); color: var(--red-ink);
-}
-.court-shoot-btn {
-  padding: 6px 13px; border-radius: 999px;
-  border: 1px solid var(--screen); background: var(--screen);
-  font-size: 12.5px; font-weight: 500; color: #faf8f5;
-  transition: background .15s, border-color .15s;
-}
-.court-shoot-btn:hover { background: var(--red); border-color: var(--red); color: #ffffff; }
-.court-status {
-  margin-top: 8px;
-  font-size: 11.5px;
-  color: var(--muted);
-}
+.court-canvas:active { cursor: grabbing; }
+.court-canvas:focus-visible { outline: 2.5px solid var(--red); outline-offset: 3px; }
 .about-facts { border-top: 1px solid var(--rule); }
 .about-facts > div { border-bottom: 1px solid var(--rule); padding: 17px 0; }
 .about-facts dt {
@@ -859,6 +960,8 @@ h1 {
   .form-tabs { gap: 5px; }
   .form-tab { padding: 6px 10px; font-size: 12px; }
   .showcase { padding: 18px 16px; border-radius: 12px; }
+  .showcase-theme-dns, .showcase-theme-orsay { padding-top: 0; }
+  .dns-telemetry-bar, .cinema-rail { margin-inline: -16px; padding-inline: 16px; }
   .project-index { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 20px; }
   .index-item { padding: 10px 13px; }
   .fact-strip { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -886,6 +989,8 @@ h1 {
   .site-nav { gap: 8px; font-size: 12px; }
   .nav-contact { padding: 5px 9px !important; }
   .showcase { padding: 16px 12px; }
+  .showcase-theme-dns, .showcase-theme-orsay { padding-top: 0; }
+  .dns-telemetry-bar, .cinema-rail { margin-inline: -12px; padding-inline: 12px; font-size: 10px; }
   .email-link { font-size: 14.5px; word-break: break-word; }
   .frame-caption { font-size: 12px; }
   .dns-source .mono { overflow-wrap: anywhere; }

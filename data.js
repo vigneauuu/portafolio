@@ -132,21 +132,23 @@ export const ORSAY_VIEWS = {
   }
 };
 
-// Interactive half-court geometry (SVG viewBox 440 x 276)
-export const COURT_GEOMETRY = {
-  hoopX: 220,
-  hoopY: 39,
-  arcCenterX: 220,
-  arcCenterY: 42,
-  threePtRadius: 176,
-  cornerLeftX: 46,
-  cornerRightX: 394,
-  cornerEndY: 66
+// Side-view physics court configuration (logical coordinates 480 x 280)
+export const COURT_CONFIG = {
+  width: 480,
+  height: 280,
+  floorY: 246,
+  ballRadius: 10.5,
+  rimY: 114,
+  rimLeft: 388,
+  rimRight: 430,
+  backboardX: 436,
+  backboardTop: 62,
+  backboardBottom: 136,
+  threePtX: 196,
+  freeThrowX: 286,
+  defaultX: 150,
+  defaultY: 184,
+  gravity: 680,
+  maxPull: 92,
+  maxSpeed: 670
 };
-
-export const COURT_SPOTS = [
-  { id: 'ala', label: 'Ala', x: 364, y: 208 },
-  { id: 'esquina', label: 'Esquina', x: 412, y: 54 },
-  { id: 'frontal', label: 'Frontal', x: 220, y: 236 },
-  { id: 'libre', label: 'Tiro libre', x: 220, y: 130 }
-];

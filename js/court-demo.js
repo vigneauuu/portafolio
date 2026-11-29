@@ -1,189 +1,722 @@
-import { $, escapeHTML } from './dom.js';
+import { $ } from './dom.js';
 
-function clamp(v, min, max) {
-  return Math.max(min, Math.min(max, v));
-}
+const TAU = Math.PI * 2;
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-function quadPoint(p0, p1, p2, t) {
-  const u = 1 - t;
-  return {
-    x: u * u * p0.x + 2 * u * t * p1.x + t * t * p2.x,
-    y: u * u * p0.y + 2 * u * t * p1.y + t * t * p2.y
-  };
-}
+export function initCourtDemo(cfg) {
+  const canvas = $('#court-canvas');
+  const scoreEl = $('#court-score');
+  const noteEl = $('#court-note');
+  if (!canvas) return;
 
-export function initCourtDemo({ geometry, spots }) {
-  const svg = $('#court-svg');
-  const spotsEl = $('#court-spots');
-  const shootBtn = $('#court-shoot');
-  const statusEl = $('#court-status');
-  const arcEl = $('#shot-arc');
-  const originRing = $('#shot-origin-ring');
-  const originDot = $('#shot-origin-dot');
-  const ballEl = $('#court-ball');
-  const hoopPulse = $('#hoop-pulse');
-
-  if (!svg || !arcEl || !ballEl || !spots.length) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const { hoopX, hoopY, arcCenterX, arcCenterY, threePtRadius, cornerLeftX, cornerRightX, cornerEndY } = geometry;
+  const {
+    width: W, height: H, floorY, ballRadius: R,
+    rimY, rimLeft, rimRight, backboardX, backboardTop, backboardBottom,
+    threePtX, freeThrowX, defaultX, defaultY,
+    gravity, maxPull, maxSpeed
+  } = cfg;
 
-  let activeSpotId = spots[0].id;
-  let currentPos = { x: spots[0].x, y: spots[0].y };
-  let animFrame = 0;
+  const rimPosts = [
+    { x: rimLeft, y: rimY, r: 2.6 },
+    { x: rimRight, y: rimY, r: 2.6 }
+  ];
 
-  function isThreePointer(x, y) {
-    if (y <= cornerEndY) {
-      return x <= cornerLeftX || x >= cornerRightX;
+  let dpr = 1;
+  let state = 'ready'; // 'ready' | 'aiming' | 'flying'
+  let launchPos = { x: defaultX, y: defaultY };
+  let ball = { x: defaultX, y: defaultY, vx: 0, vy: 0, angle: -0.3, spin: 0 };
+  let aimVec = { vx: 0, vy: 0, pullX: defaultX, pullY: defaultY, power: 0 };
+  let activePointerId = null;
+  let pointerDownPt = null;
+  let startedNearBall = false;
+  let hasInteracted = false;
+
+  // Shot & scoring state
+  let score = 0;
+  let streak = 0;
+  let shotScored = false;
+  let touchedRimOrBoard = false;
+  let shotWorth = 3;
+  let settleTimer = 0;
+  let trail = [];
+  let popups = [];
+  let netSwing = 0;
+  let netVel = 0;
+
+  // Keyboard aim state (for keyboard-only accessibility)
+  let kbAngleDeg = 53;
+  let kbPower = 0.78;
+
+  let rafId = 0;
+  let prevTime = 0;
+
+  function worthAt(x) {
+    return x < threePtX ? 3 : 2;
+  }
+
+  function updateScoreUI(note = '') {
+    if (scoreEl) {
+      scoreEl.textContent = streak >= 2 ? `${score} pts · ×${streak}` : `${score} pts`;
     }
-    return Math.hypot(x - arcCenterX, y - arcCenterY) > threePtRadius;
+    if (noteEl && note !== null) {
+      noteEl.textContent = note;
+    }
   }
 
-  function metersFromHoop(x, y) {
-    // 176 SVG units ≈ 6.75 m FIBA three-point radius
-    const pxDist = Math.hypot(x - hoopX, y - hoopY);
-    return (pxDist / threePtRadius) * 6.75;
-  }
-
-  function computeCurve(start) {
-    const end = { x: hoopX, y: hoopY };
-    const midX = (start.x + end.x) / 2;
-    const midY = (start.y + end.y) / 2;
-    const dist = Math.hypot(end.x - start.x, end.y - start.y);
-    // Lift the control point cleanly so the shot arc curves naturally toward the basket
-    const sideBend = (start.x - hoopX) * 0.22;
-    const lift = clamp(dist * 0.24, 24, 58);
-    const ctrl = {
-      x: clamp(midX + sideBend, 28, 412),
-      y: clamp(midY - lift, 18, 248)
+  function resetToLaunch(pos = launchPos) {
+    launchPos = {
+      x: clamp(pos.x, 30, rimLeft - 24),
+      y: clamp(pos.y, 132, floorY - R - 18)
     };
-    return { start, ctrl, end, dist };
+    ball = { x: launchPos.x, y: launchPos.y, vx: 0, vy: 0, angle: -0.3, spin: 0 };
+    state = 'ready';
+    shotScored = false;
+    touchedRimOrBoard = false;
+    settleTimer = 0;
+    trail = [];
+    if (motion.matches) popups = [];
+    shotWorth = worthAt(launchPos.x);
+    render();
   }
 
-  function setBallAt(pt, scale = 1, rot = -18) {
-    ballEl.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) scale(${scale.toFixed(3)}) rotate(${rot.toFixed(1)})`);
+  function launchVelocityFromPull(px, py) {
+    let dx = launchPos.x - px;
+    let dy = launchPos.y - py;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 8) return { vx: 0, vy: 0, power: 0 };
+    const clamped = Math.min(dist, maxPull);
+    const ratio = clamped / maxPull;
+    // Slight non-linear curve gives finer control on short & long shots
+    const speed = maxSpeed * (0.18 + 0.82 * Math.pow(ratio, 0.92));
+    return {
+      vx: (dx / dist) * speed,
+      vy: (dy / dist) * speed,
+      power: ratio
+    };
   }
 
-  function renderStaticShot(pos, shotLabel) {
-    const { start, ctrl, end } = computeCurve(pos);
-    arcEl.setAttribute('d', `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} Q ${ctrl.x.toFixed(1)} ${ctrl.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`);
-    originRing?.setAttribute('cx', start.x.toFixed(1));
-    originRing?.setAttribute('cy', start.y.toFixed(1));
-    originDot?.setAttribute('cx', start.x.toFixed(1));
-    originDot?.setAttribute('cy', start.y.toFixed(1));
-
-    const restingPt = quadPoint(start, ctrl, end, 0.45);
-    setBallAt(restingPt, 1, -18);
-
-    const pts = isThreePointer(pos.x, pos.y) ? '3 pts' : '2 pts';
-    const meters = metersFromHoop(pos.x, pos.y).toFixed(1).replace('.', ',');
-    if (statusEl) {
-      statusEl.textContent = `${shotLabel} · ${pts} · ${meters} m al aro`;
+  function fireShot(vx, vy) {
+    if (Math.hypot(vx, vy) < 60) {
+      resetToLaunch();
+      return;
     }
-  }
-
-  function triggerHoopSwish() {
-    if (!hoopPulse || motion.matches) return;
-    hoopPulse.classList.remove('swish');
-    void hoopPulse.getBoundingClientRect();
-    hoopPulse.classList.add('swish');
-  }
-
-  function launchShot(pos, shotLabel) {
-    cancelAnimationFrame(animFrame);
-    currentPos = pos;
-    const { start, ctrl, end, dist } = computeCurve(pos);
-    arcEl.setAttribute('d', `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} Q ${ctrl.x.toFixed(1)} ${ctrl.y.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`);
-    originRing?.setAttribute('cx', start.x.toFixed(1));
-    originRing?.setAttribute('cy', start.y.toFixed(1));
-    originDot?.setAttribute('cx', start.x.toFixed(1));
-    originDot?.setAttribute('cy', start.y.toFixed(1));
-
-    const pts = isThreePointer(pos.x, pos.y) ? '3 pts' : '2 pts';
-    const meters = metersFromHoop(pos.x, pos.y).toFixed(1).replace('.', ',');
+    hasInteracted = true;
+    shotWorth = worthAt(launchPos.x);
+    shotScored = false;
+    touchedRimOrBoard = false;
+    settleTimer = 0;
+    trail = [{ x: launchPos.x, y: launchPos.y }];
 
     if (motion.matches) {
-      const restingPt = quadPoint(start, ctrl, end, 0.45);
-      setBallAt(restingPt, 1, -18);
-      if (statusEl) statusEl.textContent = `${shotLabel} · ${pts} · ${meters} m al aro`;
+      // Simulate trajectory instantaneously for reduced-motion accessibility
+      simulateInstantShot(vx, vy);
+      render();
       return;
     }
 
-    const duration = clamp(460 + dist * 1.45, 520, 780);
-    const t0 = performance.now();
-    if (statusEl) statusEl.textContent = `Tiro desde ${shotLabel.toLowerCase()} · ${pts} · ${meters} m`;
+    ball = {
+      x: launchPos.x,
+      y: launchPos.y,
+      vx,
+      vy,
+      angle: -0.3,
+      spin: vx >= 0 ? -7.5 : 7.5
+    };
+    state = 'flying';
+    prevTime = 0;
+    schedule();
+  }
 
-    function step(now) {
-      const raw = clamp((now - t0) / duration, 0, 1);
-      // Smooth ease-out-in parabolic flight feel
-      const t = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
-      const pt = quadPoint(start, ctrl, end, t);
-      // Perspective lift: ball appears slightly closer to overhead camera near the peak, then drops into rim
-      const heightArc = Math.sin(raw * Math.PI);
-      const scale = 0.88 + heightArc * 0.34 - raw * 0.24;
-      const rot = -18 + raw * 210;
-      setBallAt(pt, scale, rot);
+  function simulateInstantShot(vx, vy) {
+    let sim = { x: launchPos.x, y: launchPos.y, vx, vy, angle: -0.3, spin: -6 };
+    const dt = 1 / 360;
+    trail = [];
+    popups = [];
+    for (let step = 0; step < 900; step++) {
+      if (step % 12 === 0) trail.push({ x: sim.x, y: sim.y });
+      const res = stepBallPhysics(sim, dt);
+      if (res.scored) {
+        score += shotWorth;
+        streak++;
+        const swish = !touchedRimOrBoard;
+        const label = swish ? `+${shotWorth} · limpia` : `+${shotWorth}`;
+        popups = [{ x: (rimLeft + rimRight) / 2, y: rimY - 16, text: label, life: 1 }];
+        updateScoreUI(label);
+        ball = { ...sim };
+        state = 'ready';
+        return;
+      }
+      if (sim.y >= floorY - R && Math.abs(sim.vy) < 40 && step > 90) break;
+    }
+    streak = 0;
+    updateScoreUI('');
+    ball = { x: launchPos.x, y: launchPos.y, vx: 0, vy: 0, angle: -0.3, spin: 0 };
+    state = 'ready';
+  }
 
-      if (raw < 1) {
-        animFrame = requestAnimationFrame(step);
-      } else {
-        triggerHoopSwish();
-        if (statusEl) statusEl.textContent = `Anotado (${pts}) · ${shotLabel} · ${meters} m`;
+  function collideCirclePoint(b, px, py, pr, restitution = 0.66) {
+    const dx = b.x - px;
+    const dy = b.y - py;
+    const minDist = R + pr;
+    const distSq = dx * dx + dy * dy;
+    if (distSq >= minDist * minDist || distSq < 0.0001) return false;
+
+    const dist = Math.sqrt(distSq);
+    const nx = dx / dist;
+    const ny = dy / dist;
+    b.x = px + nx * minDist;
+    b.y = py + ny * minDist;
+
+    const vn = b.vx * nx + b.vy * ny;
+    if (vn < 0) {
+      b.vx -= (1 + restitution) * vn * nx;
+      b.vy -= (1 + restitution) * vn * ny;
+      // Add slight realistic English spin transfer
+      const tx = -ny, ty = nx;
+      const vt = b.vx * tx + b.vy * ty;
+      b.spin = clamp(vt * 0.045, -14, 14);
+    }
+    return true;
+  }
+
+  function stepBallPhysics(b, dt) {
+    const prevY = b.y;
+    b.vy += gravity * dt;
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    b.angle += b.spin * dt;
+
+    // Backboard front face & edges
+    if (b.y + R > backboardTop && b.y - R < backboardBottom) {
+      if (b.x + R > backboardX && b.x < backboardX + 6) {
+        b.x = backboardX - R;
+        if (b.vx > 0) b.vx = -b.vx * 0.64;
+        b.vy *= 0.92;
+        b.spin = clamp(-b.vy * 0.03, -12, 12);
+        touchedRimOrBoard = true;
+      }
+    }
+    // Backboard top corner
+    if (collideCirclePoint(b, backboardX + 2, backboardTop, 2.5, 0.58)) {
+      touchedRimOrBoard = true;
+    }
+
+    // Rim front & back lips
+    for (const post of rimPosts) {
+      if (collideCirclePoint(b, post.x, post.y, post.r, 0.62)) {
+        touchedRimOrBoard = true;
       }
     }
 
-    animFrame = requestAnimationFrame(step);
+    // Support pole behind backboard
+    if (b.x + R > backboardX + 12 && b.y > backboardTop + 26) {
+      b.x = backboardX + 12 - R;
+      if (b.vx > 0) b.vx = -b.vx * 0.5;
+    }
+
+    // Floor bounce
+    if (b.y + R > floorY) {
+      b.y = floorY - R;
+      if (Math.abs(b.vy) > 38) {
+        b.vy = -b.vy * 0.58;
+        b.vx *= 0.84;
+        b.spin = b.vx * 0.06;
+      } else {
+        b.vy = 0;
+        b.vx *= 0.91;
+        b.spin = b.vx * 0.05;
+      }
+    }
+
+    // Left / right bounds
+    if (b.x - R < 10) {
+      b.x = 10 + R;
+      if (b.vx < 0) b.vx = -b.vx * 0.55;
+    } else if (b.x + R > W - 10) {
+      b.x = W - 10 - R;
+      if (b.vx > 0) b.vx = -b.vx * 0.55;
+    }
+
+    // Score detection: ball center passes downward cleanly through the rim opening
+    let scored = false;
+    if (!shotScored && prevY <= rimY && b.y > rimY && b.vy > 0 && b.x > rimLeft + 1.5 && b.x < rimRight - 1.5) {
+      shotScored = true;
+      scored = true;
+      netVel += clamp(b.vx * 0.045, -14, 14) + (b.vx >= 0 ? 4 : -4);
+      // Slight net drag slows ball realistically as it passes through mesh
+      b.vx *= 0.55;
+      b.vy *= 0.72;
+    }
+
+    return { scored };
   }
 
-  function updateSpotButtons() {
-    if (!spotsEl) return;
-    for (const btn of spotsEl.querySelectorAll('[data-spot]')) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.spot === activeSpotId));
+  function tick(now) {
+    rafId = 0;
+    const elapsed = prevTime ? Math.min(0.034, (now - prevTime) / 1000) : 1 / 60;
+    prevTime = now;
+
+    // Net spring oscillation
+    netVel += -netSwing * 68 * elapsed;
+    netVel *= Math.pow(0.84, elapsed * 60);
+    netSwing += netVel * elapsed;
+    if (Math.abs(netSwing) < 0.05 && Math.abs(netVel) < 0.05) {
+      netSwing = 0;
+      netVel = 0;
+    }
+
+    // Floating score popups
+    for (let i = popups.length - 1; i >= 0; i--) {
+      const p = popups[i];
+      p.y -= 26 * elapsed;
+      p.life -= elapsed * 1.15;
+      if (p.life <= 0) popups.splice(i, 1);
+    }
+
+    if (state === 'flying') {
+      const substeps = 6;
+      const subDt = elapsed / substeps;
+      for (let s = 0; s < substeps; s++) {
+        const { scored } = stepBallPhysics(ball, subDt);
+        if (scored) {
+          score += shotWorth;
+          streak++;
+          const swish = !touchedRimOrBoard;
+          const label = swish ? `+${shotWorth} · limpia` : `+${shotWorth}`;
+          popups.push({ x: (rimLeft + rimRight) / 2, y: rimY - 16, text: label, life: 1 });
+          updateScoreUI(label);
+        }
+      }
+
+      const last = trail[trail.length - 1];
+      if (!last || Math.hypot(ball.x - last.x, ball.y - last.y) > 9) {
+        trail.push({ x: ball.x, y: ball.y });
+        if (trail.length > 34) trail.shift();
+      }
+
+      const slow = ball.y >= floorY - R - 1 && Math.abs(ball.vy) < 25 && Math.abs(ball.vx) < 35;
+      const outLow = shotScored && ball.y >= floorY - R - 1;
+      if (slow || outLow) {
+        settleTimer += elapsed;
+      }
+      if (settleTimer > (shotScored ? 0.55 : 0.72)) {
+        if (!shotScored) {
+          streak = 0;
+          updateScoreUI('');
+        }
+        resetToLaunch();
+      }
+    }
+
+    render();
+
+    if (state === 'flying' || popups.length || Math.abs(netSwing) > 0.05) {
+      schedule();
     }
   }
 
-  if (spotsEl) {
-    spotsEl.innerHTML = spots.map((spot, i) => `
-      <button type="button" class="court-spot-btn" data-spot="${escapeHTML(spot.id)}" aria-pressed="${i === 0}">
-        ${escapeHTML(spot.label)}
-      </button>
-    `).join('');
-
-    spotsEl.addEventListener('click', event => {
-      const btn = event.target.closest('[data-spot]');
-      if (!btn) return;
-      const spot = spots.find(s => s.id === btn.dataset.spot);
-      if (!spot) return;
-      activeSpotId = spot.id;
-      updateSpotButtons();
-      launchShot({ x: spot.x, y: spot.y }, spot.label);
-    });
+  function schedule() {
+    if (!rafId && !motion.matches) {
+      rafId = requestAnimationFrame(tick);
+    }
   }
 
-  shootBtn?.addEventListener('click', () => {
-    const spot = spots.find(s => s.id === activeSpotId);
-    launchShot(currentPos, spot ? spot.label : 'Cancha');
+  function drawBasketball(x, y, radius, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    // Subtle ground/air depth shadow
+    ctx.fillStyle = '#c92228';
+    ctx.beginPath();
+    ctx.arc(0, 0, radius, 0, TAU);
+    ctx.fill();
+
+    // Seams
+    ctx.strokeStyle = '#151413';
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.arc(0, 0, radius - 0.5, 0, TAU);
+    ctx.moveTo(-radius + 0.5, 0);
+    ctx.lineTo(radius - 0.5, 0);
+    ctx.moveTo(0, -radius + 0.5);
+    ctx.lineTo(0, radius - 0.5);
+    ctx.moveTo(-radius * 0.65, -radius * 0.75);
+    ctx.quadraticCurveTo(-radius * 0.18, 0, -radius * 0.65, radius * 0.75);
+    ctx.moveTo(radius * 0.65, -radius * 0.75);
+    ctx.quadraticCurveTo(radius * 0.18, 0, radius * 0.65, radius * 0.75);
+    ctx.stroke();
+
+    // Crisp highlight
+    ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+    ctx.lineWidth = 1.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.68, -2.55, -1.75);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function render() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // Warm studio backdrop
+    ctx.fillStyle = '#fbf9f6';
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle architectural vertical grid
+    ctx.strokeStyle = '#f0ece6';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 48; x < W; x += 48) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, floorY);
+    }
+    ctx.stroke();
+
+    // Parquet floor strip
+    ctx.fillStyle = '#f3eee7';
+    ctx.fillRect(0, floorY, W, H - floorY);
+
+    // Paint zone highlight on floor
+    ctx.fillStyle = '#fdeced';
+    ctx.fillRect(freeThrowX, floorY, W - freeThrowX, H - floorY);
+
+    // Floor baseline
+    ctx.strokeStyle = '#c8c1b8';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(0, floorY);
+    ctx.lineTo(W, floorY);
+    ctx.stroke();
+
+    // Free-throw & 3-point floor markers
+    ctx.strokeStyle = '#c92228';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(threePtX, floorY);
+    ctx.lineTo(threePtX, H);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(201, 34, 40, 0.42)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(freeThrowX, floorY);
+    ctx.lineTo(freeThrowX, H);
+    ctx.stroke();
+
+    // Subtle floor zone labels (3P / 2P)
+    ctx.font = '500 10px "IBM Plex Mono", monospace';
+    ctx.fillStyle = '#8f141a';
+    ctx.textAlign = 'right';
+    ctx.fillText('3P', threePtX - 7, floorY + 19);
+    ctx.fillStyle = '#6d6760';
+    ctx.textAlign = 'left';
+    ctx.fillText('2P', threePtX + 7, floorY + 19);
+
+    // Support pole & arm
+    ctx.strokeStyle = '#78716c';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(backboardX + 16, floorY);
+    ctx.lineTo(backboardX + 16, 102);
+    ctx.lineTo(backboardX + 2, 102);
+    ctx.stroke();
+
+    // Backboard
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#151413';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.roundRect(backboardX, backboardTop, 6, backboardBottom - backboardTop, 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Red square accent on backboard
+    ctx.fillStyle = '#c92228';
+    ctx.fillRect(backboardX, rimY - 22, 2.5, 22);
+
+    // Back rim bracket
+    ctx.fillStyle = '#c92228';
+    ctx.fillRect(rimRight, rimY - 2, backboardX - rimRight, 4);
+
+    // Dynamic mesh net (drawn behind ball if needed, or clean woven lines)
+    const netTopL = rimLeft + 2;
+    const netTopR = rimRight - 2;
+    const netBotY = rimY + 34;
+    const netBotL = rimLeft + 9 + netSwing;
+    const netBotR = rimRight - 9 + netSwing;
+
+    ctx.strokeStyle = 'rgba(87, 83, 78, 0.58)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    // Outer net profile
+    ctx.moveTo(netTopL, rimY + 1);
+    ctx.quadraticCurveTo(netTopL + 4 + netSwing * 0.4, rimY + 18, netBotL, netBotY);
+    ctx.moveTo(netTopR, rimY + 1);
+    ctx.quadraticCurveTo(netTopR - 4 + netSwing * 0.4, rimY + 18, netBotR, netBotY);
+    // Cross-hatch strands
+    for (let i = 1; i <= 3; i++) {
+      const f = i / 4;
+      const tx = netTopL + (netTopR - netTopL) * f;
+      const bx = netBotL + (netBotR - netBotL) * f;
+      ctx.moveTo(tx, rimY + 1);
+      ctx.lineTo(bx + (i < 2 ? 4 : -4), netBotY);
+      ctx.moveTo(tx, rimY + 1);
+      ctx.lineTo(bx + (i > 2 ? -4 : 4), netBotY);
+    }
+    ctx.stroke();
+
+    // Launch floor shadow under launchPos
+    const floorShadowX = state === 'flying' ? ball.x : launchPos.x;
+    const heightAboveFloor = Math.max(0, floorY - (state === 'flying' ? ball.y : launchPos.y) - R);
+    const shadowScale = clamp(1 - heightAboveFloor / 260, 0.25, 1);
+    ctx.fillStyle = `rgba(21, 20, 19, ${0.14 * shadowScale})`;
+    ctx.beginPath();
+    ctx.ellipse(floorShadowX, floorY, R * 0.95 * shadowScale, 2.8 * shadowScale, 0, 0, TAU);
+    ctx.fill();
+
+    // Launch spot vertical guide tick when ready/aiming
+    if (state !== 'flying') {
+      ctx.strokeStyle = 'rgba(201, 34, 40, 0.24)';
+      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(launchPos.x, launchPos.y + R + 3);
+      ctx.lineTo(launchPos.x, floorY - 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Subtle invitation ring around ball before first shot
+      if (!hasInteracted && state === 'ready') {
+        ctx.strokeStyle = 'rgba(201, 34, 40, 0.36)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(launchPos.x, launchPos.y, R + 7, 0, TAU);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    // Slingshot pull band + Angry Birds fading trajectory preview
+    if (state === 'aiming' && aimVec.power > 0.05) {
+      // Pull-back tension line
+      ctx.strokeStyle = 'rgba(21, 20, 19, 0.35)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(launchPos.x, launchPos.y);
+      ctx.lineTo(aimVec.pullX, aimVec.pullY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#c92228';
+      ctx.beginPath();
+      ctx.arc(aimVec.pullX, aimVec.pullY, 3.5, 0, TAU);
+      ctx.fill();
+
+      // Short fading predictive arc (farther shots must judge the rest of the curve!)
+      const dots = 11;
+      for (let i = 1; i <= dots; i++) {
+        const t = i * 0.04;
+        const px = launchPos.x + aimVec.vx * t;
+        const py = launchPos.y + aimVec.vy * t + 0.5 * gravity * t * t;
+        if (py > floorY - 4 || px > backboardX - 2) break;
+        const fade = 1 - i / (dots + 1.5);
+        ctx.fillStyle = `rgba(201, 34, 40, ${(fade * 0.85).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, 1.5 + fade * 1.9, 0, TAU);
+        ctx.fill();
+      }
+    }
+
+    // Flight trail
+    if (trail.length > 1) {
+      for (let i = 1; i < trail.length; i++) {
+        const f = i / trail.length;
+        ctx.fillStyle = `rgba(201, 34, 40, ${(f * 0.36).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(trail[i].x, trail[i].y, 1.2 + f * 1.6, 0, TAU);
+        ctx.fill();
+      }
+    }
+
+    // Basketball
+    const drawX = state === 'aiming' ? launchPos.x - (launchPos.x - aimVec.pullX) * 0.16 : ball.x;
+    const drawY = state === 'aiming' ? launchPos.y - (launchPos.y - aimVec.pullY) * 0.16 : ball.y;
+    drawBasketball(drawX, drawY, R, ball.angle);
+
+    // Front rim bar drawn OVER ball so ball visually drops cleanly inside the hoop
+    ctx.strokeStyle = '#c92228';
+    ctx.lineWidth = 3.6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(rimLeft, rimY);
+    ctx.lineTo(rimRight, rimY);
+    ctx.stroke();
+
+    // Floating score popups (+2 / +3)
+    for (const p of popups) {
+      ctx.font = '700 13px "Space Grotesk", sans-serif';
+      ctx.fillStyle = `rgba(201, 34, 40, ${clamp(p.life, 0, 1).toFixed(2)})`;
+      ctx.textAlign = 'center';
+      ctx.fillText(p.text, p.x, p.y);
+    }
+  }
+
+  function toLogical(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * W,
+      y: ((event.clientY - rect.top) / rect.height) * H
+    };
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    if (!event.isPrimary) return;
+    const pt = toLogical(event);
+    const distToBall = Math.hypot(pt.x - ball.x, pt.y - ball.y);
+    startedNearBall = distToBall <= 44;
+
+    if (startedNearBall) {
+      if (state === 'flying') {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        resetToLaunch();
+      }
+      activePointerId = event.pointerId;
+      pointerDownPt = pt;
+      try {
+        canvas.setPointerCapture?.(event.pointerId);
+      } catch {}
+      state = 'aiming';
+      aimVec = { vx: 0, vy: 0, pullX: launchPos.x, pullY: launchPos.y, power: 0 };
+      render();
+    } else if (pt.x < rimLeft - 20 && pt.y < floorY + 26) {
+      // Allow repositioning anywhere on the court AND immediately dragging back to shoot!
+      if (state === 'flying') {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      activePointerId = event.pointerId;
+      pointerDownPt = pt;
+      try {
+        canvas.setPointerCapture?.(event.pointerId);
+      } catch {}
+      resetToLaunch({ x: pt.x, y: clamp(pt.y, 134, floorY - R - 18) });
+      state = 'aiming';
+      aimVec = { vx: 0, vy: 0, pullX: launchPos.x, pullY: launchPos.y, power: 0 };
+      render();
+    }
   });
 
-  // Tap or click anywhere on the half-court to shoot from that exact point
-  let downPt = null;
-  svg.addEventListener('pointerdown', event => {
-    if (event.isPrimary) downPt = { x: event.clientX, y: event.clientY };
-  }, { passive: true });
+  canvas.addEventListener('pointermove', event => {
+    if (event.pointerId !== activePointerId || state !== 'aiming') return;
+    const pt = toLogical(event);
+    const vel = launchVelocityFromPull(pt.x, pt.y);
+    const dx = pt.x - launchPos.x;
+    const dy = pt.y - launchPos.y;
+    const dist = Math.hypot(dx, dy);
+    const pullDist = Math.min(dist, maxPull);
+    aimVec = {
+      ...vel,
+      pullX: dist > 0.1 ? launchPos.x + (dx / dist) * pullDist : launchPos.x,
+      pullY: dist > 0.1 ? launchPos.y + (dy / dist) * pullDist : launchPos.y
+    };
+    render();
+  });
 
-  svg.addEventListener('pointerup', event => {
-    if (!event.isPrimary || !downPt) return;
-    const moved = Math.hypot(event.clientX - downPt.x, event.clientY - downPt.y);
-    downPt = null;
-    if (moved > 14) return;
-    const rect = svg.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const x = clamp(((event.clientX - rect.left) / rect.width) * 440, 24, 416);
-    const y = clamp(((event.clientY - rect.top) / rect.height) * 276, 56, 256);
-    activeSpotId = '';
-    updateSpotButtons();
-    launchShot({ x, y }, 'Punto libre');
-  }, { passive: true });
+  function safeReleaseCapture(pointerId) {
+    try {
+      if (canvas.hasPointerCapture?.(pointerId)) {
+        canvas.releasePointerCapture(pointerId);
+      }
+    } catch {}
+  }
 
-  renderStaticShot(currentPos, spots[0].label);
+  function releasePointer(event) {
+    if (event.pointerId !== activePointerId) return;
+    safeReleaseCapture(event.pointerId);
+    activePointerId = null;
+    if (state !== 'aiming') return;
+    const pt = toLogical(event);
+    const moved = pointerDownPt ? Math.hypot(pt.x - pointerDownPt.x, pt.y - pointerDownPt.y) : 0;
+    pointerDownPt = null;
+
+    if (moved < 10) {
+      // Pure tap on the court simply placed the ball there ready to pull & shoot
+      state = 'ready';
+      render();
+      return;
+    }
+
+    fireShot(aimVec.vx, aimVec.vy);
+  }
+
+  canvas.addEventListener('pointerup', releasePointer);
+  canvas.addEventListener('pointercancel', event => {
+    if (event.pointerId !== activePointerId) return;
+    safeReleaseCapture(event.pointerId);
+    activePointerId = null;
+    pointerDownPt = null;
+    state = 'ready';
+    render();
+  });
+
+  // Keyboard support: arrows move position & adjust angle/power, Enter/Space launches!
+  canvas.addEventListener('keydown', event => {
+    const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '];
+    if (!keys.includes(event.key)) return;
+    event.preventDefault();
+
+    if (event.key === 'ArrowLeft') {
+      resetToLaunch({ x: launchPos.x - 24, y: launchPos.y });
+    } else if (event.key === 'ArrowRight') {
+      resetToLaunch({ x: launchPos.x + 24, y: launchPos.y });
+    } else if (event.key === 'ArrowUp') {
+      kbAngleDeg = clamp(kbAngleDeg + 3, 28, 72);
+      kbPower = clamp(kbPower + 0.04, 0.35, 1);
+    } else if (event.key === 'ArrowDown') {
+      kbAngleDeg = clamp(kbAngleDeg - 3, 28, 72);
+      kbPower = clamp(kbPower - 0.04, 0.35, 1);
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      const rad = (kbAngleDeg * Math.PI) / 180;
+      const speed = maxSpeed * (0.22 + 0.78 * kbPower);
+      fireShot(Math.cos(rad) * speed, -Math.sin(rad) * speed);
+      return;
+    }
+
+    // Preview keyboard aim briefly on adjustment
+    const rad = (kbAngleDeg * Math.PI) / 180;
+    const speed = maxSpeed * (0.22 + 0.78 * kbPower);
+    const pullDist = maxPull * kbPower;
+    state = 'aiming';
+    aimVec = {
+      vx: Math.cos(rad) * speed,
+      vy: -Math.sin(rad) * speed,
+      pullX: launchPos.x - Math.cos(rad) * pullDist,
+      pullY: launchPos.y + Math.sin(rad) * pullDist,
+      power: kbPower
+    };
+    render();
+  });
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    render();
+  }
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+  resize();
+  updateScoreUI('');
 }

@@ -7,8 +7,7 @@ import {
   DNS_CATEGORIES,
   DNS_PROFILES,
   ORSAY_VIEWS,
-  COURT_GEOMETRY,
-  COURT_SPOTS
+  COURT_CONFIG
 } from './data.js';
 import { $, bindCopy } from './js/dom.js';
 import { initParticlesUI } from './js/particles-ui.js';
@@ -26,7 +25,7 @@ initTypingDemo({
 });
 initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
 initOrsayViewer(ORSAY_VIEWS);
-initCourtDemo({ geometry: COURT_GEOMETRY, spots: COURT_SPOTS });
+initCourtDemo(COURT_CONFIG);
 
 bindCopy($('#copy-email'), $('#contact-email'), $('#copy-status'), 'Correo copiado', 'Correo seleccionado para copiar');
 bindCopy($('#copy-discord'), $('#discord-user'), $('#discord-status'), 'Usuario copiado', 'Usuario seleccionado para copiar');
