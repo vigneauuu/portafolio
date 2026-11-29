@@ -1,128 +1,316 @@
-import { PROJECTS, CATEGORIES } from './data.js';
+import {
+  PARTICLE_FORMS,
+  TYPING_LINES,
+  FINGER_MAP,
+  DNS_CATEGORIES,
+  DNS_PROFILES,
+  ORSAY_VIEWS
+} from './data.js';
 import { createParticleField } from './molecules.js';
 
 const $ = selector => document.querySelector(selector);
 const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[char]);
-const icon = name => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
 
-const covers = {
-  'teclea-io': 'teclea',
-  'practica-dns': 'dns',
-  'notas-udp': 'notas'
-};
-
-function projectCard(project) {
-  return `<article class="project-card">
-    <div class="project-image"><img src="./assets/${covers[project.id]}.webp" alt="" width="960" height="640" decoding="async"></div>
-    <p class="project-label meta">${escapeHTML(project.categoryLabel)}</p>
-    <div class="project-title-line">
-      <h3><button type="button" class="project-trigger" data-project="${escapeHTML(project.id)}" aria-haspopup="dialog">${escapeHTML(project.title)}</button></h3>
-      <span class="round open-icon" aria-hidden="true">${icon('arrow-right')}</span>
-    </div>
-    <p class="project-summary">${escapeHTML(project.summary)}</p>
-  </article>`;
-}
-
-function projectRow(project) {
-  return `<button type="button" class="project-row" data-project="${escapeHTML(project.id)}" aria-haspopup="dialog">
-    <span class="row-title">${escapeHTML(project.title)}</span>
-    <span class="row-type">${escapeHTML(project.categoryLabel)}</span>
-    <span class="round open-icon" aria-hidden="true">${icon('arrow-right')}</span>
-  </button>`;
-}
-
-const filters = $('#filters');
-const results = $('#project-results');
-
-function filterProjects(category) {
-  for (const button of filters.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.category === category));
-  }
-  const projects = PROJECTS.filter(project => category === 'all' || project.category === category);
-  $('#project-count').textContent = `(${projects.length})`;
-  const featured = projects.filter(project => covers[project.id]);
-  const others = projects.filter(project => !covers[project.id]);
-  const grid = featured.length ? `<div class="project-grid">${featured.map(projectCard).join('')}</div>` : '';
-  let archive = others.length ? `<div class="archive">${others.map(projectRow).join('')}</div>` : '';
-  if (archive && category === 'all') {
-    archive = `<details class="more-projects"><summary>
-      <span class="more-label">Ver ${others.length} proyectos más</span><span class="less-label">Ver menos proyectos</span>${icon('chevron')}</summary>${archive}</details>`;
-  }
-  results.innerHTML = grid + archive;
-}
-
-filters.innerHTML = CATEGORIES.map(category => `<button type="button" class="filter" data-category="${escapeHTML(category.id)}" aria-controls="project-results">${escapeHTML(category.label)}</button>`).join('');
-filters.addEventListener('click', event => {
-  const button = event.target.closest('[data-category]');
-  if (button) filterProjects(button.dataset.category);
-});
-filterProjects('all');
-
-const dialog = $('#project-dialog');
-let projectField;
-
-function openProject(project) {
-  $('#dialog-title').textContent = project.title;
-  $('#dialog-meta').textContent = `${project.categoryLabel} · ${project.year}`;
-  $('#dialog-detail').textContent = project.detail;
-  $('#dialog-stack').innerHTML = project.stack.map(item => `<li>${escapeHTML(item)}</li>`).join('');
-  const links = [];
-  if (project.liveUrl) links.push({ label: 'Abrir aplicación', url: project.liveUrl });
-  if (project.repoUrl) links.push({ label: 'Ver en GitHub', url: project.repoUrl });
-  links.push(...(project.extraLinks || []));
-  const note = project.repoNote ? `<small>${escapeHTML(project.repoNote)}</small>` : '';
-  $('#dialog-links').innerHTML = links.map((link, index) =>
-    `<a class="pill${index === 0 ? ' primary' : ''}" href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} ${icon('arrow-up-right')}</a>`
-  ).join('') + note;
-  $('#project-fallback').textContent = project.word;
-  dialog.showModal();
-  dialog.scrollTop = 0;
-  projectField = createParticleField($('#project-field'), { text: project.word });
-}
-
-results.addEventListener('click', event => {
-  const button = event.target.closest('[data-project]');
-  const project = button && PROJECTS.find(item => item.id === button.dataset.project);
-  if (project) openProject(project);
-});
-$('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog.close();
-});
-dialog.addEventListener('close', () => {
-  projectField?.destroy();
-  projectField = null;
-  $('#project-field').removeAttribute('data-ready');
-});
-
-const forms = [
-  { name: 'Nudo toroidal', shape: 'knot' },
-  { name: 'Matías Vigneau', text: 'MATÍAS VIGNEAU' },
-  ...PROJECTS.map(project => ({ name: project.title, text: project.word }))
-];
-const heroField = createParticleField($('#hero-field'), forms[0]);
+/* 1. Particle Fields (Hero + Horizon Ribbon + Closing Monogram) */
+const heroCanvas = $('#hero-field');
+const heroField = createParticleField(heroCanvas, PARTICLE_FORMS[0]);
+const tabsEl = $('#form-tabs');
+const announceEl = $('#field-announce');
 let formIndex = 0;
-const pad = value => String(value).padStart(2, '0');
+
+tabsEl.innerHTML = PARTICLE_FORMS.map((form, i) => `
+  <button type="button" class="form-tab" data-index="${i}" aria-pressed="${i === 0}">
+    <span class="tab-num">0${i + 1}</span><span>${escapeHTML(form.name)}</span>
+  </button>
+`).join('');
 
 function selectForm(index) {
-  formIndex = (index + forms.length) % forms.length;
-  const form = forms[formIndex];
+  formIndex = (index + PARTICLE_FORMS.length) % PARTICLE_FORMS.length;
+  const form = PARTICLE_FORMS[formIndex];
   heroField.setForm(form);
-  $('#field-index').textContent = `${pad(formIndex + 1)} / ${pad(forms.length)}`;
-  $('#field-name').textContent = form.name;
+  for (const btn of tabsEl.querySelectorAll('.form-tab')) {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.index) === formIndex));
+  }
+  if (announceEl) announceEl.textContent = `Forma activa: ${form.name}`;
 }
-$('#field-index').textContent = `01 / ${pad(forms.length)}`;
+
+tabsEl.addEventListener('click', event => {
+  const btn = event.target.closest('.form-tab');
+  if (btn) selectForm(Number(btn.dataset.index));
+});
 $('#field-prev').addEventListener('click', () => selectForm(formIndex - 1));
 $('#field-next').addEventListener('click', () => selectForm(formIndex + 1));
-$('.form-nav').addEventListener('keydown', event => {
+
+$('.screen-bar').addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     selectForm(formIndex + (event.key === 'ArrowLeft' ? -1 : 1));
   }
 });
 
+// Subtle full-width horizon wave and closing MV crest
+createParticleField($('#horizon-field'), { shape: 'horizon' });
+createParticleField($('#closing-field'), { shape: 'monogram' });
+
+/* 2. Teclea.io Live 1-line Micro-Demo */
+const typingInput = $('#typing-input');
+const typingLineEl = $('#typing-line');
+const typingWpmEl = $('#typing-wpm');
+const typingAccEl = $('#typing-acc');
+const typingFingerEl = $('#typing-finger');
+const typingStatusEl = $('#typing-status');
+const miniKeyboardEl = $('#mini-keyboard');
+
+const KB_ROWS = [
+  ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+  ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ñ'],
+  ['z', 'x', 'c', 'v', 'b', 'n', 'm'],
+  [' ']
+];
+const STRIP_ACCENT = { 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' };
+
+if (miniKeyboardEl) {
+  miniKeyboardEl.innerHTML = KB_ROWS.map(row => `<div class="kb-row">${
+    row.map(k => {
+      const cls = k === ' ' ? 'kb-key space' : (k === 'f' || k === 'j') ? 'kb-key anchor' : 'kb-key';
+      const label = k === ' ' ? 'espacio' : k;
+      return `<span class="${cls}" data-key="${escapeHTML(k)}">${escapeHTML(label)}</span>`;
+    }).join('')
+  }</div>`).join('');
+}
+
+let lineIndex = 0;
+let startTime = 0;
+let totalKeystrokes = 0;
+let correctKeystrokes = 0;
+
+function currentTarget() {
+  return TYPING_LINES[lineIndex];
+}
+
+function fingerFor(char) {
+  if (!char) return 'Listo';
+  return FINGER_MAP[char.toLowerCase()] || 'Teclado';
+}
+
+function highlightKey(char) {
+  if (!miniKeyboardEl) return;
+  const lower = (char || '').toLowerCase();
+  const base = STRIP_ACCENT[lower] || lower;
+  for (const el of miniKeyboardEl.querySelectorAll('.kb-key')) {
+    el.classList.toggle('active', Boolean(base) && el.dataset.key === base);
+  }
+}
+
+function renderTyping() {
+  const target = currentTarget();
+  const typed = typingInput.value.slice(0, target.length);
+  if (typingInput.value.length > target.length) typingInput.value = typed;
+
+  let html = '';
+  for (let i = 0; i < target.length; i++) {
+    const ch = escapeHTML(target[i]);
+    if (i < typed.length) {
+      const ok = typed[i] === target[i];
+      html += `<span class="${ok ? 'ch-ok' : 'ch-err'}">${ch}</span>`;
+    } else if (i === typed.length) {
+      html += `<span class="ch-cur">${ch}</span>`;
+    } else {
+      html += ch;
+    }
+  }
+  typingLineEl.innerHTML = html;
+
+  const nextChar = target[typed.length];
+  typingFingerEl.textContent = typed.length >= target.length ? 'Completado' : fingerFor(nextChar);
+  highlightKey(typed.length >= target.length ? '' : nextChar);
+
+  if (typed.length === 0) {
+    typingWpmEl.textContent = '0';
+    typingAccEl.textContent = '100%';
+    typingStatusEl.textContent = '18 clases progresivas, test libre y salas 1v1 por código.';
+    return;
+  }
+
+  const minutes = Math.max((performance.now() - startTime) / 60000, 1 / 120);
+  let matched = 0;
+  for (let i = 0; i < typed.length; i++) {
+    if (typed[i] === target[i]) matched++;
+  }
+  const wpm = Math.round((matched / 5) / minutes);
+  const acc = totalKeystrokes > 0 ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
+  typingWpmEl.textContent = String(Math.min(wpm, 240));
+  typingAccEl.textContent = `${acc}%`;
+
+  if (typed.length === target.length) {
+    typingStatusEl.textContent = `Línea lista: ${Math.min(wpm, 240)} ppm con ${acc}% de precisión.`;
+  } else {
+    typingStatusEl.textContent = `En curso · ${typed.length}/${target.length} caracteres`;
+  }
+}
+
+let prevLen = 0;
+typingInput.addEventListener('input', () => {
+  const target = currentTarget();
+  const val = typingInput.value;
+  if (!startTime && val.length > 0) startTime = performance.now();
+  if (val.length > prevLen) {
+    const idx = val.length - 1;
+    if (idx < target.length) {
+      totalKeystrokes++;
+      if (val[idx] === target[idx]) correctKeystrokes++;
+    }
+  }
+  prevLen = Math.min(val.length, target.length);
+  renderTyping();
+});
+
+function resetTyping(nextPhrase = false) {
+  if (nextPhrase) lineIndex = (lineIndex + 1) % TYPING_LINES.length;
+  typingInput.value = '';
+  startTime = 0;
+  totalKeystrokes = 0;
+  correctKeystrokes = 0;
+  prevLen = 0;
+  renderTyping();
+}
+
+$('#typing-reset').addEventListener('click', () => {
+  resetTyping(false);
+  typingInput.focus();
+});
+$('#typing-next').addEventListener('click', () => {
+  resetTyping(true);
+  typingInput.focus();
+});
+renderTyping();
+
+/* 3. DNS Protector Interactive Evidence Explorer */
+const selectA = $('#dns-select-a');
+const selectB = $('#dns-select-b');
+const signalA = $('#dns-signal-a');
+const signalB = $('#dns-signal-b');
+const diffGrid = $('#dns-diff-grid');
+const matrixCols = $('#dns-matrix-cols');
+const matrixBody = $('#dns-matrix-body');
+
+let profAId = 'dns4eu_child';
+let profBId = 'cloudflare_family';
+let nextSwapSlot = 'b';
+
+const optionsHTML = DNS_PROFILES.map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
+selectA.innerHTML = optionsHTML;
+selectB.innerHTML = optionsHTML;
+selectA.value = profAId;
+selectB.value = profBId;
+
+function formatPct(num) {
+  return num.toFixed(1).replace('.', ',') + '\u00A0%';
+}
+
+function heatStyle(rate) {
+  if (rate <= 0) return 'background:#f2f5f8;color:#4b5a6b;';
+  if (rate < 15) return 'background:#dbe7fa;color:#1b335c;';
+  if (rate < 55) return 'background:#7fa9eb;color:#0e2040;';
+  if (rate < 95) return 'background:#1e56b8;color:#ffffff;';
+  return 'background:#0d3478;color:#ffffff;';
+}
+
+matrixCols.innerHTML = '<th>Perfil DNS</th>' + DNS_CATEGORIES.map(c =>
+  `<th>${escapeHTML(c.short)}<small>${escapeHTML(c.detail)}</small></th>`
+).join('');
+
+function renderDNS() {
+  const a = DNS_PROFILES.find(p => p.id === profAId) || DNS_PROFILES[0];
+  const b = DNS_PROFILES.find(p => p.id === profBId) || DNS_PROFILES[3];
+
+  signalA.textContent = a.signal;
+  signalB.textContent = b.signal;
+
+  diffGrid.innerHTML = DNS_CATEGORIES.map((cat, idx) => `
+    <div class="diff-card">
+      <div class="diff-cat"><span>${escapeHTML(cat.short)}</span><small>${escapeHTML(cat.detail)}</small></div>
+      <div class="diff-bar-row mono">
+        <span class="diff-tag">A</span>
+        <div class="diff-track"><div class="diff-fill a" style="width:${a.rates[idx]}%"></div></div>
+        <span class="diff-val">${formatPct(a.rates[idx])}</span>
+      </div>
+      <div class="diff-bar-row mono">
+        <span class="diff-tag">B</span>
+        <div class="diff-track"><div class="diff-fill b" style="width:${b.rates[idx]}%"></div></div>
+        <span class="diff-val">${formatPct(b.rates[idx])}</span>
+      </div>
+    </div>
+  `).join('');
+
+  matrixBody.innerHTML = DNS_PROFILES.map(prof => {
+    const cls = prof.id === profAId ? 'selected-a' : prof.id === profBId ? 'selected-b' : '';
+    const cells = prof.rates.map((r, i) => `
+      <td class="dns-cell" style="${heatStyle(r)}">
+        <strong>${formatPct(r)}</strong>
+        <small>${escapeHTML(prof.counts[i])}</small>
+      </td>
+    `).join('');
+    return `<tr data-profile="${escapeHTML(prof.id)}" class="${cls}" tabindex="0" aria-label="Comparar ${escapeHTML(prof.name)}"><th>${escapeHTML(prof.name)}</th>${cells}</tr>`;
+  }).join('');
+}
+
+selectA.addEventListener('change', () => { profAId = selectA.value; renderDNS(); });
+selectB.addEventListener('change', () => { profBId = selectB.value; renderDNS(); });
+
+function pickRow(id) {
+  if (!id || id === profAId || id === profBId) return;
+  if (nextSwapSlot === 'b') {
+    profBId = id;
+    selectB.value = id;
+    nextSwapSlot = 'a';
+  } else {
+    profAId = id;
+    selectA.value = id;
+    nextSwapSlot = 'b';
+  }
+  renderDNS();
+}
+
+matrixBody.addEventListener('click', event => {
+  const row = event.target.closest('tr[data-profile]');
+  if (row) pickRow(row.dataset.profile);
+});
+matrixBody.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    const row = event.target.closest('tr[data-profile]');
+    if (row) {
+      event.preventDefault();
+      pickRow(row.dataset.profile);
+    }
+  }
+});
+renderDNS();
+
+/* 4. Samsung Orsay Remote Screen Toggle */
+const orsayImg = $('#orsay-image');
+const orsaySwitch = $('.remote-switch');
+
+// Warm preload alternate screen view
+const preloadOrsay = new Image();
+preloadOrsay.src = ORSAY_VIEWS.idioma.src;
+
+orsaySwitch.addEventListener('click', event => {
+  const btn = event.target.closest('[data-orsay]');
+  if (!btn) return;
+  const key = btn.dataset.orsay;
+  const view = ORSAY_VIEWS[key];
+  if (!view) return;
+  orsayImg.src = view.src;
+  orsayImg.alt = view.alt;
+  for (const item of orsaySwitch.querySelectorAll('[data-orsay]')) {
+    item.setAttribute('aria-pressed', String(item.dataset.orsay === key));
+  }
+});
+
+/* 5. Copy Helpers (Email & Discord with trailing dot preserved) */
 function bindCopy(button, source, status, success, fallback) {
   let timer;
   button.addEventListener('click', async () => {

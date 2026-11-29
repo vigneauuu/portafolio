@@ -1,107 +1,122 @@
-export const CATEGORIES = [
-  { id: 'all', label: 'Todos' },
-  { id: 'web', label: 'Web' },
-  { id: 'security', label: 'Redes y seguridad' },
-  { id: 'systems', label: 'Sistemas' }
+export const PARTICLE_FORMS = [
+  { id: 'signal', name: 'Señal', shape: 'signal' },
+  { id: 'teclea', name: 'Teclea.io', text: 'TECLEA.IO' },
+  { id: 'dns', name: 'DNS', text: 'DNS' },
+  { id: 'orsay', name: 'Orsay', text: 'ORSAY' }
 ];
 
-export const PROJECTS = [
+export const TYPING_LINES = [
+  'cada dedo encuentra su tecla sin mirar abajo',
+  'la señal cruza la red local en milisegundos',
+  'teclear con ritmo en español y con tildes'
+];
+
+// Finger guidance map for ISO Spanish home-row teaching (mirrors Teclea.io)
+export const FINGER_MAP = {
+  'q': 'Meñique izq.', 'a': 'Meñique izq.', 'z': 'Meñique izq.', 'á': 'Meñique izq.',
+  'w': 'Anular izq.', 's': 'Anular izq.', 'x': 'Anular izq.',
+  'e': 'Medio izq.', 'd': 'Medio izq.', 'c': 'Medio izq.', 'é': 'Medio izq.',
+  'r': 'Índice izq.', 'f': 'Índice izq.', 'v': 'Índice izq.', 't': 'Índice izq.', 'g': 'Índice izq.', 'b': 'Índice izq.',
+  'y': 'Índice der.', 'h': 'Índice der.', 'n': 'Índice der.', 'u': 'Índice der.', 'j': 'Índice der.', 'm': 'Índice der.', 'ú': 'Índice der.',
+  'i': 'Medio der.', 'k': 'Medio der.', ',': 'Medio der.', 'í': 'Medio der.',
+  'o': 'Anular der.', 'l': 'Anular der.', '.': 'Anular der.', 'ó': 'Anular der.',
+  'p': 'Meñique der.', 'ñ': 'Meñique der.', '-': 'Meñique der.',
+  ' ': 'Pulgar'
+};
+
+// Verified public results from vigneauuu/Practica_DNS_VPN
+// Source: docs/evidencia/benchmark-pdns-2026-11-26.json (DoH HTTP/2, registros A, 43.840 consultas)
+export const DNS_CATEGORIES = [
+  { id: 'adultos_reg', short: 'Adulto reg.', detail: 'UE/Ofcom (n=22)' },
+  { id: 'adultos_cand', short: 'Adulto UT1', detail: 'Muestra A–Z (n=129)' },
+  { id: 'apuestas_subtel', short: 'Apuestas CL', detail: 'Subtel (n=42)' },
+  { id: 'apuestas_cand', short: 'Apuestas SB', detail: 'Muestra A–Z (n=127)' },
+  { id: 'armas_verif', short: 'Armas', detail: 'Oficiales (n=13)' },
+  { id: 'educativo_verif', short: 'Educativo', detail: 'CRUCH/IPEDS (n=166)' }
+];
+
+export const DNS_PROFILES = [
   {
-    id: 'teclea-io',
-    title: 'Teclea.io',
-    word: 'TECLEA.IO',
-    category: 'web',
-    categoryLabel: 'Mecanografía',
-    year: '2026',
-    summary: 'Una escuela de mecanografía en español con clases y duelos entre dos personas.',
-    detail: 'En cada una de las 18 clases, unas manos sobre el teclado muestran con qué dedo tocar cada tecla. También puedes invitar a alguien a una sala para escribir el mismo texto a la vez.',
-    stack: ['JavaScript', 'SVG', 'Node.js', 'SQLite', 'Vercel'],
-    liveUrl: 'https://teclea-io.vercel.app',
-    repoUrl: null,
-    repoNote: 'Repositorio privado.'
+    id: 'dns4eu_child',
+    name: 'DNS4EU Infantil',
+    signal: 'Página de aviso (51.15.69.11)',
+    policy: 'Bloquea adulto, apuestas y armas',
+    rates: [100.0, 100.0, 95.2, 100.0, 100.0, 0.0],
+    counts: ['22/22', '129/129', '40/42', '127/127', '13/13', '0/166']
   },
   {
-    id: 'practica-dns',
-    title: 'DNS protector',
-    word: 'DNS',
-    category: 'security',
-    categoryLabel: 'Investigación en redes',
-    year: '2026',
-    summary: 'Un estudio de cómo distintos servicios DNS bloquean el acceso a un mismo dominio.',
-    detail: 'Durante mi práctica laboral comparé las respuestas de varios proveedores usando la misma lista de dominios. Automaticé las consultas para distinguir cuándo un servicio redirige, informa que el dominio no existe o deja la consulta sin respuesta.',
-    stack: ['Python', 'DNS', 'pytest'],
-    liveUrl: null,
-    repoUrl: 'https://github.com/vigneauuu/Practica_DNS_VPN'
+    id: 'mullvad_family',
+    name: 'Mullvad Familiar',
+    signal: 'NXDOMAIN',
+    policy: 'Bloquea adulto y apuestas',
+    rates: [100.0, 3.9, 92.9, 99.2, 0.0, 0.0],
+    counts: ['22/22', '5/129', '39/42', '126/127', '0/13', '0/165']
   },
   {
-    id: 'notas-udp',
-    title: 'Notas UDP',
-    word: 'NOTAS UDP',
-    category: 'web',
-    categoryLabel: 'Herramienta académica',
-    year: '2026',
-    summary: 'Una calculadora para saber qué nota necesitas en el examen para aprobar un ramo.',
-    detail: 'Usa las ponderaciones y reglas de eximición de los ramos incluidos para el segundo semestre de 2026. Puedes probar distintas notas para las evaluaciones pendientes y guardar los resultados en tu navegador.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
-    liveUrl: 'https://vigneauuu.github.io/notas-udp/',
-    repoUrl: 'https://github.com/vigneauuu/notas-udp'
+    id: 'adguard_family',
+    name: 'AdGuard Familiar',
+    signal: 'IP de bloqueo AdGuard',
+    policy: 'Bloquea contenido adulto',
+    rates: [100.0, 99.2, 4.8, 0.0, 0.0, 0.0],
+    counts: ['22/22', '128/129', '2/42', '0/127', '0/13', '0/165']
   },
   {
-    id: 'lab4-cripto',
-    title: 'Laboratorios de criptografía',
-    word: 'CRIPTO',
-    category: 'security',
-    categoryLabel: 'Criptografía',
-    year: '2026',
-    summary: 'Tres laboratorios de la UDP sobre autenticación, tráfico de red y cifrado.',
-    detail: 'En el cuarto laboratorio observé el intercambio de claves de una sesión SSH con Wireshark y descifré un mensaje protegido con RSA-OAEP y AES-GCM. Los informes anteriores documentan el tráfico HTTP y la autenticación en un entorno de prueba.',
-    stack: ['Docker', 'Wireshark', 'SSH', 'RSA-OAEP', 'AES-GCM'],
-    liveUrl: null,
-    repoUrl: 'https://github.com/vigneauuu/lab4-criptografia-ssh-aesgcm',
-    extraLinks: [
-      { label: 'Laboratorio de autenticación', url: 'https://github.com/vigneauuu/lab3-criptografia-mobileread' },
-      { label: 'Laboratorio de tráfico HTTP', url: 'https://github.com/vigneauuu/Lab2-Criptografia' }
-    ]
+    id: 'cloudflare_family',
+    name: 'Cloudflare Familiar',
+    signal: '0.0.0.0 (Families)',
+    policy: 'Amenazas y contenido adulto',
+    rates: [100.0, 9.3, 0.0, 1.6, 0.0, 0.0],
+    counts: ['22/22', '12/129', '0/42', '2/126', '0/13', '0/166']
   },
   {
-    id: 'ecommerce-api',
-    title: 'Tienda en línea',
-    word: 'TIENDA',
-    category: 'systems',
-    categoryLabel: 'Desarrollo web',
-    year: '2026',
-    summary: 'Una tienda con catálogo, carrito de compras y panel de administración.',
-    detail: 'El sitio consulta una API que gestiona usuarios, productos y carritos en PostgreSQL. El contrato de la API está documentado con OpenAPI y el cliente web tiene su propio repositorio.',
-    stack: ['Node.js', 'Express', 'PostgreSQL', 'JWT', 'OpenAPI'],
-    liveUrl: null,
-    repoUrl: 'https://github.com/vigneauuu/Entrega3WEB',
-    extraLinks: [{ label: 'Código del cliente web', url: 'https://github.com/vigneauuu/Entrega4WEB' }]
+    id: 'opendns_family',
+    name: 'OpenDNS FamilyShield',
+    signal: 'Página de bloqueo Cisco',
+    policy: 'Bloqueo de contenido adulto',
+    rates: [100.0, 12.4, 0.0, 2.4, 0.0, 0.0],
+    counts: ['22/22', '16/129', '0/42', '3/126', '0/13', '0/165']
   },
   {
-    id: 'rabbitmq-amqp',
-    title: 'Mensajería con RabbitMQ',
-    word: 'RABBITMQ',
-    category: 'systems',
-    categoryLabel: 'Sistemas distribuidos',
-    year: '2026',
-    summary: 'Dos programas en Python se envían mensajes a través de una cola.',
-    detail: 'Un programa publica mensajes y el otro los recoge desde RabbitMQ. Con una captura del tráfico local seguí el recorrido de los mensajes a través del protocolo AMQP.',
-    stack: ['Python', 'RabbitMQ', 'AMQP', 'Docker'],
-    liveUrl: null,
-    repoUrl: 'https://github.com/vigneauuu/RabbitMQ'
+    id: 'cleanbrowsing_adult',
+    name: 'CleanBrowsing Adulto',
+    signal: 'NXDOMAIN',
+    policy: 'Filtro de contenido adulto',
+    rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
+    counts: ['22/22', '9/129', '1/42', '0/127', '0/13', '0/165']
   },
   {
-    id: 'orsay-media-bridge',
-    title: 'Jellyfin para Orsay',
-    word: 'ORSAY',
-    category: 'systems',
-    categoryLabel: 'Linux y multimedia',
-    year: '2026',
-    summary: 'Un servidor doméstico que lleva películas y subtítulos a un televisor Samsung Orsay.',
-    detail: 'Jellyfin entrega el video al televisor por la red local. Preparé las pistas de audio y subtítulos con FFmpeg y configuré el servidor como servicio de usuario en Linux.',
-    stack: ['Jellyfin', 'Linux', 'Bash', 'systemd', 'FFmpeg'],
-    liveUrl: null,
-    repoUrl: null,
-    repoNote: 'Proyecto de uso doméstico con documentación privada.'
+    id: 'cleanbrowsing_family',
+    name: 'CleanBrowsing Familiar',
+    signal: 'NXDOMAIN',
+    policy: 'Filtro familiar y búsqueda segura',
+    rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
+    counts: ['22/22', '9/129', '1/42', '0/127', '0/13', '0/165']
+  },
+  {
+    id: 'controld_family',
+    name: 'Control D Familiar',
+    signal: 'IP especial de bloqueo',
+    policy: 'Filtro familiar por defecto',
+    rates: [100.0, 0.8, 2.4, 6.3, 0.0, 0.0],
+    counts: ['22/22', '1/129', '1/42', '8/127', '0/13', '0/166']
+  },
+  {
+    id: 'quad9_secure',
+    name: 'Quad9 Seguro',
+    signal: 'Resolución ordinaria (control)',
+    policy: 'Solo amenazas, sin filtro parental',
+    rates: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    counts: ['0/22', '0/129', '0/42', '0/128', '0/13', '0/166']
   }
 ];
+
+export const ORSAY_VIEWS = {
+  catalogo: {
+    src: './assets/orsay-catalogo.webp',
+    alt: 'Imagen referencial de un televisor Samsung de pantalla plana mostrando el catálogo de Jellyfin adaptado a Orsay con cinco películas de ejemplo y guía del control remoto.'
+  },
+  idioma: {
+    src: './assets/orsay-idioma.webp',
+    alt: 'Imagen referencial del mismo televisor mostrando el selector de idioma de audio en español o inglés y el menú de subtítulos activos.'
+  }
+};

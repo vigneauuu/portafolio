@@ -2,18 +2,20 @@
 
 [Abrir el portafolio](https://matias-vigneau.vercel.app/) · [Vista de escritorio](https://matias-vigneau.vercel.app/vistas/escritorio.webp) · [Vista de celular](https://matias-vigneau.vercel.app/vistas/celular.webp)
 
-Sitio estático en español con proyectos de desarrollo web, redes y sistemas. Utiliza HTML, CSS y módulos de JavaScript.
+Sitio estático en español centrado en tres proyectos propios verificables: **Teclea.io**, el estudio de **DNS protector** de mi práctica laboral y **Jellyfin en Samsung Orsay**. Construido con HTML, CSS y módulos de JavaScript sin dependencias externas.
 
 ## Vista local
 
 Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abre [la vista local](http://127.0.0.1:8790).
 
-## Contenido
+## Estructura
 
-Las fichas, categorías y enlaces de proyectos se editan en `data.js`. Cada proyecto tiene una palabra para el estudio de partículas y su ficha. Las portadas fotográficas y las fuentes locales están en `assets/`. El perfil y el contacto se editan en `index.html`.
-
-El lienzo de `molecules.js` dibuja el nudo y las formas de texto. Respeta la preferencia de movimiento reducido y pausa el dibujo fuera de pantalla.
+- `index.html`, `styles.css`, `app.js`: portada, tres proyectos con demostraciones ligeras, perfil y contacto.
+- `data.js`: formas del campo de partículas, frases de muestra de Teclea.io, datos públicos verificados de `vigneauuu/Practica_DNS_VPN` (`benchmark-pdns-2026-11-26.json`) y vistas del cliente Orsay.
+- `molecules.js`: motor de partículas interactivo con respuesta a puntero y toque, pausa fuera de pantalla y respeto a `prefers-reduced-motion`.
+- `assets/`: captura real de Teclea.io, composiciones referenciales del televisor Samsung Orsay y tipografías locales (`Space Grotesk`, `IBM Plex Sans`, `IBM Plex Mono`).
+- `vistas/`: capturas públicas de escritorio (`escritorio.webp`), móvil (`celular.webp`) y tarjeta social (`portada.jpg`).
 
 ## Despliegue
 
-El proyecto incluye la configuración para Vercel en `vercel.json` y se sirve sin compilación.
+El proyecto incluye configuración de cabeceras y URLs limpias en `vercel.json` y se sirve directamente en Vercel sin paso de compilación.

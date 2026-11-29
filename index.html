@@ -3,21 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f0">
-  <meta name="description" content="Portafolio de Matías Vigneau. Desarrollo web, redes y sistemas desde Santiago de Chile.">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="description" content="Portafolio de Matías Vigneau. Desarrollo web, investigación en redes y proyectos personales en Santiago de Chile.">
   <meta property="og:title" content="Matías Vigneau · Portafolio">
-  <meta property="og:description" content="Una selección de proyectos de desarrollo web, redes y sistemas.">
+  <meta property="og:description" content="Construyo aplicaciones web, mido redes y devuelvo a la vida pantallas que todavía sirven.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://matias-vigneau.vercel.app/">
   <meta property="og:image" content="https://matias-vigneau.vercel.app/vistas/portada.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portafolio de Matías Vigneau con una escultura de partículas en cobre.">
+  <meta property="og:image:alt" content="Portafolio de Matías Vigneau con un campo interactivo de partículas y tres proyectos: Teclea.io, DNS protector y Jellyfin en Samsung Orsay.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Matías Vigneau · Portafolio">
+  <meta name="twitter:description" content="Construyo aplicaciones web, mido redes y devuelvo a la vida pantallas que todavía sirven.">
+  <meta name="twitter:image" content="https://matias-vigneau.vercel.app/vistas/portada.jpg">
   <link rel="canonical" href="https://matias-vigneau.vercel.app/">
   <title>Matías Vigneau · Portafolio</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
@@ -28,16 +33,23 @@
     <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
     <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
     <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
-    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="location" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
   </svg>
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
   <header class="site-header" id="inicio">
     <div class="wrap header-inner">
-      <a class="wordmark" href="#inicio" aria-label="Matías Vigneau, inicio"><img src="./assets/mark.svg" width="31" height="31" alt=""><span class="brand-name">Vigneau<span class="brand-period">.</span></span></a>
+      <a class="wordmark" href="#inicio" aria-label="Matías Vigneau, inicio">
+        <svg class="brand-emblem" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0d131a"/>
+          <path d="M13 46V19l11.5 16L36 19v27" fill="none" stroke="#f4f7fb" stroke-width="5.6" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M40.5 29.5L46.5 46l6-16.5" fill="none" stroke="#5eead4" stroke-width="4.8" stroke-linecap="square" stroke-linejoin="miter"/>
+          <circle cx="50.5" cy="15.5" r="3.6" fill="#5eead4"/>
+        </svg>
+        <span class="brand-name">Matías Vigneau</span>
+      </a>
       <nav class="site-nav" aria-label="Principal">
         <a href="#proyectos">Proyectos</a>
         <a href="#sobre-mi">Sobre mí</a>
@@ -49,29 +61,31 @@
   <main id="contenido">
     <section class="hero wrap" aria-labelledby="hero-name">
       <div class="hero-copy">
-        <p class="location meta"><svg aria-hidden="true" class="icon"><use href="#location"/></svg>Santiago, Chile</p>
-        <h1 id="hero-name">Matías <em>Vigneau<span>.</span></em></h1>
-        <p class="hero-intro">Desarrollo aplicaciones web, estudio redes y le busco nuevos usos a la tecnología que tengo a mano.</p>
+        <p class="kicker mono"><span class="live-dot" aria-hidden="true"></span>Santiago, Chile</p>
+        <h1 id="hero-name">Matías<br>Vigneau</h1>
+        <p class="hero-intro">Construyo aplicaciones web, mido redes y devuelvo a la vida pantallas que todavía sirven.</p>
         <div class="hero-actions">
           <a class="pill primary" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
           <a class="text-link" href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
         </div>
       </div>
 
-      <figure class="instrument">
-        <div class="field-stage">
-          <span class="field-label meta"><i></i>Estudio de partículas</span>
-          <span class="registration reg-top" aria-hidden="true"></span>
-          <span class="registration reg-bottom" aria-hidden="true"></span>
+      <figure class="bench-screen">
+        <div class="screen-stage">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
           <canvas class="field-canvas" id="hero-field" aria-hidden="true"></canvas>
-          <div class="field-fallback" aria-hidden="true"><img src="./assets/mark.svg" alt=""></div>
+          <div class="field-fallback" aria-hidden="true">MV</div>
         </div>
-        <figcaption class="field-caption">
-          <span class="form-state" aria-live="polite" aria-atomic="true"><span class="field-index meta" id="field-index"></span><span id="field-name">Nudo toroidal</span></span>
-          <div class="form-nav" role="group" aria-label="Formas del estudio">
-            <button class="round field-button" type="button" id="field-prev" aria-label="Forma anterior"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
-            <button class="round field-button" type="button" id="field-next" aria-label="Forma siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+        <figcaption class="screen-bar">
+          <div class="form-tabs" id="form-tabs" role="group" aria-label="Formas en pantalla"></div>
+          <div class="form-arrows" role="group" aria-label="Cambiar forma">
+            <button class="round screen-btn" type="button" id="field-prev" aria-label="Forma anterior"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+            <button class="round screen-btn" type="button" id="field-next" aria-label="Forma siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
           </div>
+          <span class="sr-only" id="field-announce" aria-live="polite"></span>
         </figcaption>
       </figure>
     </section>
@@ -79,59 +93,242 @@
     <section class="projects-section" id="proyectos" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="projects-title">Proyectos<span class="project-count meta" id="project-count"></span></h2>
-          <div class="filters" role="group" aria-label="Filtrar proyectos" id="filters"></div>
+          <h2 id="projects-title">Proyectos <span class="section-count mono">03</span></h2>
+          <p class="section-lead">Tres trabajos que se pueden abrir, verificar o ver en funcionamiento.</p>
         </div>
-        <div id="project-results"></div>
-        <noscript><p>Puedes encontrar mis proyectos públicos en <a href="https://github.com/vigneauuu">GitHub</a> y probar <a href="https://teclea-io.vercel.app">Teclea.io</a>.</p></noscript>
+
+        <div class="showcase-stack">
+          <!-- 01 · TECLEA.IO -->
+          <article class="showcase" id="proyecto-teclea" aria-labelledby="title-teclea">
+            <header class="showcase-head">
+              <div class="showcase-meta">
+                <span class="showcase-index mono">01 · Aplicación web</span>
+                <h3 id="title-teclea">Teclea.io</h3>
+                <p class="showcase-summary">Escuela de mecanografía en español con manos vectoriales sobre tu teclado físico y duelos 1v1 en vivo.</p>
+              </div>
+              <div class="showcase-actions">
+                <a class="pill primary" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir demo <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+                <span class="quiet-note mono">Código privado</span>
+              </div>
+            </header>
+
+            <div class="showcase-body showcase-teclea">
+              <figure class="device-frame app-frame">
+                <img src="./assets/teclea-clase.webp" width="1280" height="906" alt="Captura real de Teclea.io en la clase 1 de mecanografía, con el texto en curso, métricas en vivo y manos vectoriales indicando el dedo derecho sobre la tecla J en teclado español latinoamericano." decoding="async">
+                <figcaption class="frame-caption">
+                  <span>Captura real · Clase 1 de 18 con manos vectoriales en teclado ISO español</span>
+                  <span class="mono">teclea-io.vercel.app</span>
+                </figcaption>
+              </figure>
+
+              <div class="demo-panel typing-bench" id="typing-bench">
+                <div class="demo-head">
+                  <span class="mono demo-tag">Prueba una línea</span>
+                  <div class="typing-stats mono" aria-live="off">
+                    <span><strong id="typing-wpm">0</strong> ppm</span>
+                    <span><strong id="typing-acc">100%</strong></span>
+                    <span class="finger-pill" id="typing-finger">Meñique izq.</span>
+                  </div>
+                </div>
+
+                <label class="typing-surface" for="typing-input">
+                  <input id="typing-input" class="typing-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe la línea de muestra de Teclea.io">
+                  <div class="typing-line mono" id="typing-line" aria-hidden="true"></div>
+                </label>
+
+                <div class="mini-keyboard" id="mini-keyboard" aria-hidden="true"></div>
+
+                <div class="demo-foot">
+                  <span class="typing-status" id="typing-status" aria-live="polite">18 clases progresivas, test libre y salas 1v1 por código.</span>
+                  <div class="demo-controls">
+                    <button type="button" class="mini-btn" id="typing-next">Otra frase</button>
+                    <button type="button" class="mini-btn icon-only" id="typing-reset" aria-label="Reiniciar línea"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 · DNS PROTECTOR -->
+          <article class="showcase" id="proyecto-dns" aria-labelledby="title-dns">
+            <header class="showcase-head">
+              <div class="showcase-meta">
+                <span class="showcase-index mono">02 · Práctica laboral · Redes</span>
+                <h3 id="title-dns">DNS protector</h3>
+                <p class="showcase-summary">Medí cómo nueve servicios DNS filtran un mismo conjunto de 548 dominios para evaluar control parental sin bloquear sitios educativos.</p>
+              </div>
+              <div class="showcase-actions">
+                <a class="pill" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Ver estudio en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              </div>
+            </header>
+
+            <div class="showcase-body showcase-dns">
+              <div class="fact-strip">
+                <div class="fact">
+                  <strong class="mono">43.840</strong>
+                  <span>consultas DoH HTTP/2 en 20 perfiles</span>
+                </div>
+                <div class="fact">
+                  <strong class="mono">0 / 166</strong>
+                  <span>falsos positivos en universidades</span>
+                </div>
+                <div class="fact">
+                  <strong class="mono">100 %</strong>
+                  <span>paridad entre TCP/53, DoH y DoT</span>
+                </div>
+              </div>
+
+              <div class="dns-explorer" id="dns-explorer">
+                <div class="dns-compare-bar">
+                  <div class="dns-picker">
+                    <label class="mono" for="dns-select-a">Perfil A</label>
+                    <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
+                    <span class="dns-signal mono" id="dns-signal-a"></span>
+                  </div>
+                  <span class="dns-vs mono" aria-hidden="true">vs</span>
+                  <div class="dns-picker">
+                    <label class="mono" for="dns-select-b">Perfil B</label>
+                    <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
+                    <span class="dns-signal mono" id="dns-signal-b"></span>
+                  </div>
+                </div>
+
+                <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
+
+                <div class="dns-matrix-wrap">
+                  <div class="dns-matrix-head">
+                    <span class="mono">Proporción bloqueada en registros A · 9 proveedores</span>
+                    <span class="mono dns-matrix-note">Clic en una fila para comparar</span>
+                  </div>
+                  <div class="dns-table-scroll">
+                    <table class="dns-matrix" id="dns-matrix">
+                      <caption class="sr-only">Proporción de dominios bloqueados por nueve perfiles DNS en seis categorías del benchmark público.</caption>
+                      <thead>
+                        <tr id="dns-matrix-cols"></tr>
+                      </thead>
+                      <tbody id="dns-matrix-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <p class="frame-caption dns-source">
+                  <span>Resultado real · sin documentación privada ni datos personales</span>
+                  <span class="mono">vigneauuu/Practica_DNS_VPN · benchmark-pdns-2026-11-26.json</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 · SAMSUNG ORSAY + JELLYFIN -->
+          <article class="showcase" id="proyecto-orsay" aria-labelledby="title-orsay">
+            <header class="showcase-head">
+              <div class="showcase-meta">
+                <span class="showcase-index mono">03 · Proyecto personal en uso</span>
+                <h3 id="title-orsay">Jellyfin en Samsung Orsay</h3>
+                <p class="showcase-summary">Volví a usar un televisor Samsung antiguo para ver mi biblioteca de películas y series con audio y subtítulos desde mi PC por red local.</p>
+              </div>
+              <div class="showcase-actions">
+                <span class="quiet-note mono">Uso doméstico · solo red local</span>
+              </div>
+            </header>
+
+            <div class="showcase-body showcase-orsay">
+              <figure class="device-frame tv-frame">
+                <div class="tv-viewport">
+                  <img id="orsay-image" src="./assets/orsay-catalogo.webp" width="1200" height="750" alt="Imagen referencial de un televisor Samsung de pantalla plana mostrando el catálogo de Jellyfin adaptado a Orsay con cinco películas de ejemplo y guía del control remoto." decoding="async">
+                </div>
+                <figcaption class="tv-bar">
+                  <div class="remote-switch" role="group" aria-label="Vista de pantalla Orsay">
+                    <button type="button" class="remote-btn" data-orsay="catalogo" aria-pressed="true">Catálogo</button>
+                    <button type="button" class="remote-btn" data-orsay="idioma" aria-pressed="false">Audio y subtítulos</button>
+                  </div>
+                  <span class="ref-caption">Imagen referencial · interfaz Orsay con biblioteca de ejemplo</span>
+                </figcaption>
+              </figure>
+
+              <div class="hardware-notes">
+                <p class="hardware-story">Rehice la interfaz del cliente para un motor antiguo de 1920×1080 fijo (sin flexbox ni fuentes externas), preparé pistas de audio y subtítulos compatibles con FFmpeg y dejé Jellyfin como servicio de usuario en Linux.</p>
+                <ol class="lan-flow mono" aria-label="Recorrido en red local">
+                  <li>
+                    <span class="node-label">01 · PC Linux</span>
+                    <strong>Jellyfin + FFmpeg</strong>
+                  </li>
+                  <li class="flow-arrow" aria-hidden="true">→</li>
+                  <li>
+                    <span class="node-label">02 · Red local</span>
+                    <strong>LAN doméstica</strong>
+                  </li>
+                  <li class="flow-arrow" aria-hidden="true">→</li>
+                  <li>
+                    <span class="node-label">03 · Televisor</span>
+                    <strong>Cliente Orsay</strong>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <noscript>
+          <p class="noscript-note">Puedes probar <a href="https://teclea-io.vercel.app">Teclea.io</a> y revisar el estudio de DNS protector en <a href="https://github.com/vigneauuu/Practica_DNS_VPN">GitHub</a>.</p>
+        </noscript>
       </div>
     </section>
 
+    <div class="particle-horizon" aria-hidden="true">
+      <canvas class="field-canvas" id="horizon-field"></canvas>
+    </div>
+
     <section class="about-section wrap" id="sobre-mi" aria-labelledby="about-title">
-      <div>
-        <h2 id="about-title">Sobre <em>mí</em></h2>
-        <p class="about-intro">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales.</p>
+      <div class="about-lead">
+        <h2 id="about-title">Sobre mí</h2>
+        <p class="about-intro">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales, en Santiago.</p>
       </div>
       <dl class="about-facts">
-        <div id="trayectoria"><dt>Práctica laboral <span class="meta">2026</span></dt><dd>Comparé cómo distintos servicios DNS filtran un mismo conjunto de dominios.</dd></div>
-        <div id="stack"><dt>Herramientas</dt><dd>JavaScript, Python y PostgreSQL para aplicaciones. Linux, Docker y Wireshark para sistemas y redes.</dd></div>
+        <div>
+          <dt>Práctica laboral <span class="mono">2026</span></dt>
+          <dd>Evaluación reproducible de DNS protector, transportes cifrados y filtros parentales sobre tráfico real.</dd>
+        </div>
+        <div>
+          <dt>En mi mesa</dt>
+          <dd>Desarrollo web, redes y sistemas Linux para aprovechar dispositivos que todavía tienen vida útil.</dd>
+        </div>
       </dl>
     </section>
+
     <section class="contact-section" id="contacto" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
-        <div>
-          <h2 id="contact-title">¿Conversamos<span>?</span></h2>
-          <div class="email-row"><a class="email-link" id="contact-email" href="mailto:nicolassvigneau@gmail.com">nicolassvigneau@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        <div class="contact-copy">
+          <h2 id="contact-title">¿Conversamos?</h2>
+          <div class="email-row">
+            <a class="email-link" id="contact-email" href="mailto:nicolassvigneau@gmail.com">nicolassvigneau@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
             <button type="button" id="copy-email" class="round copy-button" aria-label="Copiar correo"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
             <span class="copy-status" id="copy-status" role="status"></span>
           </div>
           <ul class="contact-profiles" aria-label="Perfiles de contacto">
             <li><a href="https://www.linkedin.com/in/matiasvigneau/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
             <li><a href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
-            <li class="discord-contact"><span>Discord <span aria-hidden="true">·</span> <span id="discord-user">matiasjeje.</span></span>
+            <li class="discord-contact">
+              <span>Discord <span aria-hidden="true">·</span> <span id="discord-user">matiasjeje.</span></span>
               <button type="button" class="round copy-button" id="copy-discord" aria-label="Copiar usuario de Discord"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
               <span class="copy-status" id="discord-status" role="status"></span>
             </li>
           </ul>
         </div>
-        <img class="contact-mark" src="./assets/mark.svg" width="115" height="115" alt="">
+
+        <div class="closing-crest" aria-hidden="true">
+          <canvas class="field-canvas" id="closing-field"></canvas>
+          <span class="field-fallback">MV</span>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><span>© 2026 Matías Vigneau</span><a href="#inicio">Volver arriba <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a></div></footer>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-shell">
-      <div class="dialog-head">
-        <span class="meta" id="dialog-meta"></span>
-        <button type="button" class="round dialog-close" aria-label="Cerrar proyecto" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-      </div>
-      <h2 id="dialog-title"></h2>
-      <div class="dialog-art"><canvas class="field-canvas" id="project-field" aria-hidden="true"></canvas><span class="field-fallback" id="project-fallback" aria-hidden="true"></span></div>
-      <p class="dialog-detail" id="dialog-detail"></p>
-      <ul class="tech-list" id="dialog-stack" aria-label="Tecnologías"></ul>
-      <div class="dialog-links" id="dialog-links"></div>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Matías Vigneau · Santiago, Chile</span>
+      <a href="#inicio">Volver arriba <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
     </div>
-  </dialog>
+  </footer>
 </body>
 </html>
