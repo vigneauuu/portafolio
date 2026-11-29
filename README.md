@@ -1,25 +1,19 @@
-# Portafolio · Matías Vigneau
+# Portafolio de Matías Vigneau
 
-Portafolio personal construido con enfoque minimalista en fondo obsidiana, **texto molecular interactivo en HTML5 Canvas** (física de partículas + enlaces moleculares + morphing en 60fps) y **bordes iluminados por proximidad al cursor** en todas las tarjetas.
+[Abrir el portafolio](https://matias-vigneau.vercel.app/) · [Vista de escritorio](https://matias-vigneau.vercel.app/vistas/escritorio.webp) · [Vista de celular](https://matias-vigneau.vercel.app/vistas/celular.webp)
 
-## Estructura
+Sitio estático en español con proyectos de desarrollo web, redes y sistemas. Utiliza HTML, CSS y módulos de JavaScript.
 
-- `index.html`: marcado semántico y secciones (`Inicio`, `Proyectos`, `Stack`, `Trayectoria`, `Contacto`).
-- `data.js`: fuente única de datos (perfil, proyectos, stack, formación y certificaciones). **Edita este archivo para agregar nuevos proyectos o certificados.**
-- `molecules.js`: motor molecular interactivo en Canvas 2D con rejilla espacial $O(N)$, repulsión magnética al cursor, ondas de dispersión al clic y morphing suave entre palabras.
-- `app.js`: renderizado modular, motor de iluminación de bordes por proximidad (`--mx`, `--my`), filtros de proyectos, modal de arquitectura (`<dialog>`) y scroll-spy.
-- `styles.css`: diseño oscuro obsidiana con grilla reactiva al cursor, Bento Grid responsivo y soporte `prefers-reduced-motion`.
+## Vista local
 
-## Ejecutar localmente
+Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abre [la vista local](http://127.0.0.1:8790).
 
-```bash
-python3 -m http.server 8790
-```
+## Contenido
 
-Luego abre `http://127.0.0.1:8790`.
+Las fichas, categorías y enlaces de proyectos se editan en `data.js`. Cada proyecto tiene una palabra para el estudio de partículas y su ficha. Las portadas fotográficas y las fuentes locales están en `assets/`. El perfil y el contacto se editan en `index.html`.
 
-## Desplegar en Vercel
+El lienzo de `molecules.js` dibuja el nudo y las formas de texto. Respeta la preferencia de movimiento reducido y pausa el dibujo fuera de pantalla.
 
-```bash
-vercel deploy --prod --yes
-```
+## Despliegue
+
+El proyecto incluye la configuración para Vercel en `vercel.json` y se sirve sin compilación.

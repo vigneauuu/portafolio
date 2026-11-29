@@ -1,386 +1,326 @@
-// Interactive Molecular Text Assembly Engine (HTML5 Canvas 2D, O(N) spatial bonds, 60fps).
+const TAU = Math.PI * 2;
+const COPPER = [
+  '#784022', '#954824', '#af5125', '#c25d2a', '#d46a31', '#e47838',
+  '#ed8744', '#f39854', '#f8a663', '#fbb575', '#ffc58b', '#ffd5a7'
+];
 
-export function createMolecularHero(canvas, words, onWordChange) {
-  const ctx = canvas.getContext('2d', { alpha: true });
-  const offscreen = document.createElement('canvas');
-  const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(value, max));
+}
 
-  let width = 0;
-  let height = 0;
-  let dpr = 1;
-  let currentIndex = 0;
-  let particles = [];
-  let ambient = [];
-  let shockwaves = [];
-  let rafId = 0;
-  let frame = 0;
-  let isVisible = true;
+// A trefoil centerline with a circular cross-section. Sample its surface like
+// engraved lines around a tube, then remove the dots behind its crossings.
+function knotTargets(width, height) {
+  const surface = [];
+  const shortSide = Math.min(width, height);
+  const rings = Math.round(clamp(shortSide * 0.54, 125, 290));
+  const sides = Math.round(clamp(shortSide * 0.105, 28, 56));
+  const pitch = 0.64;
+  const tilt = -0.52;
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const ct = Math.cos(tilt), st = Math.sin(tilt);
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
 
-  const pointer = { x: -9999, y: -9999, active: false, radius: 118 };
+  for (let i = 0; i < rings; i++) {
+    const t = TAU * i / rings;
+    const c = Math.cos(2 * t), s = Math.sin(2 * t);
+    const lobe = Math.cos(3 * t), lift = Math.sin(3 * t);
+    const radius = 1.26 + 0.70 * lobe;
+    const cx = radius * c, cy = radius * s, cz = 0.91 * lift;
+    const dx = -2.1 * lift * c - 2 * radius * s;
+    const dy = -2.1 * lift * s + 2 * radius * c;
+    const dz = 2.73 * lobe;
+    const length = Math.hypot(dx, dy, dz);
+    const planar = Math.hypot(dx, dy);
+    const ax = -dy / planar, ay = dx / planar;
+    const bx = -dz * ay / length, by = dz * ax / length, bz = planar / length;
 
-  const PALETTE = [
-    { r: 238, g: 245, b: 250 }, // ice white
-    { r: 226, g: 236, b: 245 }, // silver
-    { r: 52, g: 211, b: 153 },  // emerald
-    { r: 56, g: 189, b: 248 }   // cyan
-  ];
+    for (let j = 0; j < sides; j++) {
+      const a = TAU * j / sides;
+      const u = Math.cos(a), v = Math.sin(a);
+      const nx = ax * u + bx * v, ny = ay * u + by * v, nz = bz * v;
+      const normalY = cp * ny - sp * nz;
+      const normalZ = sp * ny + cp * nz;
+      if (normalZ < -0.03) continue;
+      const x = cx + nx * 0.38, y = cy + ny * 0.38, z = cz + nz * 0.38;
+      const projectedY = cp * y - sp * z;
+      const px = ct * x - st * projectedY;
+      const py = st * x + ct * projectedY;
+      const depth = sp * y + cp * z;
+      const light = -0.28 * nx - 0.50 * normalY + 0.70 * normalZ;
+      const tone = clamp(0.32 + 0.65 * light + 0.14 * depth, 0.02, 1);
+      surface.push({ x: px, y: py, z: depth, tone });
+      minX = Math.min(minX, px);
+      maxX = Math.max(maxX, px);
+      minY = Math.min(minY, py);
+      maxY = Math.max(maxY, py);
+    }
+  }
 
-  function pickColor() {
-    const roll = Math.random();
-    if (roll < 0.56) return PALETTE[0];
-    if (roll < 0.72) return PALETTE[1];
-    if (roll < 0.90) return PALETTE[2];
-    return PALETTE[3];
+  const scale = Math.min(width * 0.85 / (maxX - minX), height * 0.80 / (maxY - minY));
+  const ox = (width - (maxX + minX) * scale) / 2;
+  const oy = (height - (maxY + minY) * scale) / 2;
+  const cell = Math.max(3, scale * 0.062);
+  const columns = Math.ceil(width / cell) + 1;
+  const depthMap = new Float32Array(columns * (Math.ceil(height / cell) + 1)).fill(-Infinity);
+  for (const p of surface) {
+    p.x = ox + p.x * scale;
+    p.y = oy + p.y * scale;
+    p.cell = Math.floor(p.y / cell) * columns + Math.floor(p.x / cell);
+    depthMap[p.cell] = Math.max(depthMap[p.cell], p.z);
+  }
+
+  const dots = [];
+  for (const p of surface) {
+    if (p.z < depthMap[p.cell] - 0.20) continue;
+    dots.push({
+      x: p.x, y: p.y, z: p.z * scale,
+      r: clamp(scale * 0.0155, 0.78, 1.55) * (0.68 + 0.42 * p.tone),
+      ink: Math.round(p.tone * (COPPER.length - 1))
+    });
+  }
+  return dots;
+}
+
+function textTargets(text, width, height) {
+  const mask = document.createElement('canvas');
+  mask.width = width;
+  mask.height = height;
+  const pen = mask.getContext('2d', { willReadFrequently: true });
+  if (!pen) return [];
+  const words = text.trim().split(/\s+/);
+  let lines = [words.join(' ')];
+  pen.textAlign = 'center';
+  pen.font = '800 100px system-ui, sans-serif';
+
+  if (lines[0].length > 12 && words.length > 1) {
+    let best = Infinity;
+    for (let i = 1; i < words.length; i++) {
+      const pair = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+      const longest = Math.max(...pair.map(line => pen.measureText(line).width));
+      if (longest < best) {
+        lines = pair;
+        best = longest;
+      }
+    }
+  }
+
+  const longest = Math.max(1, ...lines.map(line => pen.measureText(line).width));
+  const size = Math.min(width * 0.85 * 100 / longest, height * 0.52 / lines.length);
+  pen.font = `800 ${size}px system-ui, sans-serif`;
+  pen.fillStyle = '#fff';
+  const lineHeight = size * 1.07;
+  const top = (height - (lines.length - 1) * lineHeight) / 2;
+  lines.forEach((line, i) => {
+    const metrics = pen.measureText(line);
+    const baseline = (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+    pen.fillText(line, width / 2, top + i * lineHeight + baseline);
+  });
+
+  const pixels = pen.getImageData(0, 0, width, height).data;
+  const step = clamp(Math.min(size * 0.056, width / 137), 1.5, 5);
+  const dots = [];
+  for (let y = step / 2; y < height; y += step) {
+    for (let x = step / 2; x < width; x += step) {
+      if (pixels[(Math.floor(y) * width + Math.floor(x)) * 4 + 3] < 130) continue;
+      const tone = clamp(0.63 + (0.5 - y / height) * 0.6 + Math.sin(x / width * 6) * 0.13, 0, 1);
+      dots.push({ x, y, z: 0, r: step * 0.37, ink: Math.round(tone * (COPPER.length - 1)) });
+    }
+  }
+  return dots;
+}
+
+export function createParticleField(canvas, initial = { shape: 'knot' }) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return { setForm() {}, destroy() {} };
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const events = new AbortController();
+  const options = { passive: true, signal: events.signal };
+  const inks = COPPER.map(() => []);
+  let form = initial, width = 0, height = 0, dpr = 1;
+  let particles = [], waves = [], pointer = null;
+  let visible = false, disposed = false, frame = 0, previousTime = 0, phase = 0;
+  let settled = true, touchStart = null;
+
+  function rebuild(animate) {
+    if (!width || !height) return;
+    const targets = form.text ? textTargets(form.text, width, height) : knotTargets(width, height);
+    const old = particles;
+    particles = targets.map((target, i) => {
+      const prior = animate && old.length ? old[Math.floor(i * old.length / targets.length)] : null;
+      return { ...target, px: prior?.px ?? target.x, py: prior?.py ?? target.y, vx: 0, vy: 0 };
+    });
+    for (const group of inks) group.length = 0;
+    for (const p of particles) inks[p.ink].push(p);
+    settled = !animate;
+    draw(0, true);
+    schedule();
+  }
+
+  function draw(dt, force = false) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    phase += dt * 0.017;
+    const drift = form.text || motion.matches ? 0 : Math.sin(phase * 0.29) * 0.087;
+    const reach = clamp(Math.min(width, height) * 0.24, 32, 96);
+    const damping = Math.pow(0.79, dt);
+    let moving = false;
+    for (const wave of waves) {
+      wave.previous = wave.radius;
+      wave.radius += dt * Math.max(6, Math.min(width, height) * 0.028);
+    }
+
+    for (let ink = 0; ink < inks.length; ink++) {
+      ctx.fillStyle = COPPER[ink];
+      ctx.beginPath();
+      for (const p of inks[ink]) {
+        const tx = p.x + drift * p.z, ty = p.y + drift * p.z * 0.38;
+        if (settled || motion.matches) {
+          p.px = tx;
+          p.py = ty;
+        } else {
+          p.vx += (tx - p.px) * 0.059 * dt;
+          p.vy += (ty - p.py) * 0.059 * dt;
+          if (pointer) {
+            const dx = p.px - pointer.x, dy = p.py - pointer.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance < reach && distance > 0.1) {
+              const push = (1 - distance / reach) ** 2 * 7 * dt / distance;
+              p.vx += dx * push;
+              p.vy += dy * push;
+            }
+          }
+          for (const wave of waves) {
+            const dx = p.px - wave.x, dy = p.py - wave.y;
+            const distance = Math.hypot(dx, dy);
+            if (distance >= wave.previous && distance < wave.radius && distance > 0.1) {
+              const push = (1 - distance / wave.limit) * 7 / distance;
+              p.vx += dx * push;
+              p.vy += dy * push;
+            }
+          }
+          p.vx *= damping;
+          p.vy *= damping;
+          p.px += p.vx * dt;
+          p.py += p.vy * dt;
+          if (Math.abs(tx - p.px) + Math.abs(ty - p.py) > 0.45) moving = true;
+        }
+        ctx.moveTo(p.px + p.r, p.py);
+        ctx.arc(p.px, p.py, p.r, 0, TAU);
+      }
+      ctx.fill();
+    }
+
+    for (const wave of waves) {
+      const opacity = Math.max(0, 1 - wave.radius / wave.limit) * 0.25;
+      ctx.strokeStyle = `rgba(255,177,104,${opacity})`;
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.arc(wave.x, wave.y, wave.radius, 0, TAU);
+      ctx.stroke();
+    }
+    waves = waves.filter(wave => wave.radius < wave.limit);
+    if (!force) settled = !pointer && !waves.length && !moving;
+    if (particles.length && !canvas.hasAttribute('data-ready')) canvas.dataset.ready = 'true';
+  }
+
+  function tick(time) {
+    frame = 0;
+    const elapsed = time - previousTime;
+    if (elapsed >= 30 || !previousTime) {
+      const dt = previousTime ? Math.min(2.5, elapsed / (1000 / 60)) : 1;
+      previousTime = time;
+      draw(dt);
+    }
+    schedule();
+  }
+
+  function schedule() {
+    if (!frame && !disposed && visible && !document.hidden && !motion.matches
+        && width && height && (!form.text || !settled || waves.length)) {
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function resume() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    previousTime = 0;
+    schedule();
   }
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return false;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = Math.round(rect.width);
-    height = Math.round(rect.height);
+    const nextWidth = Math.round(rect.width), nextHeight = Math.round(rect.height);
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!nextWidth || !nextHeight || (width === nextWidth && height === nextHeight && dpr === nextDpr)) return;
+    width = nextWidth;
+    height = nextHeight;
+    dpr = nextDpr;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    offscreen.width = width;
-    offscreen.height = height;
-    initAmbient();
-    return true;
+    waves = [];
+    rebuild(false);
   }
 
-  function initAmbient() {
-    const count = Math.min(48, Math.max(20, Math.floor(width / 26)));
-    ambient = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.24,
-      r: 0.9 + Math.random() * 1.4,
-      alpha: 0.12 + Math.random() * 0.24,
-      color: Math.random() < 0.65 ? PALETTE[2] : PALETTE[3]
-    }));
-  }
-
-  function sampleWord(wordObj) {
-    if (!width || !height) return [];
-    offCtx.clearRect(0, 0, width, height);
-
-    const text = wordObj.text;
-    const maxTextWidth = width * 0.88;
-    let fontSize = Math.min(108, Math.max(34, Math.floor(width / (text.length * 0.66))));
-
-    offCtx.textAlign = 'center';
-    offCtx.textBaseline = 'middle';
-    offCtx.fillStyle = '#ffffff';
-
-    // Shrink font until headline fits comfortably with margin
-    while (fontSize > 26) {
-      offCtx.font = `700 ${fontSize}px "Space Grotesk", Inter, system-ui, sans-serif`;
-      if (offCtx.measureText(text).width <= maxTextWidth) break;
-      fontSize -= 2;
-    }
-
-    const centerY = height * 0.5;
-    offCtx.fillText(text, width / 2, centerY);
-
-    const img = offCtx.getImageData(0, 0, width, height).data;
-    const step = width < 560 ? 3 : 4;
-    const points = [];
-
-    for (let y = 0; y < height; y += step) {
-      for (let x = 0; x < width; x += step) {
-        const alpha = img[(y * width + x) * 4 + 3];
-        if (alpha > 130) {
-          points.push({ x, y, isSub: false });
-        }
-      }
-    }
-
-    // Cap particle budget gracefully for dense, legible letters at 60fps
-    const maxBudget = width < 600 ? 850 : 1450;
-    if (points.length > maxBudget) {
-      const stride = points.length / maxBudget;
-      const reduced = [];
-      for (let i = 0; i < maxBudget; i++) {
-        reduced.push(points[Math.floor(i * stride)]);
-      }
-      return reduced;
-    }
-    return points;
-  }
-
-  function applyTargets(points, initialBurst = false) {
-    // Shuffle targets lightly so morph transitions feel like organic molecular recombination
-    const shuffled = [...points];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-
-    const nextParticles = [];
-    for (let i = 0; i < shuffled.length; i++) {
-      const pt = shuffled[i];
-      const existing = particles[i];
-      if (existing && !initialBurst) {
-        existing.tx = pt.x;
-        existing.ty = pt.y;
-        existing.isSub = pt.isSub;
-        existing.vx += (Math.random() - 0.5) * 4.2;
-        existing.vy += (Math.random() - 0.5) * 4.2;
-        nextParticles.push(existing);
-      } else {
-        const angle = Math.random() * Math.PI * 2;
-        const spread = initialBurst ? 45 + Math.random() * Math.min(width, 260) * 0.75 : 24 + Math.random() * 60;
-        const startX = reducedMotion ? pt.x : pt.x + Math.cos(angle) * spread;
-        const startY = reducedMotion ? pt.y : pt.y + Math.sin(angle) * spread;
-        nextParticles.push({
-          x: startX,
-          y: startY,
-          tx: pt.x,
-          ty: pt.y,
-          vx: 0,
-          vy: 0,
-          size: pt.isSub ? 1.15 : 1.35 + Math.random() * 0.95,
-          color: pt.isSub ? PALETTE[2] : pickColor(),
-          phase: Math.random() * Math.PI * 2,
-          energy: initialBurst ? 0.65 : 0,
-          isSub: pt.isSub
-        });
-      }
-    }
-    particles = nextParticles;
-  }
-
-  function setWord(index, initial = false) {
-    currentIndex = ((index % words.length) + words.length) % words.length;
-    const pts = sampleWord(words[currentIndex]);
-    applyTargets(pts, initial);
-    if (onWordChange) onWordChange(currentIndex);
-    if (reducedMotion) renderFrame();
-  }
-
-  function triggerPulse(cx, cy) {
-    if (reducedMotion) return;
-    shockwaves.push({ x: cx, y: cy, radius: 8, maxRadius: Math.max(width, height) * 0.55, alpha: 0.65 });
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const dx = p.x - cx;
-      const dy = p.y - cy;
-      const dist = Math.hypot(dx, dy) || 1;
-      if (dist < 240) {
-        const power = (1 - dist / 240) * 14;
-        p.vx += (dx / dist) * power + (Math.random() - 0.5) * 2;
-        p.vy += (dy / dist) * power + (Math.random() - 0.5) * 2;
-        p.energy = Math.min(1, p.energy + 0.85);
-      }
-    }
-  }
-
-  function renderFrame() {
-    frame++;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-
-    // 1. Subtle ambient floating molecules
-    for (let i = 0; i < ambient.length; i++) {
-      const a = ambient[i];
-      if (!reducedMotion) {
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0) a.x = width;
-        if (a.x > width) a.x = 0;
-        if (a.y < 0) a.y = height;
-        if (a.y > height) a.y = 0;
-      }
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(${a.color.r},${a.color.g},${a.color.b},${a.alpha})`;
-      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // 2. Expanding radial shockwave rings on click
-    for (let i = shockwaves.length - 1; i >= 0; i--) {
-      const sw = shockwaves[i];
-      sw.radius += 11;
-      sw.alpha *= 0.91;
-      if (sw.alpha < 0.015 || sw.radius > sw.maxRadius) {
-        shockwaves.splice(i, 1);
-        continue;
-      }
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(52, 211, 153, ${sw.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.4;
-      ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // 3. Update molecular particle physics + spatial bucket for O(N) covalent bond drawing
-    const cellSize = 18;
-    const cols = Math.ceil(width / cellSize) + 1;
-    const grid = new Map();
-    const t = frame * 0.025;
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      if (!reducedMotion) {
-        // Gentle sub-pixel breathing around crystal lattice home
-        const breathX = Math.cos(t + p.phase) * 0.55;
-        const breathY = Math.sin(t * 1.15 + p.phase) * 0.55;
-        const homeX = p.tx + breathX;
-        const homeY = p.ty + breathY;
-
-        p.vx += (homeX - p.x) * 0.082;
-        p.vy += (homeY - p.y) * 0.082;
-
-        if (pointer.active) {
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const distSq = dx * dx + dy * dy;
-          const rSq = pointer.radius * pointer.radius;
-          if (distSq < rSq && distSq > 0.01) {
-            const dist = Math.sqrt(distSq);
-            const norm = 1 - dist / pointer.radius;
-            const force = norm * norm * 9.5;
-            // Repel + subtle molecular swirl
-            p.vx += (dx / dist) * force - (dy / dist) * norm * 1.2;
-            p.vy += (dy / dist) * force + (dx / dist) * norm * 1.2;
-            p.energy = Math.min(1, p.energy + norm * 0.4);
-          }
-        }
-
-        p.vx *= 0.80;
-        p.vy *= 0.80;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.energy *= 0.93;
-      }
-
-      const gx = Math.floor(p.x / cellSize);
-      const gy = Math.floor(p.y / cellSize);
-      const key = gy * cols + gx;
-      let bucket = grid.get(key);
-      if (!bucket) {
-        bucket = [];
-        grid.set(key, bucket);
-      }
-      if (bucket.length < 4) bucket.push(p);
-    }
-
-    // 4. Draw delicate covalent molecular filaments between neighboring particles
-    const maxBondDist = 14.5;
-    const maxBondSq = maxBondDist * maxBondDist;
-    ctx.lineWidth = 0.7;
-
-    for (let i = 0; i < particles.length; i += 2) {
-      const p = particles[i];
-      if (p.isSub) continue;
-      const gx = Math.floor(p.x / cellSize);
-      const gy = Math.floor(p.y / cellSize);
-      let links = 0;
-      for (let ox = 0; ox <= 1 && links < 2; ox++) {
-        for (let oy = 0; oy <= 1 && links < 2; oy++) {
-          const bucket = grid.get((gy + oy) * cols + (gx + ox));
-          if (!bucket) continue;
-          for (let j = 0; j < bucket.length && links < 2; j++) {
-            const q = bucket[j];
-            if (q === p || q.isSub) continue;
-            const dx = q.x - p.x;
-            const dy = q.y - p.y;
-            const dSq = dx * dx + dy * dy;
-            if (dSq > 9 && dSq < maxBondSq) {
-              const boost = Math.max(p.energy, q.energy);
-              const alpha = (1 - Math.sqrt(dSq) / maxBondDist) * (0.18 + boost * 0.42);
-              ctx.strokeStyle =
-                boost > 0.2
-                  ? `rgba(52, 211, 153, ${alpha.toFixed(3)})`
-                  : `rgba(148, 210, 200, ${alpha.toFixed(3)})`;
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(q.x, q.y);
-              ctx.stroke();
-              links++;
-            }
-          }
-        }
-      }
-    }
-
-    // 5. Render crisp luminous molecules
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      const e = p.energy;
-      const r = Math.min(255, Math.round(p.color.r + (52 - p.color.r) * e * 0.6));
-      const g = Math.min(255, Math.round(p.color.g + (245 - p.color.g) * e * 0.6));
-      const b = Math.min(255, Math.round(p.color.b + (200 - p.color.b) * e * 0.5));
-      const radius = p.size + e * 1.15;
-      const alpha = p.isSub ? 0.72 + e * 0.25 : 0.86 + e * 0.14;
-
-      if (e > 0.25) {
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(52, 211, 153, ${(e * 0.24).toFixed(3)})`;
-        ctx.arc(p.x, p.y, radius * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
-      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function loop() {
-    if (isVisible && !reducedMotion) renderFrame();
-    rafId = requestAnimationFrame(loop);
-  }
-
-  function handlePointerMove(e) {
+  function position(event) {
     const rect = canvas.getBoundingClientRect();
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
-    pointer.active = true;
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
   }
+  canvas.addEventListener('pointermove', event => {
+    if (motion.matches || event.pointerType === 'touch') return;
+    pointer = position(event);
+    settled = false;
+    schedule();
+  }, options);
+  canvas.addEventListener('pointerleave', () => { pointer = null; }, options);
+  canvas.addEventListener('pointercancel', () => { pointer = null; touchStart = null; }, options);
+  canvas.addEventListener('pointerdown', event => {
+    if (event.isPrimary && event.button === 0) touchStart = position(event);
+  }, options);
+  canvas.addEventListener('pointerup', event => {
+    if (motion.matches || !event.isPrimary || event.button !== 0 || !touchStart) return;
+    const point = position(event);
+    const moved = Math.hypot(point.x - touchStart.x, point.y - touchStart.y);
+    touchStart = null;
+    if (moved > 12) return;
+    const limit = Math.hypot(width, height);
+    waves = [...waves.slice(-2), { ...point, radius: 0, previous: 0, limit }];
+    settled = false;
+    schedule();
+  }, options);
 
-  function handlePointerLeave() {
-    pointer.active = false;
-    pointer.x = -9999;
-    pointer.y = -9999;
-  }
-
-  function handleClick(e) {
-    const rect = canvas.getBoundingClientRect();
-    triggerPulse(e.clientX - rect.left, e.clientY - rect.top);
-  }
-
-  canvas.addEventListener('pointermove', handlePointerMove);
-  canvas.addEventListener('pointerleave', handlePointerLeave);
-  canvas.addEventListener('click', handleClick);
-
-  const ro = new ResizeObserver(() => {
-    if (resize()) setWord(currentIndex, false);
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  const viewport = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible) pointer = null;
+    resume();
   });
-  ro.observe(canvas);
-
-  const io = new IntersectionObserver(entries => {
-    isVisible = entries[0]?.isIntersecting ?? true;
-  });
-  io.observe(canvas);
-
-  // Wait for custom web fonts so Space Grotesk & JetBrains Mono render accurately
-  Promise.resolve(document.fonts?.ready).finally(() => {
-    if (resize()) {
-      setWord(0, true);
-      if (!reducedMotion) loop();
-    }
-  });
+  viewport.observe(canvas);
+  document.addEventListener('visibilitychange', resume, options);
+  motion.addEventListener('change', () => {
+    pointer = null;
+    waves = [];
+    phase = 0;
+    rebuild(false);
+    resume();
+  }, options);
+  resize();
 
   return {
-    setWord: idx => setWord(idx, false),
-    pulseCenter: () => triggerPulse(width / 2, height / 2),
-    destroy: () => {
-      cancelAnimationFrame(rafId);
-      ro.disconnect();
-      io.disconnect();
+    setForm(next) {
+      if (disposed || (next.text === form.text && next.shape === form.shape)) return;
+      form = next;
+      rebuild(!motion.matches && visible);
+    },
+    destroy() {
+      disposed = true;
+      events.abort();
+      observer.disconnect();
+      viewport.disconnect();
+      cancelAnimationFrame(frame);
     }
   };
 }
