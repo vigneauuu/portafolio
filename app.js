@@ -50,9 +50,8 @@ $('.screen-bar').addEventListener('keydown', event => {
   }
 });
 
-// Subtle full-width horizon wave and closing Vigneau V crest
+// Subtle full-width horizon wave between Proyectos and Sobre mí
 createParticleField($('#horizon-field'), { shape: 'horizon' });
-createParticleField($('#closing-field'), { shape: 'vmark' });
 
 /* 2. Teclea.io Live 1-line Micro-Demo */
 const typingInput = $('#typing-input');
