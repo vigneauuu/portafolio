@@ -136,6 +136,45 @@ export const ORSAY_VIEWS = {
   }
 };
 
+export const ARCHIVE_PROJECTS = [
+  {
+    year: '2026',
+    title: 'SSH en Docker, Wireshark y RSA-OAEP / AES-GCM',
+    context: 'CIT2113 · Lab 4',
+    summary: 'Servidor SSH containerizado, captura de paquetes en Wireshark y descifrado híbrido verificado con informe en LaTeX.',
+    stack: ['Docker', 'Wireshark', 'RSA-OAEP', 'AES-GCM'],
+    url: 'https://github.com/vigneauuu/lab4-criptografia-ssh-aesgcm'
+  },
+  {
+    year: '2026',
+    title: 'API REST de tienda + Frontend conectado',
+    context: 'Desarrollo Web · UDP',
+    summary: 'Backend con Express, PostgreSQL, autenticación JWT y contrato OpenAPI acoplado a interfaz de catálogo y carrito.',
+    stack: ['Node.js', 'Express', 'PostgreSQL', 'JWT'],
+    url: 'https://github.com/vigneauuu/Entrega3WEB',
+    secondaryLabel: 'Frontend',
+    secondaryUrl: 'https://github.com/vigneauuu/Entrega4WEB'
+  },
+  {
+    year: '2026',
+    title: 'Mensajería distribuida AMQP con RabbitMQ',
+    context: 'Sistemas · Docker',
+    summary: 'Productor y consumidor en Python sobre RabbitMQ containerizado con observación del tráfico AMQP en red local.',
+    stack: ['Python', 'RabbitMQ', 'AMQP', 'Docker'],
+    url: 'https://github.com/vigneauuu/RabbitMQ'
+  },
+  {
+    year: '2026',
+    title: 'Auditoría HTTP en DVWA, Burp Suite y hashes',
+    context: 'CIT2113 · Labs 2 y 3',
+    summary: 'Pruebas controladas con cURL y Burp Suite sobre DVWA junto a análisis documentado de autenticación y hashes MD5.',
+    stack: ['Burp Suite', 'DVWA', 'HTTP', 'LaTeX'],
+    url: 'https://github.com/vigneauuu/Lab2-Criptografia',
+    secondaryLabel: 'Lab 3',
+    secondaryUrl: 'https://github.com/vigneauuu/lab3-criptografia-mobileread'
+  }
+];
+
 // Side-view physics court configuration (logical coordinates 480 x 280)
 export const COURT_CONFIG = {
   width: 480,

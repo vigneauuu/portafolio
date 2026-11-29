@@ -5,11 +5,11 @@ function formatPct(num) {
 }
 
 function heatStyle(rate) {
-  if (rate <= 0) return 'background:#f3f1ee;color:#5f5a54;';
-  if (rate < 15) return 'background:#fae2e3;color:#7c1419;';
-  if (rate < 55) return 'background:#ec8d91;color:#3d080b;';
-  if (rate < 95) return 'background:#cc2930;color:#ffffff;';
-  return 'background:#8f141a;color:#ffffff;';
+  if (rate <= 0) return 'background:rgba(255,255,255,0.04);color:#8e96a6;';
+  if (rate < 15) return 'background:rgba(229,72,77,0.14);color:#fca5a5;';
+  if (rate < 55) return 'background:rgba(229,72,77,0.34);color:#ffe4e6;';
+  if (rate < 95) return 'background:rgba(229,72,77,0.68);color:#ffffff;';
+  return 'background:#c92228;color:#ffffff;';
 }
 
 export function initDnsExplorer({ categories, profiles }) {
@@ -86,10 +86,19 @@ export function initDnsExplorer({ categories, profiles }) {
       nextSwapSlot = 'b';
     }
     render();
-    if (window.innerWidth <= 900) {
-      const compareBar = selectA.closest('.dns-compare-bar');
-      const headerH = document.querySelector('.site-header')?.offsetHeight || 88;
-      if (compareBar) {
+    const compareBar = selectA.closest('.dns-compare-bar');
+    if (compareBar) {
+      const dialog = compareBar.closest('dialog');
+      if (dialog && dialog.open) {
+        const dRect = dialog.getBoundingClientRect();
+        const bRect = compareBar.getBoundingClientRect();
+        if (bRect.top < dRect.top + 88) {
+          requestAnimationFrame(() => {
+            dialog.scrollBy({ top: bRect.top - (dRect.top + 96), behavior: 'smooth' });
+          });
+        }
+      } else if (window.innerWidth <= 900) {
+        const headerH = document.querySelector('.site-header')?.offsetHeight || 88;
         const top = compareBar.getBoundingClientRect().top;
         if (top < headerH) {
           const targetY = Math.max(0, window.scrollY + top - headerH - 8);
