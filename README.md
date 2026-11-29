@@ -10,9 +10,10 @@ Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abr
 
 ## Estructura
 
-- `index.html`, `styles.css`, `app.js`: portada, tres proyectos con demostraciones ligeras, perfil y contacto.
+- `index.html`, `styles.css`, `app.js`: firma tipográfica `Vigneau`, portada, tres proyectos con demostraciones ligeras, perfil y contacto.
 - `data.js`: formas del campo de partículas, frases de muestra de Teclea.io, datos públicos verificados de `vigneauuu/Practica_DNS_VPN` (`benchmark-pdns-2026-11-26.json`) y vistas del cliente Orsay.
-- `molecules.js`: motor de partículas interactivo con respuesta a puntero y toque, pausa fuera de pantalla y respeto a `prefers-reduced-motion`.
+- `molecules.js`: motor de partículas interactivo sobre `requestAnimationFrame` con integración por tiempo transcurrido, respuesta inmediata al puntero y toque, pausa fuera de pantalla y respeto a `prefers-reduced-motion`.
+- `favicon.svg`: emblema circular `V` con curva inspirada en costura de balón de básquetbol.
 - `assets/`: captura real de Teclea.io, composiciones referenciales del televisor Samsung Orsay y tipografías locales (`Space Grotesk`, `IBM Plex Sans`, `IBM Plex Mono`).
 - `vistas/`: capturas públicas de escritorio (`escritorio.webp`), móvil (`celular.webp`) y tarjeta social (`portada.jpg`).
 

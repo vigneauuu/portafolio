@@ -50,9 +50,9 @@ $('.screen-bar').addEventListener('keydown', event => {
   }
 });
 
-// Subtle full-width horizon wave and closing MV crest
+// Subtle full-width horizon wave and closing Vigneau V crest
 createParticleField($('#horizon-field'), { shape: 'horizon' });
-createParticleField($('#closing-field'), { shape: 'monogram' });
+createParticleField($('#closing-field'), { shape: 'vmark' });
 
 /* 2. Teclea.io Live 1-line Micro-Demo */
 const typingInput = $('#typing-input');
@@ -211,11 +211,11 @@ function formatPct(num) {
 }
 
 function heatStyle(rate) {
-  if (rate <= 0) return 'background:#f2f5f8;color:#4b5a6b;';
-  if (rate < 15) return 'background:#dbe7fa;color:#1b335c;';
-  if (rate < 55) return 'background:#7fa9eb;color:#0e2040;';
-  if (rate < 95) return 'background:#1e56b8;color:#ffffff;';
-  return 'background:#0d3478;color:#ffffff;';
+  if (rate <= 0) return 'background:#f3f1ee;color:#5f5a54;';
+  if (rate < 15) return 'background:#fae2e3;color:#7c1419;';
+  if (rate < 55) return 'background:#ec8d91;color:#3d080b;';
+  if (rate < 95) return 'background:#cc2930;color:#ffffff;';
+  return 'background:#8f141a;color:#ffffff;';
 }
 
 matrixCols.innerHTML = '<th>Perfil DNS</th>' + DNS_CATEGORIES.map(c =>
