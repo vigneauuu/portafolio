@@ -826,18 +826,217 @@ h1 {
   box-shadow: none;
 }
 .band-orsay .ref-caption { color: #aba7a1; }
-.band-orsay .lan-flow {
-  background: #13151d;
-  border-color: #262a37;
-}
-.band-orsay .lan-flow li:not(.flow-arrow) {
-  background: #0d0f15;
-  border-color: #252936;
-}
-.band-orsay .node-label { color: #a7a39d; }
-.band-orsay .lan-flow strong { color: #f6f3ef; }
-.band-orsay .flow-arrow { color: var(--ember-bright); }
 .band-orsay button:focus-visible { outline-color: var(--ember); }
+
+.hardware-specs {
+  display: flex; flex-direction: column;
+  border-top: 1px solid #242836;
+}
+.hardware-specs > div {
+  padding: 13px 0;
+  border-bottom: 1px solid #242836;
+}
+.hardware-specs dt {
+  font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ember-bright);
+}
+.hardware-specs dd {
+  margin-top: 4px;
+  font-size: 14px; line-height: 1.45; color: #e8e4de;
+}
+
+/* Ultra-clean Samsung Orsay Architecture Diagram */
+.orsay-arch {
+  margin-top: clamp(24px, 3vw, 34px);
+  padding: clamp(18px, 2.4vw, 26px) clamp(18px, 2.4vw, 26px) clamp(24px, 3vw, 34px);
+  border-radius: 14px;
+  border: 1px solid #252938;
+  background-color: #0c0e14;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 18px 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 40px rgba(0, 0, 0, 0.42);
+}
+.arch-head {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px 18px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #202431;
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #b7b3ae;
+}
+.arch-legend {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 14px;
+  text-transform: none; letter-spacing: 0.02em; font-size: 11px; color: #9c9892;
+}
+.arch-key { display: inline-flex; align-items: center; gap: 7px; }
+.arch-key .line-solid {
+  width: 18px; height: 2px; border-radius: 999px; background: var(--ember);
+}
+.arch-key .line-dashed {
+  width: 18px; height: 0; border-top: 1.5px dashed #6b7285;
+}
+
+.arch-pipeline {
+  list-style: none; padding: 0; margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 68px minmax(0, 1fr) 68px minmax(0, 1fr) 68px minmax(0, 1fr);
+  align-items: stretch;
+}
+.arch-node {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: 15px 15px 14px;
+  border-radius: 10px;
+  background: rgba(18, 21, 30, 0.94);
+  border: 1px solid #282d3d;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.arch-node:hover {
+  border-color: #464e66;
+  background: #151823;
+}
+.arch-node-tv {
+  border-color: rgba(235, 67, 71, 0.42);
+  background: linear-gradient(180deg, rgba(28, 18, 22, 0.92) 0%, rgba(16, 18, 26, 0.96) 100%);
+  box-shadow: 0 0 28px rgba(201, 34, 40, 0.12);
+}
+.arch-node-tv:hover { border-color: var(--ember); }
+
+.arch-node-top {
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 10px;
+}
+.arch-icon {
+  flex: none;
+  width: 30px; height: 30px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 7px;
+  background: #0d1017;
+  border: 1px solid #282d3d;
+  color: #d8d4ce;
+}
+.arch-icon .icon { width: 16px; height: 16px; stroke-width: 1.65; }
+.arch-node-tv .arch-icon {
+  border-color: rgba(255, 107, 111, 0.35);
+  color: var(--ember-bright);
+  background: rgba(201, 34, 40, 0.12);
+}
+.arch-step {
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #9e9a94;
+}
+.arch-node-tv .arch-step { color: var(--ember-bright); }
+.tv-standby-led {
+  margin-left: auto;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ember);
+  box-shadow: 0 0 8px rgba(255, 107, 111, 0.85);
+}
+
+.arch-node strong {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 600; letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 9px;
+}
+.arch-specs {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: 5px;
+  border-top: 1px solid #222634;
+  padding-top: 9px;
+}
+.arch-specs li {
+  position: relative;
+  padding-left: 11px;
+  font-size: 12.5px; line-height: 1.38; color: #bdb9b3;
+}
+.arch-specs li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.56em;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #555d73;
+}
+.arch-node-tv .arch-specs li::before { background: var(--ember); }
+
+/* Horizontal signal connectors between nodes */
+.arch-link {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px;
+  padding-inline: 5px;
+}
+.arch-proto {
+  font-size: 9.5px; letter-spacing: 0.04em; color: #aba7a1;
+  white-space: nowrap;
+}
+.arch-track {
+  position: relative;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, rgba(255, 107, 111, 0.35), rgba(255, 107, 111, 0.9));
+  border-radius: 999px;
+}
+.arch-track::after {
+  content: "";
+  position: absolute; right: -1px; top: 50%;
+  width: 6px; height: 6px;
+  border-top: 1.8px solid var(--ember-bright);
+  border-right: 1.8px solid var(--ember-bright);
+  transform: translateY(-50%) rotate(45deg);
+}
+.arch-pulse {
+  position: absolute; top: 50%; left: 0;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px var(--ember-bright);
+  transform: translate(-50%, -50%);
+  animation: arch-flow 2.6s linear infinite;
+}
+@keyframes arch-flow {
+  0% { left: 4%; opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { left: 94%; opacity: 0; }
+}
+
+/* One-time HTTP widget install dashed bypass rail (Node 01 -> Node 04) */
+.arch-bypass {
+  margin-top: 16px;
+  padding-inline: 9%;
+  display: flex; align-items: flex-end; gap: 12px;
+}
+.bypass-rail {
+  flex: 1 1 28px;
+  height: 14px;
+  border-bottom: 1.5px dashed #4c5368;
+}
+.bypass-rail.left {
+  border-left: 1.5px dashed #4c5368;
+  border-bottom-left-radius: 8px;
+}
+.bypass-rail.right {
+  position: relative;
+  border-right: 1.5px dashed #4c5368;
+  border-bottom-right-radius: 8px;
+}
+.bypass-rail.right::after {
+  content: "";
+  position: absolute; top: -2px; right: -4.5px;
+  width: 7px; height: 7px;
+  border-top: 1.5px solid #8c95ae;
+  border-left: 1.5px solid #8c95ae;
+  transform: rotate(45deg);
+}
+.bypass-pill {
+  flex: 0 1 auto;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #131620;
+  border: 1px dashed #3d4356;
+  font-size: 11px; line-height: 1.4; color: #b7b3ae;
+  text-align: center;
+  transform: translateY(9px);
+}
+.bypass-pill strong { color: #f0ece6; font-weight: 500; }
 
 /* 01 · Teclea.io Layout */
 .showcase-teclea {
@@ -1099,20 +1298,6 @@ h1 {
 .hardware-story {
   font-size: 15.5px; line-height: 1.6; color: var(--muted);
 }
-.lan-flow {
-  list-style: none; padding: 16px;
-  border-radius: 10px;
-  background: var(--bg); border: 1px solid var(--rule);
-  display: flex; flex-direction: column; gap: 10px;
-}
-.lan-flow li:not(.flow-arrow) {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-  padding: 9px 12px; border-radius: 7px;
-  background: var(--surface); border: 1px solid var(--rule);
-}
-.node-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.lan-flow strong { font-size: 13px; font-weight: 500; color: var(--ink); }
-.flow-arrow { text-align: center; color: var(--red); font-size: 14px; line-height: 1; transform: rotate(90deg); }
 
 .noscript-note { margin-top: 20px; color: var(--muted); }
 .noscript-note a { color: var(--red); text-decoration: underline; }
@@ -1246,6 +1431,38 @@ h1 {
 .footer .icon { width: 14px; height: 14px; }
 
 /* Responsive */
+@media (max-width: 1040px) {
+  .arch-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .arch-link {
+    flex-direction: row; justify-content: center;
+    padding: 8px 0; gap: 10px;
+  }
+  .arch-track {
+    width: 2px; height: 22px;
+    background: linear-gradient(180deg, rgba(255, 107, 111, 0.35), rgba(255, 107, 111, 0.9));
+  }
+  .arch-track::after {
+    right: auto; top: auto; bottom: -1px; left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+  .arch-pulse { display: none; }
+  .arch-bypass {
+    margin-top: 14px;
+    padding-inline: 0;
+  }
+  .bypass-rail { display: none; }
+  .bypass-pill {
+    width: 100%;
+    border-radius: 8px;
+    padding: 9px 12px;
+    transform: none;
+    text-align: left;
+  }
+}
+
 @media (max-width: 980px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .showcase-teclea, .showcase-orsay { grid-template-columns: minmax(0, 1fr); }
@@ -1306,4 +1523,5 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .arch-pulse { display: none; }
 }

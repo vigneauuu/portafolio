@@ -35,6 +35,10 @@
     <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
+    <symbol id="ico-media" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M10.5 9.5 14.5 12l-4 2.5z"/></symbol>
+    <symbol id="ico-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></symbol>
+    <symbol id="ico-lan" viewBox="0 0 24 24"><path d="M5 13a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 19h.01"/><path d="M2.5 9.8a13.5 13.5 0 0 1 19 0"/></symbol>
+    <symbol id="ico-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 17v3.5"/></symbol>
   </svg>
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -303,25 +307,109 @@
             </figure>
 
             <div class="hardware-notes">
-              <p class="hardware-story">Rehice la interfaz del cliente para un motor antiguo de 1920×1080 fijo (sin flexbox ni fuentes externas), preparé pistas de audio y subtítulos compatibles con FFmpeg y dejé Jellyfin como servicio de usuario en Linux.</p>
-              <ol class="lan-flow mono" aria-label="Recorrido en red local">
-                <li>
-                  <span class="node-label">01 · PC Linux</span>
-                  <strong>Jellyfin + FFmpeg</strong>
-                </li>
-                <li class="flow-arrow" aria-hidden="true">→</li>
-                <li>
-                  <span class="node-label">02 · Red local</span>
-                  <strong>LAN doméstica</strong>
-                </li>
-                <li class="flow-arrow" aria-hidden="true">→</li>
-                <li>
-                  <span class="node-label">03 · Televisor</span>
-                  <strong>Cliente Orsay</strong>
-                </li>
-              </ol>
+              <p class="hardware-story">Rehice la interfaz del cliente para un motor antiguo de 1920×1080 sin flexbox ni fuentes externas, normalicé audio y subtítulos para reproducción directa y dejé todo corriendo en mi red local.</p>
+              <dl class="hardware-specs">
+                <div>
+                  <dt class="mono">Motor de interfaz</dt>
+                  <dd>1920×1080 fijo · sin flexbox ni fuentes externas</dd>
+                </div>
+                <div>
+                  <dt class="mono">Reproducción</dt>
+                  <dd>Directa en MP4 (H.264 + AAC) para evitar HLS</dd>
+                </div>
+                <div>
+                  <dt class="mono">Alcance</dt>
+                  <dd>Reversible, solo LAN y sin tocar el firmware</dd>
+                </div>
+              </dl>
             </div>
           </div>
+
+          <figure class="orsay-arch" aria-labelledby="orsay-arch-title">
+            <figcaption class="arch-head mono">
+              <span id="orsay-arch-title">Arquitectura · de archivo local al televisor</span>
+              <span class="arch-legend" aria-hidden="true">
+                <span class="arch-key"><i class="line-solid"></i>Flujo diario</span>
+                <span class="arch-key"><i class="line-dashed"></i>Instalación única</span>
+              </span>
+            </figcaption>
+
+            <ol class="arch-pipeline" aria-label="Flujo técnico de Jellyfin en Samsung Orsay">
+              <li class="arch-node">
+                <div class="arch-node-top">
+                  <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-media"/></svg></span>
+                  <span class="arch-step mono">01 · Preparación</span>
+                </div>
+                <strong>Python + FFmpeg</strong>
+                <ul class="arch-specs">
+                  <li>H.264 8-bit · hasta 1080p</li>
+                  <li>1 audio AAC estéreo por MP4</li>
+                  <li>Subtítulos SRT + volumen TV</li>
+                </ul>
+              </li>
+
+              <li class="arch-link" aria-hidden="true">
+                <span class="arch-proto mono">MP4 · SRT</span>
+                <span class="arch-track"><i class="arch-pulse"></i></span>
+              </li>
+
+              <li class="arch-node">
+                <div class="arch-node-top">
+                  <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-server"/></svg></span>
+                  <span class="arch-step mono">02 · Servidor</span>
+                </div>
+                <strong>Jellyfin en Linux</strong>
+                <ul class="arch-specs">
+                  <li>Servicio <span class="mono">systemd --user</span></li>
+                  <li>Versiones por idioma y series</li>
+                  <li>Entrega directa sin HLS</li>
+                </ul>
+              </li>
+
+              <li class="arch-link" aria-hidden="true">
+                <span class="arch-proto mono">Solo LAN</span>
+                <span class="arch-track"><i class="arch-pulse"></i></span>
+              </li>
+
+              <li class="arch-node">
+                <div class="arch-node-top">
+                  <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-lan"/></svg></span>
+                  <span class="arch-step mono">03 · Red local</span>
+                </div>
+                <strong>LAN doméstica</strong>
+                <ul class="arch-specs">
+                  <li>Tráfico 100 % interno</li>
+                  <li>Sin puertos a Internet</li>
+                  <li>Sumar títulos sin reinstalar</li>
+                </ul>
+              </li>
+
+              <li class="arch-link" aria-hidden="true">
+                <span class="arch-proto mono">Directo</span>
+                <span class="arch-track"><i class="arch-pulse"></i></span>
+              </li>
+
+              <li class="arch-node arch-node-tv">
+                <div class="arch-node-top">
+                  <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-tv"/></svg></span>
+                  <span class="arch-step mono">04 · Televisor</span>
+                  <span class="tv-standby-led" aria-hidden="true"></span>
+                </div>
+                <strong>Samsung Orsay</strong>
+                <ul class="arch-specs">
+                  <li>Motor fijo 1920×1080</li>
+                  <li>UI propia sin flexbox</li>
+                  <li>Control remoto físico</li>
+                </ul>
+              </li>
+            </ol>
+
+            <div class="arch-bypass">
+              <span class="bypass-rail left" aria-hidden="true"></span>
+              <p class="bypass-pill mono"><strong>Instalación única</strong> · HTTP local (XML + ZIP) → Widget Orsay · sin tocar firmware</p>
+              <span class="bypass-rail right" aria-hidden="true"></span>
+            </div>
+          </figure>
         </div>
       </article>
 
