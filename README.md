@@ -2,7 +2,7 @@
 
 [Abrir el portafolio](https://matias-vigneau.vercel.app/) · [Vista de escritorio](https://matias-vigneau.vercel.app/vistas/escritorio.webp) · [Vista de celular](https://matias-vigneau.vercel.app/vistas/celular.webp)
 
-Sitio estático en español organizado como una mesa de pruebas que se recorre haciendo scroll: portada con campo interactivo de partículas en rojo y tres estaciones verificables (**Teclea.io**, **DNS protector** y **Jellyfin en Samsung Orsay**), cada una con su propio gesto interactivo en el flujo principal y detalle técnico expandible. Construido con HTML, CSS y módulos ES nativos sin frameworks ni dependencias externas.
+Sitio estático en español organizado como una mesa de pruebas. El panel de partículas abre tres microdemos que enlazan a **Teclea.io**, **DNS protector** y **Reviví mi TV antigua**. Cada proyecto tiene una demostración y detalles técnicos. Construido con HTML, CSS y módulos ES nativos.
 
 ## Vista local
 
@@ -16,7 +16,7 @@ Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abr
 - `molecules.js`: motor de partículas interactivo sobre `requestAnimationFrame` con integración por tiempo transcurrido, respuesta inmediata al puntero/toque, pausa fuera de pantalla y respeto a `prefers-reduced-motion`.
 - `js/`: módulos pequeños por responsabilidad (`dom.js`, `particles-ui.js`, `typing-demo.js`, `dns-explorer.js`, `orsay-viewer.js`, `court-demo.js`, `bench-nav.js`).
 - `favicon.svg`: letra tipográfica `V` limpia para la pestaña del navegador.
-- `assets/`: captura real de Teclea.io, vistas del televisor Samsung Orsay y tipografías locales (`Space Grotesk`, `IBM Plex Sans`, `IBM Plex Mono`).
+- `assets/`: captura de Teclea.io, vistas del widget MatiFlix con datos de ejemplo y tipografías locales (`Space Grotesk`, `IBM Plex Sans`, `IBM Plex Mono`).
 - `vistas/`: capturas públicas de escritorio (`escritorio.webp`), móvil (`celular.webp`) y tarjeta social (`portada.jpg`).
 
 ## Despliegue

@@ -18,6 +18,8 @@ export function initHeroDemos(screen, field) {
   const phraseEl = $('#micro-phrase', screen);
   const keyHint = $('#micro-key-hint', screen);
   const typeStatus = $('#micro-type-status', screen);
+  const tecleaProject = $('#proyecto-teclea');
+  const tecleaTitle = $('#title-teclea', tecleaProject);
   const category = $('#micro-dns-category', screen);
   const dnsResults = $('#micro-dns-results', screen);
   const tv = $('#micro-tv', screen);
@@ -28,6 +30,7 @@ export function initHeroDemos(screen, field) {
 
   input.maxLength = typingPhrase.length;
   let active = 'signal';
+  let typingTimer;
   let orsayTimer;
   let orsayStep = -1;
 
@@ -36,7 +39,7 @@ export function initHeroDemos(screen, field) {
     return STRIP_ACCENT[char] || char;
   }
 
-  function renderTyping() {
+  function renderTyping(completeText = 'Línea lista') {
     const typed = input.value;
     const key = nextKey();
     phraseEl.innerHTML = [...typingPhrase].map((char, index) => {
@@ -45,12 +48,24 @@ export function initHeroDemos(screen, field) {
     }).join('');
     keyHint.textContent = key
       ? `Tecla ${key === ' ' ? 'espacio' : key.toUpperCase()} · ${FINGER_MAP[typingPhrase[typed.length]] || 'Teclado'}`
-      : typed === typingPhrase ? 'Línea lista' : 'Revisa las letras marcadas';
+      : typed === typingPhrase ? completeText : 'Revisa las letras marcadas';
     typeStatus.textContent = key ? '' : keyHint.textContent;
     if (active === 'teclea') field.setForm({ shape: 'keyboard', key });
   }
 
-  input.addEventListener('input', renderTyping);
+  input.addEventListener('input', event => {
+    clearTimeout(typingTimer);
+    const ready = !event.isComposing && active === 'teclea' && input.value === typingPhrase;
+    renderTyping(ready ? 'Línea lista. Vamos a Teclea.io.' : undefined);
+    if (!ready) return;
+    typingTimer = setTimeout(() => {
+      input.blur();
+      if (location.hash !== '#proyecto-teclea') history.pushState(null, '', '#proyecto-teclea');
+      tecleaTitle.focus({ preventScroll: true });
+      tecleaProject.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth' });
+      keyHint.textContent = 'Línea lista';
+    }, 650);
+  });
   renderTyping();
 
   category.replaceChildren(...DNS_CATEGORIES.map(item => new Option(categoryLabels[item.id] || item.short, item.id)));
@@ -109,6 +124,7 @@ export function initHeroDemos(screen, field) {
   return form => {
     const previous = active;
     active = form.id;
+    if (active !== 'teclea') clearTimeout(typingTimer);
     if (previous === 'orsay' && active !== 'orsay') {
       clearTimeout(orsayTimer);
       showStep(-1);

@@ -166,15 +166,15 @@ export const DNS_PROFILES = [
 export const ORSAY_VIEWS = {
   catalogo: {
     src: './assets/orsay-catalogo.webp',
-    alt: 'Imagen referencial de un televisor Samsung con el catálogo de la interfaz de Jellyfin adaptada a Orsay.'
+    alt: 'Captura del catálogo de películas del widget MatiFlix para Samsung Orsay.'
   },
   series: {
     src: './assets/orsay-series.webp',
-    alt: 'Imagen referencial de un televisor Samsung con la sección Series de Jellyfin en Orsay con selector directo de capítulos por temporada.'
+    alt: 'Captura de la sección Series del widget MatiFlix para Samsung Orsay.'
   },
   idioma: {
     src: './assets/orsay-idioma.webp',
-    alt: 'Imagen referencial de un televisor Samsung con el selector de idioma de audio (Español latino y Original inglés) y subtítulos SRT activos.'
+    alt: 'Vista compuesta de los controles de audio y subtítulos del widget MatiFlix para Samsung Orsay.'
   }
 };
 

@@ -4,7 +4,7 @@ const STATION_META = {
   hero:    { surface: 'dark',  themeColor: '#090a0d', badge: '', nav: '' },
   teclea:  { surface: 'dark',  themeColor: '#121419', badge: '01 · Teclea.io', nav: '#proyectos' },
   dns:     { surface: 'light', themeColor: '#f1efe9', badge: '02 · DNS protector', nav: '#proyectos' },
-  orsay:   { surface: 'dark',  themeColor: '#07080c', badge: '03 · Samsung Orsay', nav: '#proyectos' },
+  orsay:   { surface: 'dark',  themeColor: '#07080c', badge: '03 · Reviví mi TV antigua', nav: '#proyectos' },
   about:   { surface: 'light', themeColor: '#f5f3ef', badge: '', nav: '#sobre-mi' },
   contact: { surface: 'dark',  themeColor: '#090a0d', badge: '', nav: '#contacto' }
 };
