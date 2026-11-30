@@ -44,7 +44,8 @@
 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header class="site-header" id="inicio">
+  <div id="inicio" aria-hidden="true"></div>
+  <header class="site-header">
     <div class="wrap header-inner">
       <div class="brand-cluster">
         <a class="wordmark" href="#inicio" aria-label="Matías Vigneau, inicio">Matías Vigneau<span class="brand-dot" aria-hidden="true">.</span></a>
@@ -81,6 +82,17 @@
               <a class="text-link" href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
               <a class="text-link" href="https://www.linkedin.com/in/matiasvigneau/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
             </div>
+            <section class="hero-stack" id="herramientas" aria-labelledby="stack-title">
+              <div class="hero-stack-heading">
+                <h2 id="stack-title">Mi stack</h2>
+                <a class="text-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              </div>
+              <dl>
+                <div><dt>Desarrollo</dt><dd>JavaScript, Node.js, Express, Python, PostgreSQL</dd></div>
+                <div><dt>Sistemas</dt><dd>Linux, Docker, systemd, FFmpeg</dd></div>
+                <div><dt>Redes</dt><dd>DNS, Wireshark, pytest</dd></div>
+              </dl>
+            </section>
           </div>
 
           <div class="bench-screen" role="group" aria-label="Panel interactivo de proyectos">
@@ -146,7 +158,7 @@
           </div>
         </div>
 
-        <nav class="bench-index" id="proyectos" aria-label="Estaciones en la mesa de pruebas">
+        <nav class="bench-index" aria-label="Estaciones en la mesa de pruebas">
           <a class="bench-slot" href="#proyecto-teclea">
             <span class="slot-num mono">01</span>
             <span class="slot-copy"><strong>Teclea.io</strong><span>Lección en vivo con guía de dedos</span></span>
@@ -168,6 +180,7 @@
 
     <!-- ESTACIÓN 01 · TECLEA.IO (EL TECLADO SOBRE LA MESA) -->
     <article class="station station-teclea" id="proyecto-teclea" data-station="teclea" aria-labelledby="title-teclea">
+      <span class="station-anchor" id="proyectos" aria-hidden="true"></span>
       <div class="station-rail rail-dark mono" aria-hidden="true">
         <div class="wrap rail-inner">
           <span class="rail-live"><i class="rail-dot"></i>ESTACIÓN 01 · TECLADO ISO ESPAÑOL · GUÍA DE DEDOS</span>
@@ -530,14 +543,6 @@
           <div>
             <dt>Sistemas en terreno <span class="mono">Linux · Hardware</span></dt>
             <dd>Uso Linux a diario, automatizo servicios locales con systemd y Bash, y fuera de la universidad he diagnosticado y reparado computadores de compañeros de trabajo.</dd>
-          </div>
-          <div>
-            <dt>Herramientas</dt>
-            <dd>
-              <span class="tool-group"><strong>Desarrollo:</strong> JavaScript, Node.js, Python, C++, Java y PostgreSQL.</span>
-              <span class="tool-group"><strong>Sistemas y redes:</strong> Linux, Docker, systemd, FFmpeg y Wireshark.</span>
-              <a class="text-link stack-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver mi stack completo en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-            </dd>
           </div>
         </dl>
       </div>

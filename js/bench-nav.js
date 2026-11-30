@@ -10,7 +10,7 @@ const STATION_META = {
 };
 
 export function initBenchNav() {
-  const sections = [...document.querySelectorAll('[data-station]')];
+  const sections = [...document.querySelectorAll('main [data-station]')];
   if (!sections.length) return;
 
   const header = $('.site-header');
@@ -25,12 +25,18 @@ export function initBenchNav() {
   function update() {
     scheduled = false;
     const probeY = (header ? header.offsetHeight : 64) + 12;
+    const bands = sections.map(el => ({ id: el.dataset.station, rect: el.getBoundingClientRect() }));
     let active = sections[0].dataset.station || 'hero';
 
-    for (const el of sections) {
-      if (el.getBoundingClientRect().top <= probeY) {
-        active = el.dataset.station || active;
-      }
+    for (const { id, rect } of bands) if (rect.top <= probeY) active = id || active;
+
+    for (const link of rulerLinks) {
+      const box = link.getBoundingClientRect();
+      if (!box.height) continue;
+      const y = box.top + box.height / 2;
+      const band = bands.find(({ rect }) => rect.top <= y && y < rect.bottom);
+      const surface = STATION_META[band?.id]?.surface || 'dark';
+      if (link.dataset.surface !== surface) link.dataset.surface = surface;
     }
 
     if (active === current) return;
