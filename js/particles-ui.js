@@ -1,50 +1,51 @@
 import { $, escapeHTML } from './dom.js';
+import { initHeroDemos } from './hero-demos.js';
 import { createParticleField } from '../molecules.js';
 
 export function initParticlesUI(forms) {
   const heroCanvas = $('#hero-field');
-  const tabsEl = $('#form-tabs');
-  const announceEl = $('#field-announce');
-  const barEl = $('.screen-bar');
-  const prevBtn = $('#field-prev');
-  const nextBtn = $('#field-next');
+  const screen = $('.bench-screen');
+  const tabs = $('#form-tabs');
+  const announce = $('#field-announce');
+  const bar = $('.screen-bar');
 
-  if (heroCanvas && tabsEl && forms.length) {
+  if (heroCanvas && screen && tabs && forms.length) {
     const heroField = createParticleField(heroCanvas, forms[0]);
+    const showDemo = initHeroDemos(screen, heroField);
     let formIndex = 0;
 
-    tabsEl.innerHTML = forms.map((form, i) => `
-      <button type="button" class="form-tab" data-index="${i}" aria-pressed="${i === 0}">
-        <span class="tab-num">0${i + 1}</span><span>${escapeHTML(form.name)}</span>
+    tabs.innerHTML = forms.map((form, index) => `
+      <button type="button" class="form-tab" data-index="${index}" aria-pressed="${index === 0}"${index === 0 ? '' : ` aria-controls="micro-${form.id}"`}>
+        <span class="tab-num" aria-hidden="true">0${index + 1}</span><span>${escapeHTML(form.name)}</span>
       </button>
     `).join('');
+
+    const buttons = [...tabs.querySelectorAll('.form-tab')];
 
     function selectForm(index) {
       formIndex = (index + forms.length) % forms.length;
       const form = forms[formIndex];
-      heroField.setForm(form);
-      for (const btn of tabsEl.querySelectorAll('.form-tab')) {
-        btn.setAttribute('aria-pressed', String(Number(btn.dataset.index) === formIndex));
+      showDemo(form);
+      for (const [buttonIndex, button] of buttons.entries()) {
+        button.setAttribute('aria-pressed', String(buttonIndex === formIndex));
       }
-      if (announceEl) announceEl.textContent = `Forma activa: ${form.name}`;
+      if (announce) announce.textContent = `Vista activa: ${form.name}`;
     }
 
-    tabsEl.addEventListener('click', event => {
-      const btn = event.target.closest('.form-tab');
-      if (btn) selectForm(Number(btn.dataset.index));
+    tabs.addEventListener('click', event => {
+      const button = event.target.closest('.form-tab');
+      if (button) selectForm(Number(button.dataset.index));
     });
-    prevBtn?.addEventListener('click', () => selectForm(formIndex - 1));
-    nextBtn?.addEventListener('click', () => selectForm(formIndex + 1));
-    barEl?.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        selectForm(formIndex + (event.key === 'ArrowLeft' ? -1 : 1));
-      }
+    $('#field-prev')?.addEventListener('click', () => selectForm(formIndex - 1));
+    $('#field-next')?.addEventListener('click', () => selectForm(formIndex + 1));
+    bar?.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      selectForm(formIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+      if (tabs.contains(event.target)) buttons[formIndex].focus();
     });
   }
 
   const horizonCanvas = $('#horizon-field');
-  if (horizonCanvas) {
-    createParticleField(horizonCanvas, { shape: 'horizon' });
-  }
+  if (horizonCanvas) createParticleField(horizonCanvas, { shape: 'horizon' });
 }

@@ -218,6 +218,130 @@ function textTargets(text, width, height) {
   return dots;
 }
 
+// Draw small diagrams in a fixed coordinate space, then space their particles
+// in screen pixels so the same outlines stay legible on phones and desktops.
+function particlePlot(width, height, drawingWidth, drawingHeight) {
+  const scale = Math.min(width * 0.84 / drawingWidth, height * 0.74 / drawingHeight);
+  const left = (width - drawingWidth * scale) / 2;
+  const top = (height - drawingHeight * scale) / 2;
+  const spacing = clamp(width / 140, 3.1, 5.1) / scale;
+  const radius = clamp(scale * 0.87, 0.9, 1.55);
+  const dots = [];
+
+  function dot(x, y, ink, mark = {}) {
+    dots.push({ x: left + x * scale, y: top + y * scale, z: 0, r: radius, ink, baseInk: ink, ...mark });
+  }
+
+  function line(points, ink, mark) {
+    let carry = 0;
+    for (let i = 1; i < points.length; i++) {
+      const [x0, y0] = points[i - 1];
+      const [x1, y1] = points[i];
+      const length = Math.hypot(x1 - x0, y1 - y0);
+      if (!length) continue;
+      for (; carry < length; carry += spacing) {
+        const t = carry / length;
+        dot(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, ink, mark);
+      }
+      carry -= length;
+    }
+  }
+
+  function ring(x, y, r, ink, mark) {
+    const points = Array.from({ length: 25 }, (_, i) => {
+      const angle = i / 24 * TAU;
+      return [x + Math.cos(angle) * r, y + Math.sin(angle) * r];
+    });
+    line(points, ink, mark);
+  }
+
+  function box(x, y, w, h, r, ink, mark) {
+    const points = [];
+    const corners = [[x + w - r, y + r], [x + w - r, y + h - r], [x + r, y + h - r], [x + r, y + r]];
+    for (let i = 0; i < corners.length; i++) {
+      const [cx, cy] = corners[i];
+      for (let j = 0; j <= 4; j++) {
+        const angle = (i - 1 + j / 4) * Math.PI / 2;
+        points.push([cx + Math.cos(angle) * r, cy + Math.sin(angle) * r]);
+      }
+    }
+    points.push(points[0]);
+    line(points, ink, mark);
+  }
+
+  return { dots, dot, line, ring, box };
+}
+
+function keyboardTargets(width, height) {
+  const { dots, box, dot, line } = particlePlot(width, height, 224, 102);
+  box(2, 2, 220, 96, 12, 6);
+  box(7, 7, 210, 87, 8, 2);
+  line([[24, 102], [200, 102]], 3);
+  const rows = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
+  rows.forEach((row, i) => {
+    const startX = (224 - (row.length * 19 - 4)) / 2;
+    const y = 14 + i * 19;
+    Array.from(row).forEach((key, j) => {
+      const x = startX + j * 19;
+      const accent = key === 'f' || key === 'j';
+      box(x, y, 15, 14, 2, accent ? 5 : 3, { key });
+      dot(x + 7.5, y + 7, accent ? 6 : 1, { key, keyCenter: true });
+    });
+  });
+  box(66, 72, 92, 13, 3, 4, { key: ' ' });
+  line([[102, 78.5], [122, 78.5]], 2, { key: ' ', keyCenter: true });
+  return dots;
+}
+
+function routeTargets(width, height) {
+  const { dots, line, ring, dot } = particlePlot(width, height, 232, 110);
+  const start = 23, fork = 98, end = 197;
+  line([[start, 55], [fork, 55]], 5, { trace: true });
+  line([[fork, 55], [125, 24], [end, 24]], 5, { trace: true });
+  line([[fork, 55], [125, 86], [end, 86]], 3, { trace: true });
+  line([[40, 63], [90, 63], [119, 94], [181, 94]], 2);
+  line([[109, 35], [122, 16], [181, 16]], 2);
+
+  ring(14, 55, 12, 5);
+  ring(14, 55, 6, 3);
+  dot(14, 55, 7);
+  ring(fork, 55, 5, 7);
+
+  for (const [y, ink] of [[24, 6], [86, 4]]) {
+    ring(211, y, 14, ink);
+    ring(211, y, 8, Math.max(2, ink - 2));
+    dot(211, y, 7);
+    line([[229, y - 8], [229, y + 8]], ink);
+  }
+  const first = dots.find(p => p.trace).x;
+  const last = dots.findLast(p => p.trace).x;
+  for (const p of dots) {
+    if (p.trace) p.travel = (p.x - first) / Math.max(1, last - first);
+  }
+  return dots;
+}
+
+function screenTargets(width, height) {
+  const { dots, box, dot, line, ring } = particlePlot(width, height, 248, 106);
+  [13, 45, 77].forEach((x, station) => {
+    ring(x, 55, 6.5, 5, { station });
+    dot(x, 55, 7, { station });
+    const last = x + (station === 2 ? 28 : 25);
+    line([[x + 8, 55], [last, 55]], 2, { station });
+  });
+  const television = { station: 3 };
+  box(108, 5, 134, 79, 8, 6, television);
+  box(114, 11, 122, 66, 5, 3, television);
+  for (const y of [24, 35, 46, 57, 68]) {
+    line([[122, y], [228, y]], 0, television);
+  }
+  line([[168, 30], [168, 57], [191, 43.5], [168, 30]], 7, television);
+  line([[175, 84], [175, 97]], 5, television);
+  line([[148, 101], [202, 101]], 5, television);
+  dot(232, 81, 7, television);
+  return dots;
+}
+
 export function createParticleField(canvas, initial = { shape: 'signal' }) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return { setForm() {}, pulse() {}, destroy() {} };
@@ -230,12 +354,29 @@ export function createParticleField(canvas, initial = { shape: 'signal' }) {
   let particles = [], waves = [], pointer = null;
   let visible = false, disposed = false, frame = 0, previousTime = 0, phase = 0;
   let settled = true, touchStart = null, touchTimer = 0;
+  let traceTime = null;
 
   function buildTargets() {
     if (form.text) return textTargets(form.text, width, height);
     if (form.shape === 'horizon') return horizonTargets(width, height);
     if (form.shape === 'vmark') return vmarkTargets(width, height);
+    if (form.shape === 'keyboard') return keyboardTargets(width, height);
+    if (form.shape === 'routes') return routeTargets(width, height);
+    if (form.shape === 'screen') return screenTargets(width, height);
     return signalTargets(width, height);
+  }
+
+  function groupByInk() {
+    for (const group of inks) group.length = 0;
+    for (const p of particles) {
+      if (p.key !== undefined) {
+        p.ink = p.key === form.key ? (p.keyCenter ? 5 : 7) : p.baseInk;
+      }
+      if (p.station !== undefined) {
+        p.ink = form.step == null || p.station <= form.step ? p.baseInk : Math.min(p.baseInk, 2);
+      }
+      inks[p.ink].push(p);
+    }
   }
 
   function rebuild(animate) {
@@ -246,8 +387,7 @@ export function createParticleField(canvas, initial = { shape: 'signal' }) {
       const prior = animate && old.length ? old[Math.floor(i * old.length / targets.length)] : null;
       return { ...target, px: prior?.px ?? target.x, py: prior?.py ?? target.y, vx: 0, vy: 0 };
     });
-    for (const group of inks) group.length = 0;
-    for (const p of particles) inks[p.ink].push(p);
+    groupByInk();
     settled = !animate;
     draw(0, true);
     schedule();
@@ -364,6 +504,20 @@ export function createParticleField(canvas, initial = { shape: 'signal' }) {
       ctx.fill();
     }
 
+    if (traceTime !== null) {
+      traceTime += dt;
+      const progress = traceTime / 42;
+      ctx.fillStyle = CRIMSON[7];
+      ctx.beginPath();
+      for (const p of particles) {
+        if (!p.trace || Math.abs(p.travel - progress) > 0.075) continue;
+        ctx.moveTo(p.px + p.r * 1.35, p.py);
+        ctx.arc(p.px, p.py, p.r * 1.35, 0, TAU);
+      }
+      ctx.fill();
+      if (progress > 1.075) traceTime = null;
+    }
+
     for (let w = 0; w < waves.length; w++) {
       const wave = waves[w];
       const opacity = Math.max(0, 1 - wave.radius / wave.limit) * 0.30;
@@ -391,7 +545,7 @@ export function createParticleField(canvas, initial = { shape: 'signal' }) {
 
   function schedule() {
     if (!frame && !disposed && visible && !document.hidden && !motion.matches
-        && width && height && (hasAmbientDrift() || !settled || waves.length)) {
+        && width && height && (hasAmbientDrift() || !settled || waves.length || traceTime !== null)) {
       frame = requestAnimationFrame(tick);
     }
   }
@@ -408,13 +562,21 @@ export function createParticleField(canvas, initial = { shape: 'signal' }) {
     const nextWidth = Math.round(rect.width), nextHeight = Math.round(rect.height);
     const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
     if (!nextWidth || !nextHeight || (width === nextWidth && height === nextHeight && dpr === nextDpr)) return;
+    const keepMorph = width > 0 && height > 0 && visible && !motion.matches && !settled;
+    if (keepMorph) {
+      const sx = nextWidth / width, sy = nextHeight / height;
+      for (const p of particles) {
+        p.px *= sx;
+        p.py *= sy;
+      }
+    }
     width = nextWidth;
     height = nextHeight;
     dpr = nextDpr;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     waves = [];
-    rebuild(false);
+    rebuild(keepMorph);
   }
 
   function position(event) {
@@ -485,6 +647,7 @@ export function createParticleField(canvas, initial = { shape: 'signal' }) {
   motion.addEventListener('change', () => {
     pointer = null;
     waves = [];
+    traceTime = null;
     phase = 0;
     rebuild(false);
     resume();
@@ -497,12 +660,26 @@ export function createParticleField(canvas, initial = { shape: 'signal' }) {
 
   return {
     setForm(next) {
-      if (disposed || (next.text === form.text && next.shape === form.shape)) return;
+      if (disposed) return;
+      const sameShape = next.text === form.text && next.shape === form.shape;
+      if (sameShape && next.key === form.key && next.step === form.step) return;
       form = next;
+      if (sameShape) {
+        groupByInk();
+        if (width && height) draw(0, true);
+        return;
+      }
+      traceTime = next.shape === 'routes' && !motion.matches ? 0 : null;
       rebuild(!motion.matches && visible);
     },
     pulse() {
-      if (!disposed && width && height) emitWave({ x: width / 2, y: height / 2 });
+      if (disposed || !width || !height || motion.matches) return;
+      if (form.shape === 'routes') {
+        traceTime = 0;
+        schedule();
+      } else {
+        emitWave({ x: width / 2, y: height / 2 });
+      }
     },
     destroy() {
       disposed = true;

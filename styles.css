@@ -452,6 +452,221 @@ h1 {
 .screen-btn { color: #e8e3df; border-color: #343846; }
 .screen-btn:hover { background: #1e191a; border-color: var(--ember); color: #ffffff; }
 
+/* The screen's demonstrations use the same surface and accents as the signal. */
+.bench-screen:is([data-demo="teclea"], [data-demo="dns"], [data-demo="orsay"]) .screen-stage {
+  width: 100%;
+  aspect-ratio: 2.4;
+  min-height: 156px;
+}
+.screen-micro[hidden],
+.micro-panel[hidden],
+.micro-television[hidden] { display: none; }
+.screen-micro {
+  min-width: 0;
+  background: linear-gradient(120deg, #17181e, #101117 74%);
+  color: var(--obs-ink);
+  color-scheme: dark;
+}
+.micro-panel {
+  padding: clamp(12px, 2.2vw, 20px);
+  border-top: 1px solid #272832;
+}
+.micro-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 11px;
+}
+.micro-label {
+  font: 600 16px/1.3 var(--display);
+  letter-spacing: -0.025em;
+}
+.micro-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  border-bottom: 1px solid rgba(255, 138, 141, 0.28);
+  color: var(--ember-bright);
+  font-size: 13px;
+  font-weight: 500;
+}
+.micro-project-link:hover { color: #fff6f6; border-color: var(--ember); }
+.micro-project-link .icon { width: 13px; height: 13px; }
+.micro-content { display: grid; min-width: 0; gap: 9px; }
+.micro-phrase {
+  min-width: 0;
+  padding: 7px 10px;
+  border-left: 2px solid var(--ember);
+  border-radius: 0 5px 5px 0;
+  background-color: #0d0e13;
+  color: #b1b4bf;
+  font: 500 clamp(14px, 1.6vw, 18px)/1.7 var(--mono);
+  overflow-wrap: anywhere;
+}
+.micro-phrase .is-done { color: #f8f3ef; }
+.micro-phrase .is-next {
+  border-radius: 2px;
+  background-color: var(--red-soft);
+  color: var(--red-ink);
+}
+.micro-phrase .is-error {
+  color: #ffc0c2;
+  background-color: #60272f;
+  text-decoration: underline;
+}
+.micro-type-input,
+.micro-control select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #454754;
+  border-radius: 6px;
+  background-color: #101117;
+  color: var(--obs-ink);
+  font: 400 16px/1.3 var(--sans);
+}
+.micro-type-input { width: 100%; }
+.micro-type-input::placeholder { color: #a5a9b5; }
+.micro-hint,
+.micro-note {
+  min-width: 0;
+  color: #b4b7c2;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.micro-hint:empty,
+.micro-note:empty { display: none; }
+.micro-control {
+  display: flex;
+  align-items: center;
+  gap: 7px 12px;
+  color: #d2d1d7;
+  font-size: 13px;
+}
+.micro-control select { flex: 1 1 min-content; }
+.micro-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.micro-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #31343d;
+  border-top: 2px solid #aaacb8;
+  border-radius: 6px;
+  background-color: #0e1015;
+  color: #c2c3cc;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.micro-result:first-child { border-top-color: var(--ember); }
+.micro-result strong {
+  color: #f3f1ef;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.micro-result output {
+  color: #f3f1ef;
+  font: 500 clamp(16px, 2.3vw, 22px)/1.25 var(--mono);
+}
+.micro-result:first-child output { color: #ffaaaa; }
+.micro-result::after {
+  --meter-ink: #a9acb9;
+  content: "";
+  height: 3px;
+  margin-top: auto;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--meter-ink) var(--micro-rate, 0%), #30323c var(--micro-rate, 0%));
+}
+.micro-result:first-child::after { --meter-ink: var(--ember); }
+.micro-orsay-controls {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.micro-orbit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, max-content));
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+  padding: 0;
+  list-style: none;
+  color: #b4b7c2;
+  font: 400 12px/1.25 var(--mono);
+}
+.micro-orbit li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 5px;
+  border-radius: 4px;
+}
+.micro-orbit li + li::before { color: #858899; content: "›"; }
+.micro-orbit li[data-visited]:not([data-visited="false"]) { color: #f4eeeb; }
+.micro-orbit li[data-active]:not([data-active="false"]) {
+  background-color: #542529;
+  color: #fff5f3;
+}
+.micro-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  max-width: 100%;
+  padding: 5px 11px;
+  border: 1px solid #714349;
+  border-radius: 6px;
+  background-color: #2b1a21;
+  color: #fff0f0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.micro-play:not(:disabled):hover { background-color: #542529; border-color: var(--ember); }
+.micro-play:disabled { cursor: wait; opacity: .74; }
+.micro-television {
+  min-width: 0;
+  width: min(100%, 380px);
+  overflow: hidden;
+  border: 1px solid #31343d;
+  border-radius: 7px;
+  background-color: #0a0b10;
+}
+.micro-television img { width: 100%; }
+.micro-television figcaption {
+  padding: 5px 8px;
+  color: #aeb1be;
+  font-size: 12px;
+}
+.screen-stage > .micro-television:not([hidden]) {
+  position: absolute;
+  inset: 8px;
+  z-index: 1;
+  display: grid;
+  width: auto;
+}
+.screen-stage > .micro-television img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.bench-screen[data-tv="on"] .micro-television { animation: micro-tv-reveal 180ms ease-out both; }
+@keyframes micro-tv-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* 3-Station Bench Map strip at the foot of the hero */
 .bench-index {
   margin-top: clamp(32px, 4.4vw, 52px);
@@ -1392,6 +1607,12 @@ h1 {
   .nav-contact .icon { display: none; }
   .site-nav { gap: 9px; font-size: 12.5px; }
   .wordmark { font-size: 16px; }
+  .form-tab { gap: 4px; padding-inline: 6px; }
+  .micro-panel { padding: 12px; }
+  .micro-head { gap: 4px 10px; }
+  .micro-control { flex-wrap: wrap; }
+  .micro-control select { flex-basis: 100%; }
+  .micro-result { padding-inline: 7px; }
   .typing-bench { padding: 14px 12px; }
   .mini-keyboard { padding: 8px 6px 9px; gap: 4px; }
   .kb-row { gap: 3px; }
@@ -1413,6 +1634,8 @@ h1 {
   .fg-bar { width: 10px; }
   .fg-thumb .fg-bar { width: 28px; }
   .fg-label { font-size: 8.5px; }
+  .micro-orbit { gap: 3px; font-size: 11px; }
+  .micro-orbit li { padding-inline: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

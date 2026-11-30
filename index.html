@@ -83,7 +83,7 @@
             </div>
           </div>
 
-          <figure class="bench-screen">
+          <div class="bench-screen" role="group" aria-label="Panel interactivo de proyectos">
             <div class="screen-stage">
               <span class="corner tl" aria-hidden="true"></span>
               <span class="corner tr" aria-hidden="true"></span>
@@ -91,16 +91,59 @@
               <span class="corner br" aria-hidden="true"></span>
               <canvas class="field-canvas" id="hero-field" aria-hidden="true"></canvas>
               <div class="field-fallback" aria-hidden="true">Matías Vigneau</div>
+              <figure class="micro-television" id="micro-tv" hidden>
+                <img src="./assets/orsay-catalogo.webp" width="1200" height="750" alt="Imagen referencial del catálogo de Jellyfin en la Samsung Orsay." decoding="async">
+              </figure>
             </div>
-            <figcaption class="screen-bar">
-              <div class="form-tabs" id="form-tabs" role="group" aria-label="Formas en pantalla"></div>
-              <div class="form-arrows" role="group" aria-label="Cambiar forma">
-                <button class="round screen-btn" type="button" id="field-prev" aria-label="Forma anterior"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
-                <button class="round screen-btn" type="button" id="field-next" aria-label="Forma siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+            <div class="screen-bar">
+              <div class="form-tabs" id="form-tabs" role="group" aria-label="Explorar proyectos"></div>
+              <div class="form-arrows" role="group" aria-label="Cambiar vista">
+                <button class="round screen-btn" type="button" id="field-prev" aria-label="Vista anterior"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+                <button class="round screen-btn" type="button" id="field-next" aria-label="Vista siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
               </div>
               <span class="sr-only" id="field-announce" aria-live="polite"></span>
-            </figcaption>
-          </figure>
+            </div>
+            <div class="screen-micro">
+              <div class="micro-panel" id="micro-teclea" hidden>
+                <div class="micro-head">
+                  <strong class="micro-label">Escribe una línea</strong>
+                  <a class="micro-project-link" href="#proyecto-teclea">Ver Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+                </div>
+                <div class="micro-content micro-typing">
+                  <p id="micro-phrase" class="micro-phrase"></p>
+                  <input id="micro-type-input" class="micro-type-input" type="text" aria-label="Escribe la frase de práctica" aria-describedby="micro-phrase" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí">
+                  <p class="micro-hint" id="micro-key-hint"></p>
+                  <p class="sr-only" id="micro-type-status" role="status"></p>
+                </div>
+              </div>
+              <div class="micro-panel" id="micro-dns" hidden>
+                <div class="micro-head">
+                  <strong class="micro-label">Compara dos proveedores</strong>
+                  <a class="micro-project-link" href="#proyecto-dns">Ver la comparación <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+                </div>
+                <div class="micro-content micro-dns">
+                  <label class="micro-control" for="micro-dns-category">Categoría <select id="micro-dns-category"></select></label>
+                  <div class="micro-results" id="micro-dns-results" role="status"></div>
+                  <p class="micro-note">Dominios bloqueados en el estudio de DNS protector.</p>
+                </div>
+              </div>
+              <div class="micro-panel" id="micro-orsay" hidden>
+                <div class="micro-head">
+                  <strong class="micro-label">Del PC a la tele</strong>
+                  <a class="micro-project-link" href="#proyecto-orsay">Ver el montaje <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+                </div>
+                <div class="micro-content micro-orsay">
+                  <ol class="micro-orbit" aria-label="Recorrido de la película">
+                    <li>PC</li><li>Jellyfin</li><li>Red local</li><li>Televisor</li>
+                  </ol>
+                  <div class="micro-orsay-controls">
+                    <button type="button" class="micro-play" id="micro-play">Reproducir recorrido</button>
+                    <p class="micro-note" id="micro-orsay-status" role="status"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <nav class="bench-index" id="proyectos" aria-label="Estaciones en la mesa de pruebas">

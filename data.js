@@ -1,8 +1,8 @@
 export const PARTICLE_FORMS = [
   { id: 'signal', name: 'Señal', shape: 'signal' },
-  { id: 'teclea', name: 'Teclea.io', text: 'TECLEA.IO' },
-  { id: 'dns', name: 'DNS', text: 'DNS' },
-  { id: 'orsay', name: 'Orsay', text: 'ORSAY' }
+  { id: 'teclea', name: 'Teclea.io', shape: 'keyboard' },
+  { id: 'dns', name: 'DNS', shape: 'routes' },
+  { id: 'orsay', name: 'Orsay', shape: 'screen' }
 ];
 
 export const TYPING_LINES = [
