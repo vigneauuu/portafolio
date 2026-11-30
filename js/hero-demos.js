@@ -86,7 +86,6 @@ export function initHeroDemos(screen, field) {
     tv.hidden = !complete;
     if (complete) screen.dataset.tv = 'on';
     else delete screen.dataset.tv;
-    screen.dataset.playing = String(step >= 0 && !complete);
     play.textContent = complete ? 'Repetir recorrido' : step >= 0 ? 'Reiniciar recorrido' : 'Reproducir recorrido';
     orsayStatus.textContent = complete ? 'La película llega al televisor.' : '';
     if (active === 'orsay') field.setForm({ shape: 'screen', step });
