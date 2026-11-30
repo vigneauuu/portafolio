@@ -35,15 +35,57 @@ export const FINGER_MAP = {
   ' ': 'Pulgar'
 };
 
+export const FINGER_SLOTS = [
+  { id: 'Meñique izq.', hand: 'left',  short: 'Mñ', height: 22 },
+  { id: 'Anular izq.',  hand: 'left',  short: 'An', height: 30 },
+  { id: 'Medio izq.',   hand: 'left',  short: 'Md', height: 34 },
+  { id: 'Índice izq.',  hand: 'left',  short: 'Ín', height: 28 },
+  { id: 'Pulgar',       hand: 'thumb', short: 'Espacio', height: 14 },
+  { id: 'Índice der.',  hand: 'right', short: 'Ín', height: 28 },
+  { id: 'Medio der.',   hand: 'right', short: 'Md', height: 34 },
+  { id: 'Anular der.',  hand: 'right', short: 'An', height: 30 },
+  { id: 'Meñique der.', hand: 'right', short: 'Mñ', height: 22 }
+];
+
 // Verified public results from vigneauuu/Practica_DNS_VPN
 // Source: docs/evidencia/benchmark-pdns-2026-11-26.json (DoH HTTP/2, registros A, 43.840 consultas)
 export const DNS_CATEGORIES = [
-  { id: 'adultos_reg', short: 'Adulto reg.', detail: 'UE/Ofcom (n=22)' },
-  { id: 'adultos_cand', short: 'Adulto UT1', detail: 'Muestra A–Z (n=129)' },
-  { id: 'apuestas_subtel', short: 'Apuestas CL', detail: 'Subtel (n=42)' },
-  { id: 'apuestas_cand', short: 'Apuestas SB', detail: 'Muestra A–Z (n=127)' },
-  { id: 'armas_verif', short: 'Armas', detail: 'Oficiales (n=13)' },
-  { id: 'educativo_verif', short: 'Educativo', detail: 'CRUCH/IPEDS (n=166)' }
+  {
+    id: 'adultos_reg',
+    short: 'Adulto reg.',
+    detail: 'UE/Ofcom (n=22)',
+    queryNote: '22 dominios regulados (lista UE / Ofcom) evaluados por DoH HTTP/2 en registros A.'
+  },
+  {
+    id: 'adultos_cand',
+    short: 'Adulto UT1',
+    detail: 'Muestra A–Z (n=129)',
+    queryNote: '129 dominios de muestra A–Z (UT1) para medir cobertura real fuera de los dominios más conocidos.'
+  },
+  {
+    id: 'apuestas_subtel',
+    short: 'Apuestas CL',
+    detail: 'Subtel (n=42)',
+    queryNote: '42 dominios de apuestas publicados por Subtel en Chile: aquí aparecen las mayores diferencias entre proveedores.'
+  },
+  {
+    id: 'apuestas_cand',
+    short: 'Apuestas SB',
+    detail: 'Muestra A–Z (n=127)',
+    queryNote: '127 dominios de apuestas (muestra A–Z) consultados bajo las mismas condiciones de red.'
+  },
+  {
+    id: 'armas_verif',
+    short: 'Armas',
+    detail: 'Oficiales (n=13)',
+    queryNote: '13 sitios oficiales vinculados a armas incluidos para evaluar políticas estrictas de control infantil.'
+  },
+  {
+    id: 'educativo_verif',
+    short: 'Educativo',
+    detail: 'CRUCH/IPEDS (n=166)',
+    queryNote: '166 dominios universitarios (CRUCH e IPEDS) como control de falsos positivos: lo esperado es 0,0 %.'
+  }
 ];
 
 export const DNS_PROFILES = [
@@ -124,56 +166,17 @@ export const DNS_PROFILES = [
 export const ORSAY_VIEWS = {
   catalogo: {
     src: './assets/orsay-catalogo.webp',
-    alt: 'Televisor Samsung mostrando la interfaz de Jellyfin adaptada a Orsay con cinco películas reales de la biblioteca: Interstellar, Evil Dead: En llamas, Rebel Ridge, El robo perfecto 2 y La noche del demonio.'
+    alt: 'Imagen referencial de un televisor Samsung con el catálogo de la interfaz de Jellyfin adaptada a Orsay.'
   },
   series: {
     src: './assets/orsay-series.webp',
-    alt: 'Televisor Samsung mostrando la sección Series de Jellyfin en Orsay con Ozark, Rebelde y el selector directo de capítulos de la temporada 1.'
+    alt: 'Imagen referencial de un televisor Samsung con la sección Series de Jellyfin en Orsay con selector directo de capítulos por temporada.'
   },
   idioma: {
     src: './assets/orsay-idioma.webp',
-    alt: 'Televisor Samsung mostrando el selector de idioma de audio (Español latino y Original inglés) y subtítulos SRT activos sobre Interstellar.'
+    alt: 'Imagen referencial de un televisor Samsung con el selector de idioma de audio (Español latino y Original inglés) y subtítulos SRT activos.'
   }
 };
-
-export const ARCHIVE_PROJECTS = [
-  {
-    year: '2026',
-    title: 'SSH en Docker, Wireshark y RSA-OAEP / AES-GCM',
-    context: 'CIT2113 · Lab 4',
-    summary: 'Servidor SSH containerizado, captura de paquetes en Wireshark y descifrado híbrido verificado con informe en LaTeX.',
-    stack: ['Docker', 'Wireshark', 'RSA-OAEP', 'AES-GCM'],
-    url: 'https://github.com/vigneauuu/lab4-criptografia-ssh-aesgcm'
-  },
-  {
-    year: '2026',
-    title: 'API REST de tienda + Frontend conectado',
-    context: 'Desarrollo Web · UDP',
-    summary: 'Backend con Express, PostgreSQL, autenticación JWT y contrato OpenAPI acoplado a interfaz de catálogo y carrito.',
-    stack: ['Node.js', 'Express', 'PostgreSQL', 'JWT'],
-    url: 'https://github.com/vigneauuu/Entrega3WEB',
-    secondaryLabel: 'Frontend',
-    secondaryUrl: 'https://github.com/vigneauuu/Entrega4WEB'
-  },
-  {
-    year: '2026',
-    title: 'Mensajería distribuida AMQP con RabbitMQ',
-    context: 'Sistemas · Docker',
-    summary: 'Productor y consumidor en Python sobre RabbitMQ containerizado con observación del tráfico AMQP en red local.',
-    stack: ['Python', 'RabbitMQ', 'AMQP', 'Docker'],
-    url: 'https://github.com/vigneauuu/RabbitMQ'
-  },
-  {
-    year: '2026',
-    title: 'Auditoría HTTP en DVWA, Burp Suite y hashes',
-    context: 'CIT2113 · Labs 2 y 3',
-    summary: 'Pruebas controladas con cURL y Burp Suite sobre DVWA junto a análisis documentado de autenticación y hashes MD5.',
-    stack: ['Burp Suite', 'DVWA', 'HTTP', 'LaTeX'],
-    url: 'https://github.com/vigneauuu/Lab2-Criptografia',
-    secondaryLabel: 'Lab 3',
-    secondaryUrl: 'https://github.com/vigneauuu/lab3-criptografia-mobileread'
-  }
-];
 
 // Side-view physics court configuration (logical coordinates 480 x 280)
 export const COURT_CONFIG = {

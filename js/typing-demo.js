@@ -1,11 +1,12 @@
 import { $, escapeHTML } from './dom.js';
 
-export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
+export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSlots = [] }) {
   const input = $('#typing-input');
   const lineEl = $('#typing-line');
   const wpmEl = $('#typing-wpm');
   const accEl = $('#typing-acc');
   const fingerEl = $('#typing-finger');
+  const fingerGuideEl = $('#finger-guide');
   const statusEl = $('#typing-status');
   const progressEl = $('#typing-progress');
   const keyboardEl = $('#mini-keyboard');
@@ -13,6 +14,22 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
   const nextBtn = $('#typing-next');
 
   if (!input || !lineEl || !lines.length) return;
+
+  if (fingerGuideEl && fingerSlots.length) {
+    const left = fingerSlots.filter(f => f.hand === 'left');
+    const thumb = fingerSlots.filter(f => f.hand === 'thumb');
+    const right = fingerSlots.filter(f => f.hand === 'right');
+    const renderSlot = slot => `
+      <span class="fg-finger fg-${slot.hand}" data-finger="${escapeHTML(slot.id)}" style="--fh:${slot.height}px">
+        <i class="fg-bar" aria-hidden="true"></i>
+        <em class="fg-label mono">${escapeHTML(slot.short)}</em>
+      </span>`;
+    fingerGuideEl.innerHTML = `
+      <div class="fg-hand" aria-label="Mano izquierda">${left.map(renderSlot).join('')}</div>
+      <div class="fg-thumb">${thumb.map(renderSlot).join('')}</div>
+      <div class="fg-hand" aria-label="Mano derecha">${right.map(renderSlot).join('')}</div>
+    `;
+  }
 
   if (keyboardEl) {
     keyboardEl.innerHTML = kbRows.map(row => `<div class="kb-row">${
@@ -22,6 +39,8 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
         return `<span class="${cls}" data-key="${escapeHTML(key)}">${escapeHTML(label)}</span>`;
       }).join('')
     }</div>`).join('');
+
+    keyboardEl.addEventListener('click', () => input.focus());
   }
 
   let lineIndex = 0;
@@ -33,12 +52,18 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
   const currentTarget = () => lines[lineIndex];
   const fingerFor = char => (char ? (fingerMap[char.toLowerCase()] || 'Teclado') : 'Listo');
 
-  function highlightKey(char) {
-    if (!keyboardEl) return;
-    const lower = (char || '').toLowerCase();
-    const base = stripAccent[lower] || lower;
-    for (const el of keyboardEl.querySelectorAll('.kb-key')) {
-      el.classList.toggle('active', Boolean(base) && el.dataset.key === base);
+  function highlightKey(char, fingerName) {
+    if (keyboardEl) {
+      const lower = (char || '').toLowerCase();
+      const base = stripAccent[lower] || lower;
+      for (const el of keyboardEl.querySelectorAll('.kb-key')) {
+        el.classList.toggle('active', Boolean(base) && el.dataset.key === base);
+      }
+    }
+    if (fingerGuideEl) {
+      for (const el of fingerGuideEl.querySelectorAll('.fg-finger')) {
+        el.classList.toggle('active', Boolean(fingerName) && el.dataset.finger === fingerName);
+      }
     }
   }
 
@@ -63,17 +88,19 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
 
     const done = typed.length >= target.length;
     const nextChar = target[typed.length];
+    const nextFinger = done ? '' : fingerFor(nextChar);
+
     if (progressEl) {
       const pct = target.length ? Math.round((typed.length / target.length) * 100) : 0;
       progressEl.style.width = `${pct}%`;
     }
-    if (fingerEl) fingerEl.textContent = done ? 'Completado' : fingerFor(nextChar);
-    highlightKey(done ? '' : nextChar);
+    if (fingerEl) fingerEl.textContent = done ? 'Completado' : nextFinger;
+    highlightKey(done ? '' : nextChar, nextFinger);
 
     if (typed.length === 0) {
       if (wpmEl) wpmEl.textContent = '0';
       if (accEl) accEl.textContent = '100%';
-      if (statusEl) statusEl.textContent = '18 clases progresivas, test libre y salas 1v1 por código.';
+      if (statusEl) statusEl.textContent = '18 clases progresivas, test libre y duelos 1v1.';
       return;
     }
 
@@ -89,8 +116,8 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap }) {
 
     if (statusEl) {
       statusEl.textContent = done
-        ? `Línea lista: ${wpm} ppm con ${acc}% de precisión.`
-        : `En curso · ${typed.length}/${target.length} caracteres`;
+        ? `Línea lista: ${wpm} ppm · ${acc}% de precisión.`
+        : `En curso · ${typed.length}/${target.length}`;
     }
   }
 

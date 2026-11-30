@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090c">
-  <meta name="description" content="Portafolio de Matías Vigneau. Ingeniería Civil en Informática y Telecomunicaciones (UDP): desarrollo de software, redes, sistemas Linux y proyectos verificables.">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Portafolio de Matías Vigneau. Ingeniería Civil en Informática y Telecomunicaciones (UDP): software, redes y sistemas en hardware real desde Santiago de Chile.">
   <meta property="og:title" content="Matías Vigneau · Portafolio">
-  <meta property="og:description" content="Construyo aplicaciones web, investigo redes y armo sistemas Linux en hardware real desde Santiago de Chile.">
+  <meta property="og:description" content="Construyo software, estudio redes y pongo a andar sistemas en hardware real desde Santiago de Chile.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://matias-vigneau.vercel.app/">
   <meta property="og:image" content="https://matias-vigneau.vercel.app/vistas/portada.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portafolio de Matías Vigneau con campo interactivo de partículas y proyectos reales de software, redes y sistemas.">
+  <meta property="og:image:alt" content="Mesa de pruebas de Matías Vigneau con campo interactivo de partículas en rojo y tres proyectos: Teclea.io, DNS protector y Jellyfin en Samsung Orsay.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Matías Vigneau · Portafolio">
-  <meta name="twitter:description" content="Construyo aplicaciones web, investigo redes y armo sistemas Linux en hardware real desde Santiago de Chile.">
+  <meta name="twitter:description" content="Construyo software, estudio redes y pongo a andar sistemas en hardware real desde Santiago de Chile.">
   <meta name="twitter:image" content="https://matias-vigneau.vercel.app/vistas/portada.jpg">
   <link rel="canonical" href="https://matias-vigneau.vercel.app/">
   <title>Matías Vigneau · Portafolio</title>
@@ -26,10 +26,7 @@
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
-<body>
-  <div class="ambient-grid" id="ambient-grid" aria-hidden="true"></div>
-  <div class="ambient-glow" aria-hidden="true"></div>
-
+<body data-station="hero" data-surface="dark">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
     <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
@@ -38,6 +35,7 @@
     <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
     <symbol id="reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
+    <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="ico-media" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M10.5 9.5 14.5 12l-4 2.5z"/></symbol>
     <symbol id="ico-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></symbol>
     <symbol id="ico-lan" viewBox="0 0 24 24"><path d="M5 13a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 19h.01"/><path d="M2.5 9.8a13.5 13.5 0 0 1 19 0"/></symbol>
@@ -50,359 +48,114 @@
     <div class="wrap header-inner">
       <div class="brand-cluster">
         <a class="wordmark" href="#inicio" aria-label="Matías Vigneau, inicio">Matías Vigneau<span class="brand-dot" aria-hidden="true">.</span></a>
-        <span class="status-badge mono"><i class="live-dot" aria-hidden="true"></i>Disponible</span>
+        <span class="station-pill mono" id="station-pill" hidden aria-hidden="true"></span>
       </div>
       <nav class="site-nav" aria-label="Principal">
         <a href="#proyectos">Proyectos</a>
-        <a href="#archivo">Archivo</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#contacto" class="nav-contact">Contacto <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
       </nav>
     </div>
   </header>
 
+  <!-- Regla lateral de la mesa de pruebas (visible en escritorio amplio) -->
+  <nav class="bench-ruler mono" aria-label="Estaciones de la mesa">
+    <a href="#inicio" data-target="hero" class="is-active" aria-current="location"><span>00</span><em>Mesa</em></a>
+    <a href="#proyecto-teclea" data-target="teclea"><span>01</span><em>Teclea</em></a>
+    <a href="#proyecto-dns" data-target="dns"><span>02</span><em>DNS</em></a>
+    <a href="#proyecto-orsay" data-target="orsay"><span>03</span><em>Orsay</em></a>
+    <a href="#sobre-mi" data-target="about"><span>04</span><em>Perfil</em></a>
+  </nav>
+
   <main id="contenido">
-    <!-- HERO: Identidad + campo de partículas unificado sobre obsidiana -->
-    <section class="hero wrap" aria-labelledby="hero-name">
-      <div class="hero-copy">
-        <p class="kicker mono"><span class="live-dot" aria-hidden="true"></span>Informática y Telecomunicaciones · UDP · Santiago</p>
-        <h1 id="hero-name">Matías<br>Vigneau</h1>
-        <p class="hero-intro">Construyo aplicaciones web, investigo redes y armo sistemas Linux en hardware real — desde el protocolo hasta la interfaz.</p>
-        <div class="hero-actions">
-          <a class="pill primary" href="#proyectos">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-          <a class="text-link" href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-          <a class="text-link" href="https://www.linkedin.com/in/matiasvigneau/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-        </div>
-      </div>
-
-      <figure class="glow-card bench-screen">
-        <div class="glow-surface bench-surface">
-          <div class="screen-stage">
-            <span class="corner tl" aria-hidden="true"></span>
-            <span class="corner tr" aria-hidden="true"></span>
-            <span class="corner bl" aria-hidden="true"></span>
-            <span class="corner br" aria-hidden="true"></span>
-            <canvas class="field-canvas" id="hero-field" aria-hidden="true"></canvas>
-            <div class="field-fallback" aria-hidden="true">Vigneau</div>
-          </div>
-          <figcaption class="screen-bar">
-            <div class="form-tabs" id="form-tabs" role="group" aria-label="Formas en pantalla"></div>
-            <div class="form-arrows" role="group" aria-label="Cambiar forma">
-              <button class="round screen-btn" type="button" id="field-prev" aria-label="Forma anterior"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
-              <button class="round screen-btn" type="button" id="field-next" aria-label="Forma siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
-            </div>
-            <span class="sr-only" id="field-announce" aria-live="polite"></span>
-          </figcaption>
-        </div>
-      </figure>
-    </section>
-
-    <!-- 01 · PROYECTOS DESTACADOS (Portadas limpias + Estudio interactivo bajo demanda) -->
-    <section class="section wrap" id="proyectos" aria-labelledby="projects-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow mono">01 / SELECCIÓN DE TRABAJO</span>
-          <h2 id="projects-title">Proyectos <span class="section-count mono">04</span></h2>
-        </div>
-        <p class="section-lead">Cuatro sistemas reales y verificables. Abre cualquiera para probar su demo interactiva, ver los datos o revisar su arquitectura.</p>
-      </div>
-
-      <div class="work-grid">
-        <!-- 01 · Teclea.io -->
-        <article class="glow-card work-card" data-open-case="teclea" tabindex="0">
-          <div class="glow-surface work-surface">
-            <div class="work-cover">
-              <img src="./assets/teclea-clase.webp" width="1280" height="906" alt="Captura real de Teclea.io con manos vectoriales sobre teclado español ISO." decoding="async">
-              <span class="cover-badge is-live mono">En producción</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta mono">
-                <span>01 · Mecanografía web</span>
-                <span>2026</span>
-              </div>
-              <h3>Teclea.io</h3>
-              <p>Escuela de mecanografía en español con manos vectoriales calibradas a tu teclado físico, test libre de velocidad y duelos 1v1 sincronizados en servidor.</p>
-              <div class="chip-row">
-                <span class="chip mono">JavaScript ES</span>
-                <span class="chip mono">Node.js</span>
-                <span class="chip mono">Turso / SQLite</span>
-                <span class="chip mono">Vercel</span>
-              </div>
-              <div class="work-actions">
-                <button type="button" class="card-cta" data-open-case="teclea">Probar demo y estudio <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
-                <a class="card-ext mono" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
+    <!-- ESTACIÓN 00 · PORTADA: LA MESA DE PRUEBAS + PARTÍCULAS EN VIVO -->
+    <section class="bench-hero" data-station="hero" aria-labelledby="hero-name">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="kicker mono"><span class="live-dot" aria-hidden="true"></span>Informática y Telecomunicaciones · UDP · Santiago</p>
+            <h1 id="hero-name">Matías<br>Vigneau</h1>
+            <p class="hero-intro">Construyo aplicaciones, estudio cómo responden las redes y hago funcionar sistemas en equipos reales.</p>
+            <div class="hero-actions">
+              <a class="pill primary" href="#proyectos">Recorrer la mesa <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+              <a class="text-link" href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a class="text-link" href="https://www.linkedin.com/in/matiasvigneau/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
             </div>
           </div>
-        </article>
 
-        <!-- 02 · DNS protector -->
-        <article class="glow-card work-card" data-open-case="dns" tabindex="0">
-          <div class="glow-surface work-surface">
-            <div class="work-cover cover-dns">
-              <div class="dns-cover-ui" aria-hidden="true">
-                <div class="dns-cover-top mono">
-                  <span>BENCHMARK · DoH / TCP / DoT</span>
-                  <span>9 PROVEEDORES</span>
-                </div>
-                <div class="dns-cover-kpis">
-                  <div><strong class="mono">43.840</strong><span>consultas</span></div>
-                  <div><strong class="mono">0 / 166</strong><span>falsos positivos</span></div>
-                  <div><strong class="mono">100 %</strong><span>paridad</span></div>
-                </div>
-                <div class="dns-cover-bars mono">
-                  <div class="mini-bar-row"><span>DNS4EU Infantil</span><i><b style="width:99%"></b></i><span>99%</span></div>
-                  <div class="mini-bar-row"><span>Mullvad Familiar</span><i><b style="width:66%"></b></i><span>66%</span></div>
-                  <div class="mini-bar-row"><span>AdGuard Familiar</span><i><b style="width:52%"></b></i><span>52%</span></div>
-                  <div class="mini-bar-row"><span>Cloudflare Familiar</span><i><b style="width:28%"></b></i><span>28%</span></div>
-                </div>
-              </div>
-              <span class="cover-badge mono">Práctica · 2026</span>
+          <figure class="bench-screen">
+            <div class="screen-stage">
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+              <canvas class="field-canvas" id="hero-field" aria-hidden="true"></canvas>
+              <div class="field-fallback" aria-hidden="true">Matías Vigneau</div>
             </div>
-            <div class="work-body">
-              <div class="work-meta mono">
-                <span>02 · Investigación · Redes</span>
-                <span>2026</span>
+            <figcaption class="screen-bar">
+              <div class="form-tabs" id="form-tabs" role="group" aria-label="Formas en pantalla"></div>
+              <div class="form-arrows" role="group" aria-label="Cambiar forma">
+                <button class="round screen-btn" type="button" id="field-prev" aria-label="Forma anterior"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+                <button class="round screen-btn" type="button" id="field-next" aria-label="Forma siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
               </div>
-              <h3>DNS protector</h3>
-              <p>Benchmark reproducible en Python sobre cómo nueve servicios DNS filtran 548 dominios para evaluar control parental sin bloquear universidades.</p>
-              <div class="chip-row">
-                <span class="chip mono">Python</span>
-                <span class="chip mono">DoH / DoT</span>
-                <span class="chip mono">pytest</span>
-                <span class="chip mono">Redes</span>
-              </div>
-              <div class="work-actions">
-                <button type="button" class="card-cta" data-open-case="dns">Explorar matriz interactiva <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
-                <a class="card-ext mono" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 03 · Jellyfin en Samsung Orsay -->
-        <article class="glow-card work-card" data-open-case="orsay" tabindex="0">
-          <div class="glow-surface work-surface">
-            <div class="work-cover">
-              <img src="./assets/orsay-catalogo.webp" width="1200" height="750" alt="Televisor Samsung mostrando el catálogo real de Jellyfin en Orsay con Interstellar, Evil Dead: En llamas, Rebel Ridge, El robo perfecto 2 y La noche del demonio." decoding="async">
-              <span class="cover-badge mono">En uso · LAN</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta mono">
-                <span>03 · Hardware y sistemas</span>
-                <span>2026</span>
-              </div>
-              <h3>Jellyfin en Samsung Orsay</h3>
-              <p>Rehice el cliente para un televisor Samsung antiguo (1920×1080 sin flexbox) y automaticé audio dual y subtítulos con FFmpeg y systemd en red local.</p>
-              <div class="chip-row">
-                <span class="chip mono">Linux</span>
-                <span class="chip mono">FFmpeg</span>
-                <span class="chip mono">systemd</span>
-                <span class="chip mono">Orsay ES5</span>
-              </div>
-              <div class="work-actions">
-                <button type="button" class="card-cta" data-open-case="orsay">Ver TV real y arquitectura <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
-                <span class="card-note mono">5 películas · 2 series</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 04 · Notas UDP -->
-        <article class="glow-card work-card" data-open-case="notas" tabindex="0">
-          <div class="glow-surface work-surface">
-            <div class="work-cover cover-notas">
-              <div class="notas-cover-ui" aria-hidden="true">
-                <div class="notas-cover-top mono">
-                  <span>NOTAS UDP · 2026-2</span>
-                  <span>CLIENT-SIDE</span>
-                </div>
-                <div class="notas-rows mono">
-                  <div class="notas-row"><span>Solemne 1 · 30 %</span><strong>5,8</strong></div>
-                  <div class="notas-row"><span>Solemne 2 · 30 %</span><strong>6,1</strong></div>
-                  <div class="notas-row"><span>Controles · 20 %</span><strong>6,4</strong></div>
-                  <div class="notas-row is-res"><span>Nota necesaria examen (20 %)</span><strong>Eximido ✓</strong></div>
-                </div>
-              </div>
-              <span class="cover-badge is-live mono">En producción</span>
-            </div>
-            <div class="work-body">
-              <div class="work-meta mono">
-                <span>04 · Herramienta web</span>
-                <span>2026</span>
-              </div>
-              <h3>Notas UDP</h3>
-              <p>Calculadora interactiva de promedios ponderados y escenarios de examen diseñada para estudiantes de la UDP. Instantánea, sin servidor y sin trackers.</p>
-              <div class="chip-row">
-                <span class="chip mono">HTML5</span>
-                <span class="chip mono">CSS3</span>
-                <span class="chip mono">JavaScript</span>
-                <span class="chip mono">GitHub Pages</span>
-              </div>
-              <div class="work-actions">
-                <button type="button" class="card-cta" data-open-case="notas">Ver detalles <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
-                <a class="card-ext mono" href="https://vigneauuu.github.io/notas-udp/" target="_blank" rel="noopener noreferrer">Abrir app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 02 · ARCHIVO DE INGENIERÍA (Patrón Brittany Chiang: código verificable sin relleno) -->
-    <section class="section wrap" id="archivo" aria-labelledby="archive-title">
-      <div class="section-head">
-        <div>
-          <span class="section-eyebrow mono">02 / ARCHIVO TÉCNICO</span>
-          <h2 id="archive-title">Laboratorios y entregas <span class="section-count mono">04</span></h2>
-        </div>
-        <p class="section-lead">Otros repositorios reales en GitHub sobre criptografía, APIs REST, colas distribuidas y seguridad web.</p>
-      </div>
-
-      <div class="glow-card archive-card">
-        <div class="glow-surface archive-surface">
-          <ul class="archive-list" id="archive-list"></ul>
-          <div class="archive-foot mono">
-            <span class="archive-foot-dot" aria-hidden="true"></span>
-            <span>Publico únicamente trabajo terminado o verificable; nuevos proyectos de sistemas y certificaciones se sumarán aquí conforme se completen.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · SOBRE MÍ + CANCHA INTERACTIVA NIGHT-COURT -->
-    <section class="section wrap about-section" id="sobre-mi" aria-labelledby="about-title">
-      <div class="about-lead">
-        <span class="section-eyebrow mono">03 / PERFIL</span>
-        <h2 id="about-title">Sobre mí</h2>
-        <p class="about-intro">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales, en Santiago. Me muevo entre el software, las redes y los computadores de verdad: me importa entender el sistema completo y dejarlo andando bien.</p>
-
-        <figure class="glow-card court-figure" aria-labelledby="court-caption">
-          <div class="glow-surface court-surface">
-            <div class="court-top">
-              <figcaption class="court-lead" id="court-caption">Me gusta el básquet — arrastra hacia atrás para lanzar:</figcaption>
-              <span class="court-score mono" id="court-score" aria-live="polite">0 pts</span>
-            </div>
-            <canvas
-              class="court-canvas"
-              id="court-canvas"
-              width="480"
-              height="280"
-              tabindex="0"
-              role="application"
-              aria-label="Cancha de básquet interactiva. Arrastra hacia atrás para apuntar y lanzar al aro, o toca otro punto de la cancha para cambiar de posición. Con teclado usa flechas y Enter o Espacio."
-            ></canvas>
-            <span class="sr-only" id="court-note" aria-live="polite"></span>
-          </div>
-        </figure>
-      </div>
-
-      <dl class="about-facts">
-        <div>
-          <dt>Software y backend <span class="mono">UDP</span></dt>
-          <dd>Construí APIs REST con Node.js, Express, PostgreSQL y JWT, aplicaciones web ligeras en JavaScript/TypeScript y trabajos base en C++ y Java.</dd>
-        </div>
-        <div>
-          <dt>Redes y seguridad <span class="mono">Práctica · 2026</span></dt>
-          <dd>En mi práctica medí 9 servicios DNS con Python y pytest sobre 548 dominios. Además levanté mensajería AMQP con RabbitMQ/Docker y analicé tráfico SSH y HTTP en Wireshark y Burp Suite.</dd>
-        </div>
-        <div>
-          <dt>Sistemas en terreno <span class="mono">Linux · Hardware</span></dt>
-          <dd>Uso Linux a diario (Arch/CachyOS), automatizo servicios con systemd y Bash, y he diagnosticado y reparado computadores reales de compañeros fuera de la universidad.</dd>
-        </div>
-        <div>
-          <dt>Stack principal</dt>
-          <dd>
-            <div class="chip-row stack-chips">
-              <span class="chip mono">Python</span>
-              <span class="chip mono">JavaScript / TS</span>
-              <span class="chip mono">Node.js</span>
-              <span class="chip mono">PostgreSQL</span>
-              <span class="chip mono">SQLite / Turso</span>
-              <span class="chip mono">Linux / Bash</span>
-              <span class="chip mono">Docker</span>
-              <span class="chip mono">Wireshark</span>
-              <span class="chip mono">C++ / Java</span>
-              <span class="chip mono">Vercel</span>
-            </div>
-            <a class="text-link stack-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver stack completo en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- 04 · CONTACTO -->
-    <section class="section wrap contact-section" id="contacto" aria-labelledby="contact-title">
-      <div class="glow-card contact-card">
-        <div class="glow-surface contact-inner">
-          <div class="contact-copy">
-            <span class="section-eyebrow mono">04 / CONTACTO</span>
-            <h2 id="contact-title">¿Conversamos?</h2>
-            <p class="contact-lead">Disponible para prácticas, proyectos de desarrollo web, automatización en Linux y seguridad en redes.</p>
-          </div>
-
-          <div class="contact-right">
-            <div class="email-row">
-              <a class="email-link mono" id="contact-email" href="mailto:nicolassvigneau@gmail.com">nicolassvigneau@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              <button type="button" id="copy-email" class="round copy-button" aria-label="Copiar correo"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
-              <span class="copy-status mono" id="copy-status" role="status"></span>
-            </div>
-            <ul class="contact-profiles" aria-label="Perfiles de contacto">
-              <li><a href="https://www.linkedin.com/in/matiasvigneau/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
-              <li><a href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
-              <li class="discord-contact">
-                <span>Discord <span aria-hidden="true">·</span> <span class="mono" id="discord-user">matiasjeje.</span></span>
-                <button type="button" class="round copy-button" id="copy-discord" aria-label="Copiar usuario de Discord"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
-                <span class="copy-status mono" id="discord-status" role="status"></span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>© 2026 Matías Vigneau · Santiago, Chile</span>
-      <a href="#inicio">Volver arriba <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
-    </div>
-  </footer>
-
-  <!-- MODAL INTERACTIVO DE ESTUDIO DE CASO (Progressive Disclosure) -->
-  <dialog id="case-modal" class="case-modal" aria-labelledby="case-title">
-    <div class="case-head">
-      <div class="case-head-meta">
-        <span class="case-kicker mono" id="case-kicker"></span>
-        <h2 id="case-title"></h2>
-      </div>
-      <div class="case-head-right">
-        <div class="case-actions" id="case-actions"></div>
-        <button type="button" class="round case-close" id="case-close" aria-label="Cerrar estudio">×</button>
-      </div>
-    </div>
-
-    <div class="case-body">
-      <!-- PANEL 01 · TECLEA.IO -->
-      <div class="case-panel" data-case-panel="teclea" hidden>
-        <p class="case-lead">Escuela de mecanografía en español pensada para teclados latinoamericanos reales (ISO/ANSI, capas Shift/AltGr y teclas muertas), con modo invitado, test libre de velocidad y duelos 1v1 en vivo.</p>
-
-        <div class="case-split-teclea">
-          <figure class="device-frame">
-            <img src="./assets/teclea-clase.webp" width="1280" height="906" alt="Captura real de Teclea.io en la clase 1 de mecanografía con manos vectoriales." decoding="async">
-            <figcaption class="frame-caption">
-              <span>Captura real · Clase 1 de 18 con manos vectoriales en teclado ISO español</span>
-              <span class="mono">teclea-io.vercel.app</span>
+              <span class="sr-only" id="field-announce" aria-live="polite"></span>
             </figcaption>
           </figure>
+        </div>
 
+        <nav class="bench-index" id="proyectos" aria-label="Estaciones en la mesa de pruebas">
+          <a class="bench-slot" href="#proyecto-teclea">
+            <span class="slot-num mono">01</span>
+            <span class="slot-copy"><strong>Teclea.io</strong><span>Lección en vivo con guía de dedos</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+          <a class="bench-slot" href="#proyecto-dns">
+            <span class="slot-num mono">02</span>
+            <span class="slot-copy"><strong>DNS protector</strong><span>Dos proveedores frente a la misma consulta</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+          <a class="bench-slot" href="#proyecto-orsay">
+            <span class="slot-num mono">03</span>
+            <span class="slot-copy"><strong>Samsung Orsay</strong><span>Cine en red local y recorrido al televisor</span></span>
+            <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ESTACIÓN 01 · TECLEA.IO (EL TECLADO SOBRE LA MESA) -->
+    <article class="station station-teclea" id="proyecto-teclea" data-station="teclea" aria-labelledby="title-teclea">
+      <div class="station-rail rail-dark mono" aria-hidden="true">
+        <div class="wrap rail-inner">
+          <span class="rail-live"><i class="rail-dot"></i>ESTACIÓN 01 · TECLADO ISO ESPAÑOL · GUÍA DE DEDOS</span>
+          <span class="rail-meta">teclea-io.vercel.app</span>
+        </div>
+      </div>
+
+      <div class="wrap station-inner">
+        <header class="station-head">
+          <div class="station-meta">
+            <div class="kicker-row">
+              <span class="station-index mono">01 · Mecanografía web</span>
+              <span class="keycap-deco mono" aria-hidden="true"><kbd class="deco-cap anchor">f</kbd><kbd class="deco-cap anchor">j</kbd><kbd class="deco-cap">ñ</kbd></span>
+            </div>
+            <h2 id="title-teclea">Teclea.io</h2>
+            <p class="station-summary">Escuela de mecanografía en español con manos vectoriales calibradas a tu teclado físico, test libre de velocidad y duelos 1v1 en vivo.</p>
+          </div>
+          <div class="station-actions">
+            <a class="pill primary" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          </div>
+        </header>
+
+        <div class="teclea-stage">
+          <!-- Gesto principal directo en el flujo: lección interactiva + guía real de dedo -->
           <div class="typing-bench" id="typing-bench">
             <div class="demo-head">
-              <span class="mono demo-tag">Demo interactiva · Prueba una línea</span>
+              <span class="mono demo-tag">Lección en curso</span>
               <div class="typing-stats mono" aria-live="off">
                 <span><strong id="typing-wpm">0</strong> ppm</span>
                 <span><strong id="typing-acc">100%</strong></span>
-                <span class="finger-pill" id="typing-finger">Meñique izq.</span>
+                <span class="finger-pill" id="typing-finger">Medio izq.</span>
               </div>
             </div>
 
@@ -412,111 +165,179 @@
             </label>
 
             <div class="typing-progress-track" aria-hidden="true"><span id="typing-progress"></span></div>
+
+            <!-- Guía visual de dedos (mano izquierda · pulgar · mano derecha) -->
+            <div class="finger-guide" id="finger-guide" aria-hidden="true"></div>
+
             <div class="mini-keyboard" id="mini-keyboard" aria-hidden="true"></div>
 
             <div class="demo-foot">
-              <span class="typing-status" id="typing-status" aria-live="polite">18 clases progresivas, test libre y salas 1v1 por código.</span>
+              <span class="typing-status" id="typing-status" aria-live="polite">18 clases progresivas, test libre y duelos 1v1.</span>
               <div class="demo-controls">
                 <button type="button" class="mini-btn" id="typing-next">Otra frase</button>
                 <button type="button" class="mini-btn icon-only" id="typing-reset" aria-label="Reiniciar línea"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
               </div>
             </div>
           </div>
-        </div>
 
-        <dl class="case-specs">
-          <div><dt class="mono">Arquitectura</dt><dd>Frontend modular sin frameworks pesados (ES Modules + Web Audio API + SVG calibrado) servido junto a API serverless en Vercel y Worker compatible con Cloudflare D1.</dd></div>
-          <div><dt class="mono">Persistencia &amp; Seguridad</dt><dd>Turso Cloud (libSQL/SQLite), contraseñas con scrypt, cookies HttpOnly, protección CSRF, CSP estricta y migración automática desde modo invitado.</dd></div>
-          <div><dt class="mono">Duelos 1v1</dt><dd>Salas por código de 6 caracteres con cuenta atrás sincronizada, 12 textos en español y validación anti-trampa de pulsaciones en servidor.</dd></div>
-        </dl>
-      </div>
-
-      <!-- PANEL 02 · DNS PROTECTOR -->
-      <div class="case-panel" data-case-panel="dns" hidden>
-        <p class="case-lead">Estudio reproducible de práctica laboral comparando cómo nueve servicios de DNS protector filtran 548 dominios de control parental sin generar falsos positivos en sitios universitarios.</p>
-
-        <div class="fact-strip">
-          <div class="fact fact-accent">
-            <span class="fact-code mono">RX · DoH HTTP/2</span>
-            <strong class="mono">43.840</strong>
-            <span>consultas medidas en 20 perfiles</span>
-          </div>
-          <div class="fact">
-            <span class="fact-code mono">FP · CRUCH / IPEDS</span>
-            <strong class="mono">0 / 166</strong>
-            <span>falsos positivos en universidades</span>
-          </div>
-          <div class="fact">
-            <span class="fact-code mono">TCP/53 · DoH · DoT</span>
-            <strong class="mono">100 %</strong>
-            <span>paridad entre los tres protocolos</span>
-          </div>
-        </div>
-
-        <div class="dns-explorer" id="dns-explorer">
-          <div class="dns-compare-bar">
-            <div class="dns-picker">
-              <label class="mono" for="dns-select-a">Perfil A</label>
-              <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
-              <span class="dns-signal mono" id="dns-signal-a"></span>
-            </div>
-            <span class="dns-vs mono" aria-hidden="true">vs</span>
-            <div class="dns-picker">
-              <label class="mono" for="dns-select-b">Perfil B</label>
-              <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
-              <span class="dns-signal mono" id="dns-signal-b"></span>
-            </div>
-          </div>
-
-          <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
-
-          <div class="dns-matrix-wrap">
-            <div class="dns-matrix-head">
-              <span class="mono">Proporción bloqueada en registros A · 9 proveedores</span>
-              <span class="mono dns-matrix-note">Clic en una fila para comparar</span>
-            </div>
-            <div class="dns-table-scroll">
-              <table class="dns-matrix" id="dns-matrix">
-                <caption class="sr-only">Proporción de dominios bloqueados por nueve perfiles DNS en seis categorías del benchmark público.</caption>
-                <thead><tr id="dns-matrix-cols"></tr></thead>
-                <tbody id="dns-matrix-body"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <p class="frame-caption dns-source">
-            <span>Resultado real · sin documentación privada ni datos personales</span>
-            <span class="mono">vigneauuu/Practica_DNS_VPN · benchmark-pdns-2026-11-26.json</span>
-          </p>
-        </div>
-      </div>
-
-      <!-- PANEL 03 · SAMSUNG ORSAY -->
-      <div class="case-panel" data-case-panel="orsay" hidden>
-        <p class="case-lead">Volví a darle vida a un televisor Samsung Orsay antiguo para ver mi biblioteca de películas y series por red local: cliente ligero sin flexbox, pistas duales de audio y subtítulos SRT sincronizados.</p>
-
-        <div class="case-orsay-top">
-          <figure class="device-frame tv-frame">
-            <div class="tv-viewport">
-              <img id="orsay-image" src="./assets/orsay-catalogo.webp" width="1200" height="750" alt="Televisor Samsung mostrando el catálogo real de Jellyfin en Orsay con cinco películas." decoding="async">
-            </div>
-            <figcaption class="tv-bar">
-              <div class="remote-cluster">
-                <div class="remote-switch" role="group" aria-label="Vista de pantalla Orsay">
-                  <button type="button" class="remote-btn" data-orsay="catalogo" aria-pressed="true">Películas</button>
-                  <button type="button" class="remote-btn" data-orsay="series" aria-pressed="false">Series</button>
-                  <button type="button" class="remote-btn" data-orsay="idioma" aria-pressed="false">Audio y subtítulos</button>
-                </div>
-                <span class="remote-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              </div>
-              <span class="ref-caption">Interfaz Orsay con mi biblioteca real · 5 películas y 2 series en LAN</span>
+          <figure class="device-frame app-frame">
+            <img src="./assets/teclea-clase.webp" width="1280" height="906" alt="Captura real de Teclea.io en la clase 1 de mecanografía, con manos vectoriales indicando el dedo derecho sobre la tecla J en teclado español latinoamericano." decoding="async">
+            <figcaption class="frame-caption">
+              <span>Captura real · Clase 1 de 18 con manos vectoriales en teclado ISO español</span>
+              <span class="mono">teclea-io.vercel.app</span>
             </figcaption>
           </figure>
         </div>
 
+        <details class="bench-details details-dark">
+          <summary>
+            <span>Cómo está construido · arquitectura, seguridad y duelos 1v1</span>
+            <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
+          </summary>
+          <dl class="details-grid">
+            <div>
+              <dt class="mono">Frontend sin peso extra</dt>
+              <dd>Módulos ES nativos, Web Audio API y manos SVG calibradas a teclados ISO/ANSI en español, incluyendo capas Shift, AltGr y teclas muertas.</dd>
+            </div>
+            <div>
+              <dt class="mono">Datos y sesiones</dt>
+              <dd>API serverless en Vercel con Turso (libSQL/SQLite), contraseñas con scrypt, cookies HttpOnly, protección CSRF, CSP estricta y paso automático desde modo invitado.</dd>
+            </div>
+            <div>
+              <dt class="mono">Duelos 1v1</dt>
+              <dd>Salas por código de 6 caracteres con cuenta atrás sincronizada, textos en español y validación de pulsaciones en servidor.</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+    </article>
+
+    <!-- ESTACIÓN 02 · DNS PROTECTOR (HOJA DE MEDICIÓN EN PAPEL MILIMETRADO SOBRE LA MESA) -->
+    <article class="station station-dns" id="proyecto-dns" data-station="dns" aria-labelledby="title-dns">
+      <div class="station-rail rail-telemetry mono" aria-hidden="true">
+        <div class="wrap rail-inner">
+          <span class="rail-live"><i class="rail-dot"></i>ESTACIÓN 02 · BENCHMARK DNS · DoH HTTP/2 · TCP/53 · DoT/853</span>
+          <span class="rail-meta">43.840 consultas · 548 dominios · 0/166 falsos positivos</span>
+        </div>
+      </div>
+
+      <div class="wrap station-inner">
+        <header class="station-head">
+          <div class="station-meta">
+            <span class="station-index mono">02 · Práctica laboral · Redes</span>
+            <h2 id="title-dns">DNS protector</h2>
+            <p class="station-summary">Medí cómo nueve servicios de DNS protector responden frente a un mismo conjunto de 548 dominios para evaluar control parental sin bloquear sitios universitarios.</p>
+          </div>
+          <div class="station-actions">
+            <a class="pill light-primary" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Ver estudio y código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+          </div>
+        </header>
+
+        <!-- Gesto principal directo: dos proveedores frente a una misma categoría documentada -->
+        <div class="dns-probe-stage" id="dns-explorer">
+          <div class="dns-query-bar">
+            <span class="dns-query-label mono">Categoría consultada (registros A · DoH HTTP/2)</span>
+            <div class="dns-cat-tabs" id="dns-cat-tabs" role="group" aria-label="Elegir categoría de dominios"></div>
+            <p class="dns-query-note" id="dns-query-note"></p>
+          </div>
+
+          <div class="dns-compare-cards">
+            <section class="probe-card probe-a" aria-label="Proveedor A">
+              <div class="probe-head">
+                <label class="mono" for="dns-select-a">Proveedor A</label>
+                <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
+              </div>
+              <div class="probe-body" id="dns-probe-a" aria-live="polite"></div>
+            </section>
+
+            <div class="probe-vs mono" aria-hidden="true">vs</div>
+
+            <section class="probe-card probe-b" aria-label="Proveedor B">
+              <div class="probe-head">
+                <label class="mono" for="dns-select-b">Proveedor B</label>
+                <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
+              </div>
+              <div class="probe-body" id="dns-probe-b" aria-live="polite"></div>
+            </section>
+          </div>
+
+          <div class="dns-evidence-foot">
+            <div class="evidence-kpis mono">
+              <span><strong>43.840</strong> consultas DoH HTTP/2</span>
+              <span><strong>0 / 166</strong> falsos positivos en universidades</span>
+              <span><strong>100 %</strong> paridad TCP/53 · DoH · DoT</span>
+            </div>
+            <span class="evidence-src mono">Fuente pública: vigneauuu/Practica_DNS_VPN · benchmark-pdns-2026-11-26.json</span>
+          </div>
+        </div>
+
+        <details class="bench-details details-light">
+          <summary>
+            <span>Ver matriz completa · 9 proveedores × 6 categorías</span>
+            <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
+          </summary>
+
+          <div class="dns-full-dossier">
+            <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
+
+            <div class="dns-matrix-wrap">
+              <div class="dns-matrix-head">
+                <span class="mono">Proporción bloqueada en registros A · 9 proveedores</span>
+                <span class="mono dns-matrix-note">Clic en una fila para cargarla arriba</span>
+              </div>
+              <div class="dns-table-scroll">
+                <table class="dns-matrix" id="dns-matrix">
+                  <caption class="sr-only">Proporción de dominios bloqueados por nueve perfiles DNS en seis categorías del benchmark público.</caption>
+                  <thead><tr id="dns-matrix-cols"></tr></thead>
+                  <tbody id="dns-matrix-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- ESTACIÓN 03 · SAMSUNG ORSAY + JELLYFIN (SALA DE CINE EN RED LOCAL) -->
+    <article class="station station-orsay" id="proyecto-orsay" data-station="orsay" aria-labelledby="title-orsay">
+      <div class="station-rail rail-cinema mono" aria-hidden="true">
+        <div class="wrap rail-inner">
+          <span class="rail-live"><i class="rail-dot"></i>ESTACIÓN 03 · SALA EN RED LOCAL · 1080P · AUDIO Y SUBTÍTULOS</span>
+          <span class="rail-meta">H.264 · AAC · SRT</span>
+        </div>
+      </div>
+
+      <div class="wrap station-inner">
+        <header class="station-head">
+          <div class="station-meta">
+            <span class="station-index mono">03 · Hardware y red local</span>
+            <h2 id="title-orsay">Jellyfin en Samsung Orsay</h2>
+            <p class="station-summary">Volví a usar un televisor Samsung antiguo para ver mi biblioteca de películas y series con audio dual y subtítulos SRT desde mi PC por red local.</p>
+          </div>
+        </header>
+
+        <!-- Gesto principal: cine en casa interactivo (catálogo, series y audio/subtítulos) -->
+        <figure class="device-frame tv-frame orsay-cinema-stage">
+          <div class="tv-viewport">
+            <img id="orsay-image" src="./assets/orsay-catalogo.webp" width="1200" height="750" alt="Imagen referencial de un televisor Samsung con el catálogo de la interfaz de Jellyfin adaptada a Orsay." decoding="async">
+          </div>
+          <figcaption class="tv-bar">
+            <div class="remote-cluster">
+              <div class="remote-switch" role="group" aria-label="Vista de pantalla Orsay">
+                <button type="button" class="remote-btn" data-orsay="catalogo" aria-pressed="true">Películas</button>
+                <button type="button" class="remote-btn" data-orsay="series" aria-pressed="false">Series</button>
+                <button type="button" class="remote-btn" data-orsay="idioma" aria-pressed="false">Audio y subtítulos</button>
+              </div>
+              <span class="remote-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <span class="ref-caption">Imagen referencial con la interfaz adaptada a Orsay</span>
+          </figcaption>
+        </figure>
+
+        <!-- Recorrido limpio de principio a fin: de archivo local al televisor -->
         <figure class="orsay-arch" aria-labelledby="orsay-arch-title">
           <figcaption class="arch-head mono">
-            <span id="orsay-arch-title">Arquitectura · de archivo local al televisor</span>
+            <span id="orsay-arch-title">Recorrido · de archivo local al televisor</span>
             <span class="arch-legend" aria-hidden="true">
               <span class="arch-key"><i class="line-solid"></i>Flujo diario</span>
               <span class="arch-key"><i class="line-dashed"></i>Instalación única</span>
@@ -599,18 +420,121 @@
             <span class="bypass-rail right" aria-hidden="true"></span>
           </div>
         </figure>
-      </div>
 
-      <!-- PANEL 04 · NOTAS UDP -->
-      <div class="case-panel" data-case-panel="notas" hidden>
-        <p class="case-lead">Calculadora académica diseñada para el semestre UDP 2026-2: calcula promedios ponderados, nota necesaria en examen y condiciones de eximición directamente en el navegador.</p>
-        <dl class="case-specs">
-          <div><dt class="mono">Problema resuelto</dt><dd>Evitar planillas desordenadas o cálculos manuales cada cierre de semestre para saber exactamente qué nota falta para aprobar o eximirse.</dd></div>
-          <div><dt class="mono">Decisión técnica</dt><dd>Aplicación 100 % client-side sin dependencias ni backend: abre instantáneamente en cualquier celular, funciona offline una vez cargada y no envía datos a terceros.</dd></div>
-          <div><dt class="mono">Despliegue</dt><dd>Publicada en GitHub Pages (<span class="mono">vigneauuu.github.io/notas-udp</span>) con código abierto auditable.</dd></div>
+        <details class="bench-details details-dark">
+          <summary>
+            <span>Restricciones del televisor y preparación de medios</span>
+            <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
+          </summary>
+          <dl class="details-grid">
+            <div>
+              <dt class="mono">Motor legacy 1920×1080</dt>
+              <dd>El navegador interno de Orsay no soporta flexbox moderno ni fuentes externas; la interfaz del catálogo, fichas y selector de capítulos se reescribió para ese motor fijo.</dd>
+            </div>
+            <div>
+              <dt class="mono">Reproducción directa</dt>
+              <dd>Un flujo de audio AAC estéreo por archivo MP4 (H.264 8-bit) y subtítulos SRT limpios evitan la transcodificación HLS que falla en este modelo de televisor.</dd>
+            </div>
+            <div>
+              <dt class="mono">Reversible y solo LAN</dt>
+              <dd>Jellyfin corre como servicio de usuario en Linux limitado a la red de casa, sin modificar el firmware del televisor y sin reinstalar el widget al agregar películas nuevas.</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+    </article>
+
+    <!-- PUENTE DE PARTÍCULAS: continuidad visual hacia Sobre mí -->
+    <div class="particle-horizon" aria-hidden="true">
+      <canvas class="field-canvas" id="horizon-field"></canvas>
+    </div>
+
+    <!-- ESTACIÓN 04 · SOBRE MÍ + DETALLE PERSONAL DE BÁSQUET -->
+    <section class="station station-about" id="sobre-mi" data-station="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div class="about-lead">
+          <span class="station-index mono">04 · Perfil</span>
+          <h2 id="about-title">Sobre mí</h2>
+          <p class="about-intro">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales, en Santiago. Me muevo entre el software, las redes y los computadores de verdad: me importa entender el sistema completo y dejarlo andando bien.</p>
+
+          <figure class="court-figure" aria-labelledby="court-caption">
+            <div class="court-top">
+              <figcaption class="court-lead" id="court-caption">Me gusta el básquet, así que:</figcaption>
+              <span class="court-score mono" id="court-score" aria-live="polite">0 pts</span>
+            </div>
+            <canvas
+              class="court-canvas"
+              id="court-canvas"
+              width="480"
+              height="280"
+              tabindex="0"
+              role="application"
+              aria-label="Cancha de básquet interactiva. Arrastra hacia atrás para apuntar y lanzar al aro, o toca otro punto de la cancha para cambiar de posición. Con teclado usa flechas y Enter o Espacio."
+            ></canvas>
+            <span class="sr-only" id="court-note" aria-live="polite"></span>
+          </figure>
+        </div>
+
+        <dl class="about-facts">
+          <div>
+            <dt>Software y backend <span class="mono">UDP</span></dt>
+            <dd>En la UDP construí APIs REST con Node.js, Express, PostgreSQL y autenticación JWT, además de trabajos base en C++ y Java sobre programación y estructuras de datos.</dd>
+          </div>
+          <div>
+            <dt>Redes y seguridad <span class="mono">Práctica · 2026</span></dt>
+            <dd>En mi práctica medí nueve servicios DNS con Python y pytest sobre 548 dominios. En la carrera además trabajé con RabbitMQ, Docker y análisis de tráfico en Wireshark.</dd>
+          </div>
+          <div>
+            <dt>Sistemas en terreno <span class="mono">Linux · Hardware</span></dt>
+            <dd>Uso Linux a diario, automatizo servicios locales con systemd y Bash, y fuera de la universidad he diagnosticado y reparado computadores de compañeros de trabajo.</dd>
+          </div>
+          <div>
+            <dt>Herramientas</dt>
+            <dd>
+              <span class="tool-group"><strong>Desarrollo:</strong> JavaScript, Node.js, Python, C++, Java y PostgreSQL.</span>
+              <span class="tool-group"><strong>Sistemas y redes:</strong> Linux, Docker, systemd, FFmpeg y Wireshark.</span>
+              <a class="text-link stack-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver mi stack completo en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </dd>
+          </div>
         </dl>
       </div>
+    </section>
+
+    <!-- ESTACIÓN 05 · CONTACTO -->
+    <section class="contact-section" id="contacto" data-station="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div class="contact-copy">
+          <h2 id="contact-title">¿Conversamos?</h2>
+          <div class="email-row">
+            <a class="email-link mono" id="contact-email" href="mailto:nicolassvigneau@gmail.com">nicolassvigneau@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <button type="button" id="copy-email" class="round copy-button" aria-label="Copiar correo"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+            <span class="copy-status mono" id="copy-status" role="status"></span>
+          </div>
+          <ul class="contact-profiles" aria-label="Perfiles de contacto">
+            <li><a href="https://www.linkedin.com/in/matiasvigneau/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li><a href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></li>
+            <li class="discord-contact">
+              <span>Discord <span aria-hidden="true">·</span> <span class="mono" id="discord-user">matiasjeje.</span></span>
+              <button type="button" class="round copy-button" id="copy-discord" aria-label="Copiar usuario de Discord"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+              <span class="copy-status mono" id="discord-status" role="status"></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Matías Vigneau · Santiago, Chile</span>
+      <a href="#inicio">Volver arriba <svg class="icon" aria-hidden="true"><use href="#arrow-up"/></svg></a>
     </div>
-  </dialog>
+  </footer>
+
+  <noscript>
+    <div class="wrap">
+      <p class="noscript-note">Puedes probar <a href="https://teclea-io.vercel.app">Teclea.io</a> y revisar el estudio de DNS protector en <a href="https://github.com/vigneauuu/Practica_DNS_VPN">GitHub</a>.</p>
+    </div>
+  </noscript>
 </body>
 </html>
