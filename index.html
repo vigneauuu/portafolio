@@ -65,7 +65,8 @@
     <a href="#proyecto-teclea" data-target="teclea"><span>01</span><em>Teclea</em></a>
     <a href="#proyecto-dns" data-target="dns"><span>02</span><em>DNS</em></a>
     <a href="#proyecto-orsay" data-target="orsay"><span>03</span><em>Orsay</em></a>
-    <a href="#sobre-mi" data-target="about"><span>04</span><em>Perfil</em></a>
+    <a href="#herramientas" data-target="stack"><span>04</span><em>Stack</em></a>
+    <a href="#sobre-mi" data-target="about"><span>05</span><em>Perfil</em></a>
   </nav>
 
   <main id="contenido">
@@ -81,18 +82,8 @@
               <a class="pill primary" href="#proyectos">Recorrer la mesa <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
               <a class="text-link" href="https://github.com/vigneauuu" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
               <a class="text-link" href="https://www.linkedin.com/in/matiasvigneau/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <button type="button" class="pill cv-placeholder" disabled>Mi CV <small>Próximamente</small></button>
             </div>
-            <section class="hero-stack" id="herramientas" aria-labelledby="stack-title">
-              <div class="hero-stack-heading">
-                <h2 id="stack-title">Mi stack</h2>
-                <a class="text-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              </div>
-              <dl>
-                <div><dt>Desarrollo</dt><dd>JavaScript, Node.js, Express, Python, PostgreSQL</dd></div>
-                <div><dt>Sistemas</dt><dd>Linux, Docker, systemd, FFmpeg</dd></div>
-                <div><dt>Redes</dt><dd>DNS, Wireshark, pytest</dd></div>
-              </dl>
-            </section>
           </div>
 
           <div class="bench-screen" role="group" aria-label="Panel interactivo de proyectos">
@@ -500,16 +491,58 @@
       </div>
     </article>
 
+    <section class="station station-stack" id="herramientas" data-station="stack" aria-labelledby="stack-title">
+      <div class="wrap station-inner">
+        <header class="stack-heading">
+          <h2 id="stack-title">Mi stack</h2>
+          <a class="text-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+        </header>
+        <div class="stack-groups">
+          <div class="stack-group">
+            <h3>Desarrollo y datos</h3>
+            <ul class="stack-tools">
+              <li><img src="./assets/stack/javascript.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>JavaScript</span></li>
+              <li><img src="./assets/stack/nodejs.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Node.js</span></li>
+              <li><img src="./assets/stack/express.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Express</span></li>
+              <li><img src="./assets/stack/python.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Python</span></li>
+              <li><img src="./assets/stack/postgresql.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>PostgreSQL</span></li>
+              <li><img src="./assets/stack/cplusplus.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>C++</span></li>
+              <li><img src="./assets/stack/java.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Java</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Sistemas y servicios</h3>
+            <ul class="stack-tools">
+              <li><img src="./assets/stack/linux.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Linux</span></li>
+              <li><img src="./assets/stack/bash.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Bash</span></li>
+              <li><img src="./assets/stack/docker.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Docker</span></li>
+              <li><img src="./assets/stack/rabbitmq.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>RabbitMQ</span></li>
+              <li><img src="./assets/stack/ffmpeg.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>FFmpeg</span></li>
+              <li>systemd</li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h3>Redes y pruebas</h3>
+            <ul class="stack-tools">
+              <li><img src="./assets/stack/wireshark.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>Wireshark</span></li>
+              <li><img src="./assets/stack/pytest.svg" width="24" height="24" alt="" loading="lazy" decoding="async"><span>pytest</span></li>
+              <li>DNS</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PUENTE DE PARTÍCULAS: continuidad visual hacia Sobre mí -->
     <div class="particle-horizon" aria-hidden="true">
       <canvas class="field-canvas" id="horizon-field"></canvas>
     </div>
 
-    <!-- ESTACIÓN 04 · SOBRE MÍ + DETALLE PERSONAL DE BÁSQUET -->
+    <!-- ESTACIÓN 05 · SOBRE MÍ + DETALLE PERSONAL DE BÁSQUET -->
     <section class="station station-about" id="sobre-mi" data-station="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div class="about-lead">
-          <span class="station-index mono">04 · Perfil</span>
+          <span class="station-index mono">05 · Perfil</span>
           <h2 id="about-title">Sobre mí</h2>
           <p class="about-intro">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales, en Santiago. Me muevo entre el software, las redes y los computadores de verdad: me importa entender el sistema completo y dejarlo andando bien.</p>
 
@@ -548,7 +581,7 @@
       </div>
     </section>
 
-    <!-- ESTACIÓN 05 · CONTACTO -->
+    <!-- ESTACIÓN 06 · CONTACTO -->
     <section class="contact-section" id="contacto" data-station="contact" aria-labelledby="contact-title">
       <div class="wrap contact-inner">
         <div class="contact-copy">
