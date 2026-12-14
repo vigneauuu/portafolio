@@ -8,10 +8,32 @@ const projects = {
   store: ['Ver API de la tienda', github + 'Entrega3WEB'],
   code: ['Ver ejercicios', github + 'ProgramacionUdp'],
   queue: ['Ver laboratorio', github + 'RabbitMQ'],
-  ssh: ['Ver laboratorio', github + 'lab4-criptografia-ssh-aesgcm']
+  ssh: ['Ver laboratorio', github + 'lab4-criptografia-ssh-aesgcm'],
+  http: ['Ver laboratorio HTTP', github + 'Lab2-Criptografia']
 };
 
 const examples = {
+  htmlcss: ["La interfaz de Teclea y el portafolio usan HTML y CSS adaptable.","teclea"],
+  bootstrap: ["La tienda utiliza Bootstrap 5 para organizar formularios y catálogo.","store"],
+  fetch: ["El frontend consulta la API REST y transforma las respuestas JSON en elementos del DOM.","store"],
+  swagger: ["La API documenta rutas, operaciones y contratos en api.yaml y Swagger UI.","store"],
+  typescript: ["Teclea contiene el esquema de datos y la entrada Worker en TypeScript.","teclea"],
+  drizzle: ["Teclea define usuarios, sesiones, intentos y duelos con tablas y migraciones versionadas.","teclea"],
+  sqlite: ["La práctica guarda mediciones en SQLite; Teclea utiliza bases de datos compatibles con SQLite.","dns"],
+  handlb: ["En las entregas web iniciales utilicé plantillas Handlebars con Express.","code"],
+  workers: ["Teclea incluye una arquitectura de ejecución Worker y base D1 compatible.","teclea"],
+  turso: ["La versión pública de Teclea en Vercel utiliza almacenamiento persistente libSQL.","teclea"],
+  compose: ["El laboratorio AMQP orquesta broker, emisor y receptor en una red Docker.","queue"],
+  amqp: ["El laboratorio usa clientes Python Pika para publicar y consumir mensajes AMQP.","queue"],
+  jellyfin: ["Configuré un servidor de medios Linux para reproducir contenido en mi TV.","tv"],
+  dnstools: ["pdns-lab declara estas dependencias para las consultas DNS y HTTP.","dns"],
+  dohdot: ["Mi práctica compara transportes DNS y documenta validación DNSSEC.","dns"],
+  scapy: ["El laboratorio AMQP incluye un sniffer básico para observar tráfico en el entorno de pruebas.","queue"],
+  jwt: ["La API de tienda incluye bibliotecas de autenticación y gestión de credenciales.","store"],
+  ssh: ["Configuré un servidor SSH en Docker para analizar la negociación del protocolo.","ssh"],
+  crypto: ["El laboratorio de criptografía combina estas técnicas y comprueba autenticidad en Python.","ssh"],
+  burp: ["En el laboratorio académico analicé respuestas HTTP de autenticación en un entorno local.","http"],
+  latex: ["El informe de mi práctica y los laboratorios se documentaron con LaTeX.","dns"],
   javascript: ['Programé la guía de dedos y las lecciones interactivas de Teclea.io.', 'teclea'],
   nodejs: ['Trabajé en el servidor de la tienda, desde las rutas hasta la autenticación.', 'store'],
   express: ['Usé Express para conectar las rutas de la API con sus controladores.', 'store'],
