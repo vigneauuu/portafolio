@@ -8,7 +8,7 @@ import {
   DNS_PROFILES,
   ORSAY_VIEWS,
   COURT_CONFIG
-} from './data.js?v=fc81aae21859';
+} from './data.js?v=c6de578045c4';
 import { $, bindCopy } from './js/dom.js?v=eda65346e763';
 import { initConstellation } from "./js/constellation.js?v=9893280f3373";
 import { initTypingDemo } from './js/typing-demo.js?v=0285ef3f0574';
