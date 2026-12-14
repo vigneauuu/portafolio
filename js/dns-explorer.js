@@ -139,15 +139,6 @@ export function initDnsExplorer({ categories, profiles }) {
   const comparison = $('#comparar-dns');
   if (location.hash === '#comparar-dns') comparison.open = true;
 
-  // Continue the exact comparison previewed on the home screen.
-  $('#micro-dns .micro-project-link')?.addEventListener('click', () => {
-    comparison.open = true;
-    activeCatIdx = $('#micro-dns-category').selectedIndex;
-    selectA.value = DNS_DEFAULTS.a;
-    selectB.value = DNS_DEFAULTS.b;
-    render();
-  });
-
   catTabs?.addEventListener('click', event => {
     const btn = event.target.closest('.dns-cat-btn');
     if (!btn) return;

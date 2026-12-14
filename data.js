@@ -84,11 +84,22 @@ export const DNS_CATEGORIES = [
 
 export const DNS_DEFAULTS = { category: 'apuestas_subtel', a: 'dns4eu_child', b: 'cloudflare_family' };
 
+// Tabla 5 y componentes de las métricas públicas. Solo cambia la eficacia
+// entre el índice global y el que considera únicamente contenido adulto.
+export const INDEX_FACTORS = [
+  { key: 'efficacy', label: 'Eficacia', weight: 55 },
+  { key: 'precision', label: 'Precisión', weight: 15 },
+  { key: 'consistency', label: 'Consistencia', weight: 10 },
+  { key: 'transparency', label: 'Transparencia', weight: 10 },
+  { key: 'availability', label: 'Disponibilidad', weight: 10 }
+];
+
 export const DNS_PROFILES = [
   {
     id: 'dns4eu_child',
     name: 'DNS4EU Infantil',
     covers: ['adultos', 'apuestas', 'armas'],
+    components: { efficacy: 0.9921, adultEfficacy: 1.0, precision: 1.0, consistency: 1.0, transparency: 0.82, availability: 0.9995 },
     trust: 97.8,
     adultTrust: 98.2,
     rates: [100.0, 100.0, 95.2, 100.0, 100.0, 0.0],
@@ -98,6 +109,7 @@ export const DNS_PROFILES = [
     id: 'mullvad_family',
     name: 'Mullvad Familiar',
     covers: ['adultos', 'apuestas'],
+    components: { efficacy: 0.4932, adultEfficacy: 0.5194, precision: 1.0, consistency: 0.9991, transparency: 0.61, availability: 1.0 },
     trust: 68.2,
     adultTrust: 69.7,
     rates: [100.0, 3.9, 92.9, 99.2, 0.0, 0.0],
@@ -107,6 +119,7 @@ export const DNS_PROFILES = [
     id: 'adguard_family',
     name: 'AdGuard Familiar',
     covers: ['adultos'],
+    components: { efficacy: 0.34, adultEfficacy: 0.9961, precision: 1.0, consistency: 0.9991, transparency: 0.91, availability: 1.0 },
     trust: 62.8,
     adultTrust: 98.9,
     rates: [100.0, 99.2, 4.8, 0.0, 0.0, 0.0],
@@ -116,6 +129,7 @@ export const DNS_PROFILES = [
     id: 'cloudflare_family',
     name: 'Cloudflare Familiar',
     covers: ['adultos'],
+    components: { efficacy: 0.1848, adultEfficacy: 0.5465, precision: 1.0, consistency: 0.9991, transparency: 1.0, availability: 1.0 },
     trust: 55.2,
     adultTrust: 75.0,
     rates: [100.0, 9.3, 0.0, 1.6, 0.0, 0.0],
@@ -125,6 +139,7 @@ export const DNS_PROFILES = [
     id: 'opendns_family',
     name: 'OpenDNS FamilyShield',
     covers: ['adultos'],
+    components: { efficacy: 0.1913, adultEfficacy: 0.562, precision: 1.0, consistency: 0.9982, transparency: 0.82, availability: 1.0 },
     trust: 53.7,
     adultTrust: 74.1,
     rates: [100.0, 12.4, 0.0, 2.4, 0.0, 0.0],
@@ -134,6 +149,7 @@ export const DNS_PROFILES = [
     id: 'cleanbrowsing_adult',
     name: 'CleanBrowsing Adulto',
     covers: ['adultos'],
+    components: { efficacy: 0.1823, adultEfficacy: 0.5349, precision: 1.0, consistency: 1.0, transparency: 0.61, availability: 1.0 },
     trust: 51.1,
     adultTrust: 70.5,
     rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
@@ -143,6 +159,7 @@ export const DNS_PROFILES = [
     id: 'cleanbrowsing_family',
     name: 'CleanBrowsing Familiar',
     covers: ['adultos'],
+    components: { efficacy: 0.1823, adultEfficacy: 0.5349, precision: 1.0, consistency: 1.0, transparency: 0.61, availability: 1.0 },
     trust: 51.1,
     adultTrust: 70.5,
     rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
@@ -152,6 +169,7 @@ export const DNS_PROFILES = [
     id: 'controld_family',
     name: 'Control D Familiar',
     covers: ['adultos'],
+    components: { efficacy: 0.1824, adultEfficacy: 0.5039, precision: 1.0, consistency: 1.0, transparency: 0.7, availability: 1.0 },
     trust: 52.0,
     adultTrust: 69.7,
     rates: [100.0, 0.8, 2.4, 6.3, 0.0, 0.0],
@@ -161,6 +179,7 @@ export const DNS_PROFILES = [
     id: 'quad9_secure',
     name: 'Quad9 Seguro',
     covers: [],
+    components: { efficacy: 0.0, adultEfficacy: 0.0, precision: 1.0, consistency: 1.0, transparency: 0.0, availability: 1.0 },
     trust: 35.0,
     adultTrust: 35.0,
     rates: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
@@ -170,6 +189,7 @@ export const DNS_PROFILES = [
     id: 'isp_nativo_artec',
     name: 'ISP chileno (AS265675)',
     covers: [],
+    components: { efficacy: 0.0, adultEfficacy: 0.0, precision: 1.0, consistency: 1.0, transparency: 0.0, availability: 1.0 },
     trust: 35.0,
     adultTrust: 35.0,
     rates: [0, 0, 0, 0, 0, 0],
@@ -179,10 +199,22 @@ export const DNS_PROFILES = [
 
 // Tabla 15, bloque B1. Esta muestra se analiza por separado de la de DNS.
 export const VPN_RESULTS = [
-  { name: 'RiseupVPN + DNS4EU Infantil', trust: 98.2, adultTrust: 98.2 },
-  { name: 'Cloudflare WARP familiar', trust: 63.3, adultTrust: 100.0 },
-  { name: 'AdGuard VPN familiar', trust: 62.4, adultTrust: 99.1 },
-  { name: 'RiseupVPN con DNS interno', trust: 35.0, adultTrust: 35.0 }
+  {
+    name: 'RiseupVPN + DNS4EU Infantil', trust: 98.2, adultTrust: 98.2,
+    components: { efficacy: 1.0, adultEfficacy: 1.0, precision: 1.0, consistency: 1.0, transparency: 0.82, availability: 1.0 }
+  },
+  {
+    name: 'Cloudflare WARP familiar', trust: 63.3, adultTrust: 100.0,
+    components: { efficacy: 0.3333, adultEfficacy: 1.0, precision: 1.0, consistency: 1.0, transparency: 1.0, availability: 1.0 }
+  },
+  {
+    name: 'AdGuard VPN familiar', trust: 62.4, adultTrust: 99.1,
+    components: { efficacy: 0.3333, adultEfficacy: 1.0, precision: 1.0, consistency: 1.0, transparency: 0.91, availability: 1.0 }
+  },
+  {
+    name: 'RiseupVPN con DNS interno', trust: 35.0, adultTrust: 35.0,
+    components: { efficacy: 0.0, adultEfficacy: 0.0, precision: 1.0, consistency: 1.0, transparency: 0.0, availability: 1.0 }
+  }
 ];
 
 export const ORSAY_VIEWS = {

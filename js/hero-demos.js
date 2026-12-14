@@ -1,17 +1,8 @@
 import { $, escapeHTML } from './dom.js';
-import { DNS_CATEGORIES, DNS_DEFAULTS, DNS_PROFILES, FINGER_MAP, STRIP_ACCENT } from '../data.js';
+import { DNS_PROFILES, FINGER_MAP, STRIP_ACCENT } from '../data.js';
 
 const typingPhrase = 'cada dedo en su tecla';
 const formatRate = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const categoryLabels = {
-  adultos_reg: 'Contenido adulto · lista regulada',
-  adultos_cand: 'Contenido adulto · muestra A–Z',
-  apuestas_subtel: 'Apuestas · Subtel Chile',
-  apuestas_cand: 'Apuestas · muestra A–Z',
-  armas_verif: 'Sitios de armas',
-  educativo_verif: 'Sitios universitarios'
-};
-
 export function initHeroDemos(screen, field) {
   const panels = [...screen.querySelectorAll('.micro-panel')];
   const input = $('#micro-type-input', screen);
@@ -20,7 +11,7 @@ export function initHeroDemos(screen, field) {
   const typeStatus = $('#micro-type-status', screen);
   const tecleaProject = $('#proyecto-teclea');
   const tecleaTitle = $('#title-teclea', tecleaProject);
-  const category = $('#micro-dns-category', screen);
+  const metric = $('#micro-dns-score', screen);
   const dnsResults = $('#micro-dns-results', screen);
   const tv = $('#micro-tv', screen);
   const play = $('#micro-play', screen);
@@ -68,24 +59,18 @@ export function initHeroDemos(screen, field) {
   });
   renderTyping();
 
-  category.replaceChildren(...DNS_CATEGORIES.map(item => new Option(categoryLabels[item.id] || item.short, item.id)));
-  category.value = DNS_DEFAULTS.category;
-  const profiles = [DNS_DEFAULTS.a, DNS_DEFAULTS.b].map(id => DNS_PROFILES.find(item => item.id === id));
+  const profiles = DNS_PROFILES.filter(p => ['dns4eu_child', 'adguard_family'].includes(p.id));
 
   function renderDNS() {
-    const index = category.selectedIndex;
-    dnsResults.innerHTML = profiles.map(profile => {
-      const rate = profile.rates[index];
-      const count = profile.counts[index];
-      return `<div class="micro-result" style="--micro-rate:${rate}%">
+    const key = metric.value;
+    dnsResults.innerHTML = [...profiles].sort((a, b) => b[key] - a[key]).map(profile => `
+      <div class="micro-result" style="--micro-rate:${profile[key]}%">
         <strong>${escapeHTML(profile.name)}</strong>
-        <output>${formatRate.format(rate)} %</output>
-        <span>${escapeHTML(count)} bloqueados</span>
-      </div>`;
-    }).join('');
+        <output>${formatRate.format(profile[key])}</output>
+      </div>`).join('');
   }
 
-  category.addEventListener('change', () => {
+  metric.addEventListener('change', () => {
     renderDNS();
     field.pulse();
   });

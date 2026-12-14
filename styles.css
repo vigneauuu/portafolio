@@ -1027,27 +1027,18 @@ h1 {
   background-size: 110px 110px, 110px 110px, 22px 22px, 22px 22px;
   color: var(--ink);
 }
-.station-dns .station-head {
-  display: grid; grid-template-columns: 1.65fr 1fr;
-  align-items: center; gap: clamp(18px, 3vw, 44px);
-  border-bottom-color: var(--rule-strong);
-}
-.station-dns .station-meta { max-width: none; }
-.station-dns .station-actions { margin-top: 18px; gap: 18px; }
+.station-dns .station-head { align-items: flex-end; border: none; padding: 0; }
+.station-dns .station-meta { max-width: 770px; flex: 1 1 570px; }
+.station-dns .station-actions { gap: 18px; }
 .station-dns .text-link { color: var(--red-ink); border-color: currentColor; }
-.dns-finding a, .study-context a {
-  display: inline-block; margin-top: 12px; color: var(--red-ink);
-  text-decoration: underline; text-underline-offset: 3px; font-size: 14px;
+#study-source {
+  display: inline-block; color: var(--red-ink);
+  text-decoration: underline; text-underline-offset: 3px;
 }
-.dns-finding {
-  border-left: 3px solid var(--red);
-  padding: 4px 0 4px 18px;
-}
-.dns-finding h3, .dns-method dt {
+.dns-method dt {
   font-size: 11.5px; font-weight: 600; color: var(--red-dark);
   letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 6px;
 }
-.dns-finding p { font-size: clamp(15px, 1.3vw, 17px); }
 .dns-method dd { color: var(--muted); }
 .dns-index { padding: 18px; background: #faf9f6; border-top: 1px solid var(--rule); }
 .dns-index p { font-size: 15px; margin-top: 6px; }
@@ -1071,7 +1062,7 @@ h1 {
   overflow: hidden;
   box-shadow: 0 14px 36px rgba(21, 20, 19, 0.07);
 }
-#comparar-dns { scroll-margin-top: 80px; }
+.study, #comparar-dns { scroll-margin-top: 72px; }
 .study-head, .study-options { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .study-head {
   justify-content: space-between; gap: 14px; padding: 16px 22px;
@@ -1088,53 +1079,120 @@ h1 {
   color: white; background: var(--ink); border-color: var(--ink);
   box-shadow: inset 0 -2px var(--red);
 }
-.study-body { display: grid; grid-template-columns: 1fr 1.85fr; }
-.study-context, .study-plot { padding: clamp(18px, 2.25vw, 30px); }
-.study-context { border-right: 1px solid var(--rule); background: #fcfbf9; }
-#study-sample, #study-unit {
-  font-size: 11px; letter-spacing: .055em; font-weight: 500; text-transform: uppercase;
+.study-body { display: grid; grid-template-columns: 39% minmax(0, 1fr); }
+.study-context {
+  display: grid; align-content: center; padding: 24px clamp(20px, 2.4vw, 32px);
+  color: var(--obs-ink); background: radial-gradient(ellipse at 50% 38%, #34191e66, transparent 59%),
+    radial-gradient(#ffffff0e .8px, transparent 1px) 0 0 / 12px 12px, #101116;
 }
-#study-sample { color: var(--red-dark); }
-#study-finding {
-  margin: 12px 0; font: 700 clamp(23px, 2.1vw, 30px)/1.1 var(--display);
-  letter-spacing: -.035em; text-wrap: balance;
+.study-context :focus-visible { outline-color: var(--ember); }
+.dial-controls {
+  display: grid; align-items: center; grid-template-columns: 34px 1fr 34px;
+  text-align: center; gap: 10px;
 }
-#study-explanation { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
-#study-unit { color: var(--muted); margin: 18px 0 10px; }
-#study-metric[hidden] + #study-unit { margin-top: 0; }
-#study-chart { list-style: none; padding: 0; display: grid; gap: 8px; }
-#study-chart li {
-  display: grid; grid-template-columns: minmax(150px, 34%) 1fr 46px 22px;
-  align-items: center; gap: 12px; font-size: 13.5px; line-height: 1.25;
+#dial-name { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.15; letter-spacing: -.025em; }
+.dial-controls button {
+  width: 34px; height: 34px; background: #ffffff09; border-radius: 50%; border: 1px solid #ffffff38;
+  display: grid; place-items: center;
 }
+.dial-controls button:hover { background: #ffffff19; border-color: #ffffff80; }
+.dial-face { position: relative; width: min(100%, 308px); margin: 14px auto 0; }
+.dial-face svg { display: block; width: 100%; overflow: visible; }
+#dial-scale text { text-anchor: middle; dominant-baseline: central; font: 12px var(--mono); fill: #b8b5bd; }
+.dial-base, #dial-progress { fill: none; stroke-width: 11; stroke: #39383e; }
+#dial-progress {
+  stroke: url(#dial-gradient); stroke-dasharray: 100; stroke-dashoffset: 100;
+  transition: stroke-dashoffset .48s cubic-bezier(.22, .75, .32, 1);
+}
+#dial-pin {
+  transform-origin: 160px 150px; transform: rotate(-120deg);
+  fill: white; stroke: #ff6d70; stroke-width: 3;
+  filter: drop-shadow(0 0 6px #ff5555);
+  transition: transform .48s cubic-bezier(.22, .75, .32, 1);
+}
+.dial-value {
+  position: absolute; inset: 0; top: 35%;
+  display: flex; align-items: center; flex-direction: column;
+}
+.dial-value > .mono, .dial-breakdown p, #proxy-info .mono {
+  font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: #bbb9c1;
+}
+#dial-score { font: 700 clamp(50px, 5vw, 68px)/1.07 var(--display); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+#dial-band {
+  margin-top: 6px; padding: 3px 10px; line-height: 1.4; font-weight: 500; font-size: 13px;
+  background: #ff70701a; color: #ffaaa8; border-radius: 5px;
+}
+.dial-breakdown { border-top: 1px solid var(--obs-rule-strong); margin-top: 10px; padding-top: 14px; }
+.dial-breakdown p { display: flex; justify-content: space-between; }
+#dial-factors { display: grid; gap: 10px; list-style: none; margin: 10px 0 0; padding: 0; }
+#dial-factors li {
+  display: grid; align-items: center; grid-template-columns: 146px 1fr 72px; gap: 10px;
+  font-size: 14px; line-height: 1.3;
+}
+#dial-factors li > span:last-child { font-size: 13px; text-align: right; }
+#dial-factors small { font-size: 11px; margin-left: 4px; color: #c5bcc3; }
+#dial-factors .study-track { background: #3a383f; }
+#dial-factors .study-track i { height: 5px; background: linear-gradient(90deg, #d83944, #ff9990); }
+#proxy-info .mono { color: var(--ember-bright); }
+#proxy-info h3 { font-size: 26px; margin: 12px 0; letter-spacing: -.04em; line-height: 1.1; }
+#proxy-info p { font-size: 15px; color: #d3d1db; }
+.study-plot { align-self: center; padding: clamp(16px, 1.8vw, 24px); }
+.study-caption {
+  display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin: 0 8px 8px;
+  font-size: 11px; letter-spacing: .065em; font-weight: 500; text-transform: uppercase; color: var(--muted);
+}
+#study-unit { color: var(--red-ink); }
+#study-chart { list-style: none; padding: 0; margin: 0; }
+#study-chart button {
+  display: grid; grid-template-columns: 22px minmax(155px, 34%) 1fr 44px 22px;
+  width: 100%; padding: 6px 9px; align-items: center;
+  gap: 10px; font-size: 14px; text-align: left; line-height: 1.3;
+  border: 1px solid transparent; background: none; border-radius: 6px;
+  transition: background-color .16s, border-color .16s;
+}
+#study-chart button:hover { background: #f3f1ee; }
 #study-chart strong { text-align: right; font-weight: 500; }
+.rank-number { color: #706a66; font-size: 11px; }
 .study-track { background: var(--surface-alt); border-radius: 4px; }
-.study-track i { display: block; height: 8px; background: #5e5c59; border-radius: inherit; }
+.study-track i { display: block; height: 7px; background: #59585b; border-radius: inherit; }
 .study-band { text-align: center; padding: 2px 0; border-radius: 4px; font-size: 12px; background: #efece6; }
-#study-chart li:first-child:not(.study-proxy) { color: var(--red-ink); font-weight: 600; }
-#study-chart li:first-child .study-track i { background: var(--red); }
-#study-chart li:first-child .study-band { background: var(--red-soft); }
+#study-chart button[aria-pressed="true"] { color: var(--red-ink); background: #fff1ef; border-color: #f2c3bf; font-weight: 600; }
+#study-chart button[aria-pressed="true"] .study-track i { background: var(--red); }
+#study-chart button[aria-pressed="true"] .study-band { background: var(--red); color: white; }
 #study-chart .study-proxy {
   display: flex; justify-content: space-between; padding: 12px 0;
   border-bottom: 1px solid var(--rule); font-size: 15px;
 }
-#study-bands { margin-top: 15px; color: var(--muted); font-size: 12px; }
+#study-bands { margin: 10px 8px 0; color: var(--muted); font-size: 12px; }
 #study-bands:not([hidden]) { display: flex; flex-wrap: wrap; gap: 5px 14px; }
 #study-bands b { color: var(--ink); }
+#study-explanation { font-size: 14px; line-height: 1.45; margin: 16px 8px 0; border-top: 1px solid var(--rule); padding-top: 12px; }
+#study-source { margin: 6px 8px 0; font-size: 13px; }
 #study-note { flex: 1 1 480px; }
 .study .dns-evidence-foot { font-size: 13px; }
-@media (max-width: 900px) {
+@media (max-width: 1050px) {
+  .study-body { grid-template-columns: 40% minmax(0, 1fr); }
+  #study-chart button { gap: 6px; font-size: 13px; }
+  #dial-factors li { grid-template-columns: 136px 1fr 64px; font-size: 13px; gap: 6px; }
+}
+@media (max-width: 850px) {
   .study-body { grid-template-columns: minmax(0, 1fr); }
-  .study-context { border-right: 0; border-bottom: 1px solid var(--rule); }
+  #index-dial { max-width: 500px; width: 100%; margin: auto; }
+  .dial-face { width: min(95%, 280px); }
+  .dial-breakdown { margin-top: 8px; }
 }
 @media (max-width: 560px) {
   .study-head, .study-context, .study-plot { padding: 16px 14px; }
+  .study-head { gap: 8px; }
   .study-options { width: 100%; }
   .study-options button { flex: 1 0 auto; padding-inline: 7px; }
-  #study-chart li { grid-template-columns: 1fr 46px 22px; gap: 4px 8px; }
-  .study-track { grid-column: 1 / -1; grid-row: 2; }
+  .dial-face { margin-top: 8px; }
+  #study-chart button { grid-template-columns: 18px 1fr 42px 20px; gap: 4px 6px; }
+  #study-chart .study-track { grid-column: 2 / -1; grid-row: 2; }
   .study-track i { height: 5px; }
-  #study-chart { gap: 11px; }
+  .study-caption { font-size: 10px; }
+  #dial-factors { gap: 7px; }
+  #dial-factors li > span:last-child { font-size: 12px; }
 }
 .dns-query-bar {
   padding: 18px 20px 16px;
@@ -1715,7 +1773,7 @@ h1 {
 
 @media (max-width: 960px) {
   .hero-grid, .teclea-stage, .about-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .station-dns .station-head, .details-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .details-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .dns-cat-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dns-diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

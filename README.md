@@ -2,7 +2,7 @@
 
 [Abrir el portafolio](https://vigneauuu.github.io/portafolio/) · [Vista de escritorio](https://vigneauuu.github.io/portafolio/vistas/escritorio.webp) · [Vista de celular](https://vigneauuu.github.io/portafolio/vistas/celular.webp)
 
-Sitio estático en español organizado como una mesa de pruebas. El panel de partículas abre tres microdemos que enlazan a **Teclea.io**, **Control parental en DNS, VPN y proxies** y **Reviví mi TV antigua**. Cada proyecto tiene una demostración y detalles técnicos. Construido con HTML, CSS y módulos ES nativos.
+Sitio estático en español organizado como una mesa de pruebas. El panel de partículas abre tres microdemos que enlazan a **Teclea.io**, **Índice Compuesto de Confiabilidad Parental** y **Reviví mi TV antigua**. Cada proyecto tiene una demostración y detalles técnicos. Construido con HTML, CSS y módulos ES nativos.
 
 ## Vista local
 
@@ -21,11 +21,11 @@ Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abr
 
 ## Práctica I
 
-La sección [Control parental en DNS, VPN y proxies](https://vigneauuu.github.io/portafolio/#proyecto-dns) reproduce resultados del [informe final del 13 de diciembre de 2026](assets/practica-i-matias-vigneau.pdf). Las cifras son históricas. El navegador no envía consultas a los servicios evaluados.
+La sección [Índice Compuesto de Confiabilidad Parental](https://vigneauuu.github.io/portafolio/#proyecto-dns) reproduce resultados del [informe final del 13 de diciembre de 2026](assets/practica-i-matias-vigneau.pdf). Las cifras son históricas. El navegador no envía consultas a los servicios evaluados.
 
 - La figura 4 (pág. 17) compara los registros A de ocho perfiles parentales, Quad9 Seguro y el DNS del proveedor residencial chileno. Los denominadores corresponden a los dominios evaluables en cada medición.
 - Las tablas 12 y 15 (págs. 24 y 26) separan los 543 dominios de la evaluación DNS, los 15 dominios comunes de los túneles VPN y los cuatro controles HTTPS de los proxies SOCKS5. Solo los dos primeros grupos tienen puntajes, cada uno en su propia escala.
-- La tabla 5 (pág. 13) documenta los pesos y bandas del índice. El gráfico permite alternar entre las tres categorías de la evaluación global y el escenario de solo contenido adulto.
+- La tabla 5 (pág. 13) documenta los pesos y bandas del índice. El medidor muestra el puntaje publicado, la banda y los valores de los cinco factores para cada perfil. El selector alterna entre la evaluación global de tres categorías y la de solo contenido adulto. El peso de cada factor se mantiene y cambia la eficacia medida.
 
 [Repositorio de la práctica y datos agregados](https://github.com/vigneauuu/Practica_DNS_VPN)
 
