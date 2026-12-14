@@ -25,6 +25,8 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=4d9afccc9dc4">
   <script type="module" src="./app.js?v=936dca420e75"></script>
+  <link rel="stylesheet" href="./world.css?v=ea9d7dad36f9">
+  <script type="module" src="./world.js?v=110989ec64b8"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -76,6 +78,7 @@
         <div class="wrap intro-grid">
           <div class="intro-copy">
             <p class="location mono"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg> Santiago, Chile</p>
+            <p class="world-launch" aria-hidden="true">Mi espacio de trabajo / MV</p>
             <h1 id="hero-name">Matías<br>Vigneau<span>.</span></h1>
             <p class="specialties">Software <i>·</i> Redes <i>·</i> Sistemas</p>
             <p class="intro-text">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la Universidad Diego Portales. Desarrollo aplicaciones, investigo cómo se filtra el tráfico en internet y monto servicios en Linux.</p>
@@ -114,6 +117,34 @@
           </div>
           <span class="sr-only" role="status" id="filter-status"></span>
         </header>
+        <div class="world-controls" hidden>
+          <p></p>
+          <div role="group" aria-label="Presentación de proyectos"><button type="button" data-world-view="scene" aria-pressed="true">Mi mesa</button> <button type="button" data-world-view="list" aria-pressed="false">Vista lista</button></div>
+        </div>
+        <div class="world-scene" aria-label="Mesa interactiva de proyectos" hidden>
+          <div class="world-caption"><span>MV / MESA DE TRABAJO</span><span>01–03 · EXPLORAR</span></div>
+          <a class="world-object" href="#proyecto-dns">
+            <div class="world-model" aria-hidden="true">
+              <svg viewBox="0 0 320 225" fill="none">
+                <defs><linearGradient id="world-device" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#564756"/><stop offset="1" stop-color="#24212d"/></linearGradient></defs>
+                <g stroke="#8c697d" stroke-width="1.6"><path d="M49 128 152 82 268 126M152 82v100M49 128l103 54 116-56"/><path d="M49 128 152 82 268 126M152 82v100" stroke="#ff9f8f" stroke-width="2.4" class="world-packet"/></g>
+                <g fill="url(#world-device)" stroke="#d29c9e" stroke-width="1.3"><path d="M16 114l33-17 32 17v28l-32 18-33-18z"/><path d="M235 112l33-17 32 17v28l-32 18-33-18z"/><path d="M119 168l33-17 33 17v28l-33 18-33-18z"/><path d="M108 52l44-24 44 24v44l-44 24-44-24z"/></g>
+                <g stroke="#d29c9e"><path d="m16 114 33 17 32-17m-32 17v29m186-48 33 17 32-17m-32 17v29m-149 10 33 17 33-17m-33 17v29m-44-162 44 24 44-24m-44 24v44"/></g>
+                <g font-family="monospace" font-size="11" text-anchor="middle" fill="#fff0df"><text x="152" y="57">DNS</text><text x="49" y="115">PC</text><text x="268" y="113">VPN</text><text x="152" y="169">LAB</text></g>
+                <circle cx="152" cy="18" r="3.5" fill="#ff9f8f"/><path d="M152 18V28" stroke="#ff9f8f"/>
+              </svg>
+            </div>
+            <div class="world-label"><span class="world-no">01 / INVESTIGACIÓN</span><strong>Filtros DNS y VPN</strong><small>Explora el índice de confiabilidad parental y los resultados de mi práctica.</small></div>
+          </a>
+          <a class="world-object" href="#proyecto-teclea">
+            <div class="world-model" aria-hidden="true"><div class="world-keyboard"><div class="world-keys"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span></div><div class="world-keys"><span>A</span><span>S</span><span>D</span><span class="active">F</span><span>G</span><span>H</span><span class="active">J</span><span>K</span><span>L</span></div><div class="world-keys"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span></div><div class="world-keys"><span class="world-space"></span></div></div></div>
+            <div class="world-label"><span class="world-no">02 / SOFTWARE</span><strong>Teclea.io</strong><small>Una escuela de mecanografía en español. Prueba la guía de dedos.</small></div>
+          </a>
+          <a class="world-object" href="#proyecto-orsay">
+            <div class="world-model" aria-hidden="true"><div class="world-tv"><img src="./assets/orsay-catalogo.webp" width="1280" height="720" alt="" decoding="async"></div></div>
+            <div class="world-label"><span class="world-no">03 / SISTEMAS</span><strong>MatiFlix</strong><small>Una segunda vida para mi TV Samsung, conectada a Jellyfin por la red local.</small></div>
+          </a>
+        </div>
         <div class="featured">
           <a href="#proyecto-dns" class="project-card dns" data-areas="redes" aria-labelledby="card-dns go-dns" aria-describedby="score-summary">
             <div class="project-art" aria-hidden="true">
