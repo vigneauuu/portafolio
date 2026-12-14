@@ -93,3 +93,31 @@
 }
 @media(max-width:350px){.world-model{padding:25px 22px}.world-label h3{font-size:28px}}
 @media print{.world-scene{display:block!important}.world-project{break-inside:avoid;display:block}.world-model{height:140px}.world-label p,.world-label h3{color:#111}}
+
+/* Un mismo ambiente de trabajo, con contraste propio para los gráficos. */
+.stack-context{max-width:74ch;color:var(--obs-muted);margin:0 0 18px;font-size:.94rem}
+.station-teclea{background-color:#14151d;background-image:radial-gradient(ellipse at 30% 18%,#bfa9ff12,transparent 65%),radial-gradient(#ffffff09 1px,transparent 1px);background-size:100% 100%,24px 24px}
+.station-orsay{background-color:#101119;background-image:radial-gradient(ellipse at 50% 32%,#ffbc9010,transparent 65%),linear-gradient(#101119,#0d0f16)}
+.station-dns{background-color:#e8e4df;background-image:linear-gradient(#15141308 1px,transparent 1px),linear-gradient(90deg,#15141308 1px,transparent 1px);background-size:32px 32px}
+.station-dns .station-head{background:#171720;color:#f8f7fb;padding:clamp(18px,3vw,36px);border-radius:10px;border:1px solid #35313d}
+.station-dns .station-head h2{color:#f8f7fb}
+.station-dns .station-head .station-summary{color:#c5c0ca}
+.station-dns .station-head .station-index,.station-dns .station-head .text-link,.station-dns .station-head #study-source{color:#ffad9f}
+.world-controls button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Fechas de proyectos y archivo de formación. */
+.project-date{display:inline-block;margin-left:.6em;padding-left:.65em;border-left:1px solid #ffffff30;color:#a6aab5;font:400 .72rem/1.5 var(--mono);letter-spacing:0;text-transform:none;white-space:nowrap}
+.project-meta{font:400 .72rem/1.5 var(--mono);color:#c5a9ae;margin:0 0 6px}
+.project-meta .project-date{margin-left:.4em;padding-left:.4em}
+.academic-history{margin-top:clamp(48px,8vw,96px);padding-top:clamp(24px,4vw,44px);border-top:1px solid #ffffff24}
+.academic-history header{max-width:66ch;margin-bottom:28px}
+.history-kicker{color:#c5a9ae;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+.academic-history h3{font:600 clamp(26px,3.4vw,40px)/1.1 var(--display);letter-spacing:-.04em;margin:8px 0 12px;color:var(--obs-ink)}
+.academic-history header p:not(.history-kicker),.history-list p{color:var(--obs-muted);margin:0;line-height:1.6}
+.history-list{list-style:none;margin:0;padding:0;max-width:900px}
+.history-list li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:22px;padding:20px 0;border-top:1px solid #ffffff18}
+.history-list time{font:500 .78rem/1.6 var(--mono);color:#c5a9ae}
+.history-list h4{font:600 1.08rem/1.4 var(--display);margin:0 0 6px;color:var(--obs-ink)}
+.history-kind{display:inline-block;margin-top:8px;color:#c5a9ae;font:400 .72rem/1.4 var(--mono)}
+@media(max-width:540px){.history-list li{grid-template-columns:1fr;gap:6px}.project-date{white-space:normal}}
