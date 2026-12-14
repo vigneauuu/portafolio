@@ -1,4 +1,4 @@
-import { $ } from './dom.js';
+import { $ } from './dom.js?v=eda65346e763';
 
 export function initOrsayViewer(views) {
   const img = $('#orsay-image');

@@ -32,3 +32,5 @@ La sección [Índice Compuesto de Confiabilidad Parental](https://vigneauuu.gith
 ## Despliegue
 
 GitHub Pages sirve la raíz de la rama `rev/mesa-de-pruebas` sin paso de compilación.
+
+Después de editar CSS o JavaScript, ejecuta `python3 _tools/version_assets.py` e incluye los cambios en el mismo commit. El script calcula una huella por archivo y actualiza las URL de los módulos que lo importan hasta llegar a `index.html`. Así el navegador puede reutilizar los recursos que no cambiaron. Para comprobar las referencias sin escribir archivos, ejecuta `python3 _tools/version_assets.py --check`.

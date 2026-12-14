@@ -23,8 +23,8 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=ed818d21fa78">
+  <script type="module" src="./app.js?v=687aa13166ab"></script>
 </head>
 <body data-station="hero" data-surface="dark">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -281,7 +281,12 @@
           </div>
         </header>
 
-        <section class="dns-probe-stage study" aria-label="Índice interactivo de confiabilidad parental">
+        <div class="dns-probe-stage study-summary" id="study-summary">
+          <h3>Resultados de la práctica</h3>
+          <p>DNS4EU Infantil lideró la evaluación global con <strong>97,8 de 100 puntos</strong>. Al considerar solo contenido adulto, AdGuard Familiar quedó primero con <strong>98,9 puntos</strong>.</p>
+          <a href="./assets/practica-i-matias-vigneau.pdf#page=28">Ver la comparación completa en la tabla 15 (PDF)</a>
+        </div>
+        <section class="dns-probe-stage study" hidden aria-label="Índice interactivo de confiabilidad parental">
           <div class="study-head">
             <div class="study-options" role="group" aria-label="Entorno de medición">
               <button type="button" data-study="dns" aria-pressed="true">DNS e ISP</button>
@@ -302,7 +307,7 @@
                   <button type="button" data-step="1" aria-label="Perfil siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
                 </div>
                 <div class="dial-face" aria-hidden="true">
-                  <svg viewBox="0 0 320 240">
+                  <svg viewBox="0 0 320 240" fill="none">
                     <defs>
                       <linearGradient id="dial-gradient">
                         <stop stop-color="#bc1c31"/><stop offset=".53" stop-color="#ff4952"/><stop offset="1" stop-color="#ffaba1"/>
@@ -345,7 +350,7 @@
           </div>
         </section>
 
-        <details class="bench-details details-light" id="comparar-dns">
+        <details class="bench-details details-light" id="comparar-dns" hidden>
           <summary>
             <span>Comparar bloqueos por categoría · 8 filtros DNS y 2 referencias</span>
             <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>

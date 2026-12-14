@@ -1,4 +1,4 @@
-import { $, escapeHTML } from './dom.js';
+import { $, escapeHTML } from './dom.js?v=eda65346e763';
 
 export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSlots = [] }) {
   const input = $('#typing-input');

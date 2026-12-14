@@ -9,16 +9,18 @@ import {
   DNS_PROFILES,
   ORSAY_VIEWS,
   COURT_CONFIG
-} from './data.js';
-import { $, bindCopy } from './js/dom.js';
-import { initParticlesUI } from './js/particles-ui.js';
-import { initTypingDemo } from './js/typing-demo.js';
-import { initDnsExplorer } from './js/dns-explorer.js';
-import { initStudyResults } from './js/study-results.js';
-import { initOrsayViewer } from './js/orsay-viewer.js';
-import { initCourtDemo } from './js/court-demo.js';
-import { initBenchNav } from './js/bench-nav.js';
+} from './data.js?v=134d5de437a6';
+import { $, bindCopy } from './js/dom.js?v=eda65346e763';
+import { initParticlesUI } from './js/particles-ui.js?v=b5aa1c8ec186';
+import { initTypingDemo } from './js/typing-demo.js?v=0285ef3f0574';
+import { initDnsExplorer } from './js/dns-explorer.js?v=247e074ddede';
+import { initStudyResults } from './js/study-results.js?v=3d9246499df1';
+import { initOrsayViewer } from './js/orsay-viewer.js?v=9cb4b08da72a';
+import { initCourtDemo } from './js/court-demo.js?v=86ca930f4896';
+import { initBenchNav } from './js/bench-nav.js?v=92151c7b5b5b';
 
+initStudyResults();
+initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
 initParticlesUI(PARTICLE_FORMS);
 initTypingDemo({
   lines: TYPING_LINES,
@@ -27,8 +29,6 @@ initTypingDemo({
   fingerMap: FINGER_MAP,
   fingerSlots: FINGER_SLOTS
 });
-initStudyResults();
-initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
 initOrsayViewer(ORSAY_VIEWS);
 initCourtDemo(COURT_CONFIG);
 initBenchNav();

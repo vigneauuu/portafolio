@@ -1,5 +1,5 @@
-import { $, escapeHTML } from './dom.js';
-import { DNS_PROFILES, VPN_RESULTS, INDEX_FACTORS } from '../data.js';
+import { $, escapeHTML } from './dom.js?v=eda65346e763';
+import { DNS_PROFILES, VPN_RESULTS, INDEX_FACTORS } from '../data.js?v=134d5de437a6';
 
 const scenarios = {
   dns: {
@@ -58,6 +58,8 @@ function scoreRow(profile, metric, index) {
 
 export function initStudyResults() {
   const study = $('.study');
+  // Keep the static results if the dial stylesheet failed to load.
+  if (!getComputedStyle(study).getPropertyValue('--dial-styled').trim()) return;
   const source = $('#study-source');
   const chart = $('#study-chart');
   const metricGroup = $('#study-metric');
@@ -149,4 +151,6 @@ export function initStudyResults() {
     render();
   });
   render();
+  study.hidden = false;
+  $('#study-summary').hidden = true;
 }

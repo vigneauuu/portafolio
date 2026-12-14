@@ -1,5 +1,5 @@
-import { DNS_DEFAULTS } from '../data.js';
-import { $, escapeHTML } from './dom.js';
+import { DNS_DEFAULTS } from '../data.js?v=134d5de437a6';
+import { $, escapeHTML } from './dom.js?v=eda65346e763';
 
 function formatPct(num) {
   return num.toFixed(1).replace('.', ',') + '\u00A0%';
@@ -158,4 +158,5 @@ export function initDnsExplorer({ categories, profiles }) {
   });
 
   render();
+  comparison.hidden = false;
 }

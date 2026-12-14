@@ -1,5 +1,5 @@
-import { $, escapeHTML } from './dom.js';
-import { DNS_PROFILES, FINGER_MAP, STRIP_ACCENT } from '../data.js';
+import { $, escapeHTML } from './dom.js?v=eda65346e763';
+import { DNS_PROFILES, FINGER_MAP, STRIP_ACCENT } from '../data.js?v=134d5de437a6';
 
 const typingPhrase = 'cada dedo en su tecla';
 const formatRate = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });

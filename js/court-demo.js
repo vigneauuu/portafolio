@@ -1,4 +1,4 @@
-import { $ } from './dom.js';
+import { $ } from './dom.js?v=eda65346e763';
 
 const TAU = Math.PI * 2;
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
