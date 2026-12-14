@@ -61,6 +61,7 @@ function initTools() {
 
 function initFilters() {
   const group = $('.filters');
+  if (!group) return;
   const filters = group.querySelectorAll('[data-filter]');
   const cards = document.querySelectorAll('[data-areas]');
   const featured = $('.featured');
