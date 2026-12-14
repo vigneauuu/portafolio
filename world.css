@@ -29,7 +29,7 @@
 .world-label{position:relative;padding-top:15px;border-top:1px solid #ffffff32;min-height:110px}
 .world-label::after{content:"↗";position:absolute;right:0;top:12px;color:#ffad9f;font-size:20px}
 .world-packet{stroke-dasharray:7 13;stroke-dashoffset:0}
-@media(prefers-reduced-motion:no-preference){.world-packet{animation:world-flow 1.8s linear infinite}}
+@media(prefers-reduced-motion:no-preference){.world-packet{animation:world-flow 1.8s linear 3}}
 @keyframes world-flow{to{stroke-dashoffset:-40}}
 .world-keyboard{width:100%;max-width:290px;padding:14px 10px;background:#b0a4a0;border:2px solid #e3d3c5;border-radius:10px;box-shadow:0 14px 0 #554a4b,0 28px 28px #0008;transform:rotateX(24deg) rotateZ(-8deg)}
 .world-keys{display:flex;justify-content:center;gap:4px;margin:4px 0}
@@ -44,3 +44,52 @@
 @media(max-width:350px){.world-object{grid-template-columns:1fr}.world-model{height:170px}.world-model svg{max-width:220px}.world-keyboard,.world-tv{max-width:205px}}
 @media(prefers-reduced-motion:reduce){.world-object{transition:none}.world-object:hover{transform:none}}
 @media print{.world-controls,.world-scene{display:none!important}.featured[hidden]{display:grid!important}}
+
+/* Editorial project index: each project has its own space and direct evidence. */
+.world-launch,.world-controls,.world-caption{display:none!important}
+.world-scene{display:flex;flex-direction:column;gap:0;min-height:0;padding:0;margin:0 0 clamp(40px,7vw,100px);background:none;border:0;border-radius:0;overflow:visible;perspective:none}
+.world-scene::before,.world-scene::after{content:none}
+.world-project{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;padding:clamp(30px,5vw,65px) 0;border-bottom:1px solid #ffffff22}
+.world-project:first-child{padding-top:12px}
+.world-project:nth-child(even) .world-object{order:2}
+.world-object{display:block;min-width:0;transition:transform .25s ease}
+.world-object:hover{transform:translateY(-3px)}
+.world-model{height:clamp(220px,29vw,360px);padding:clamp(22px,5vw,54px);border-radius:12px;border:1px solid #ffffff16;background:radial-gradient(ellipse at 35% 20%,#382e42,#171722 65%,#13131a);overflow:hidden}
+.world-project:nth-child(2) .world-model{background:radial-gradient(ellipse at 40% 20%,#453b37,#211e25 70%,#17151b)}
+.world-project:nth-child(3) .world-model{background:radial-gradient(ellipse at 40% 20%,#293a41,#181f26 65%,#13161b)}
+.world-model svg{max-width:360px}
+.world-keyboard{max-width:340px}
+.world-tv{max-width:370px}
+.world-label{min-height:0;border:0;padding:0}
+.world-label::after{content:none}
+.world-no{display:block!important;font-size:12px!important;letter-spacing:0!important;color:#c9a7aa!important;text-transform:none}
+.world-label h3{margin:10px 0 14px;font:650 clamp(29px,4vw,48px)/1.05 var(--display);letter-spacing:-.045em;color:var(--obs-ink)}
+.world-label p{font-size:clamp(16px,1.6vw,18px);line-height:1.65;color:var(--soft,#b8b6c1);max-width:52ch;margin:0 0 16px}
+.world-label .world-proof{font-size:15px;color:#e0d9e0}
+.world-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;align-items:center}
+.world-links a{color:#f2bcc0;font:500 14px/1.5 var(--sans);text-decoration:none;padding:5px 0;border-bottom:1px solid #f2bcc05c}
+.world-links a:first-child{color:#fff;border-color:#ff919b;font-weight:600}
+.world-links a:hover{border-color:currentColor}
+.world-links a:focus-visible{outline:2px solid #ffc3a2;outline-offset:4px}
+.world-tech{font:400 12px/1.6 var(--mono);color:var(--obs-muted);margin-top:14px}
+.other-heading{font:600 clamp(23px,3vw,32px)/1.2 var(--display);letter-spacing:-.035em;margin:0 0 20px}
+.more-projects{margin-top:0!important;gap:18px 28px}
+.projects .block-head{margin-bottom:clamp(20px,4vw,48px)}
+@media(max-width:740px){
+ .world-scene{gap:0;padding:0}
+ .world-project{grid-template-columns:minmax(0,1fr);gap:24px;padding:34px 0}
+ .world-project:nth-child(even) .world-object{order:0}
+ .world-model{height:clamp(210px,64vw,300px);padding:30px 44px}
+ .world-label{padding:0}
+ .world-label h3{font-size:32px}
+ .world-label p{font-size:16px}
+ .world-links{margin-top:16px}
+ .world-keyboard{padding:14px 10px}
+ .world-keys{gap:4px;margin:4px 0}
+ .world-keys span{font-size:11px}
+ .world-keys .world-space{height:23px}
+ .world-tv{padding:9px}
+ .world-model svg{max-width:290px}
+}
+@media(max-width:350px){.world-model{padding:25px 22px}.world-label h3{font-size:28px}}
+@media print{.world-scene{display:block!important}.world-project{break-inside:avoid;display:block}.world-model{height:140px}.world-label p,.world-label h3{color:#111}}
