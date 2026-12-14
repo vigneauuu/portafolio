@@ -1,10 +1,3 @@
-export const PARTICLE_FORMS = [
-  { id: 'signal', name: 'Señal', shape: 'signal' },
-  { id: 'teclea', name: 'Teclea.io', shape: 'keyboard' },
-  { id: 'dns', name: 'DNS', shape: 'routes' },
-  { id: 'orsay', name: 'Orsay', shape: 'screen' }
-];
-
 export const TYPING_LINES = [
   'cada dedo encuentra su tecla sin mirar abajo',
   'la señal cruza la red local en milisegundos',

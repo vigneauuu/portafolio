@@ -1,4 +1,4 @@
-import { DNS_DEFAULTS } from '../data.js?v=134d5de437a6';
+import { DNS_DEFAULTS } from '../data.js?v=fc81aae21859';
 import { $, escapeHTML } from './dom.js?v=eda65346e763';
 
 function formatPct(num) {

@@ -1,5 +1,5 @@
 import { $, escapeHTML } from './dom.js?v=eda65346e763';
-import { DNS_PROFILES, VPN_RESULTS, INDEX_FACTORS } from '../data.js?v=134d5de437a6';
+import { DNS_PROFILES, VPN_RESULTS, INDEX_FACTORS } from '../data.js?v=fc81aae21859';
 
 const scenarios = {
   dns: {
@@ -145,11 +145,6 @@ export function initStudyResults() {
     render();
   });
 
-  $('#micro-dns .micro-project-link').addEventListener('click', () => {
-    environment = 'dns';
-    metric = $('#micro-dns-score').value;
-    render();
-  });
   render();
   study.hidden = false;
   $('#study-summary').hidden = true;

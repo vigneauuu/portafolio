@@ -331,7 +331,7 @@ export function initCourtDemo(cfg) {
     ctx.rotate(angle);
 
     // Subtle ground/air depth shadow
-    ctx.fillStyle = '#c92228';
+    ctx.fillStyle = '#ff626a';
     ctx.beginPath();
     ctx.arc(0, 0, radius, 0, TAU);
     ctx.fill();
@@ -366,11 +366,11 @@ export function initCourtDemo(cfg) {
     ctx.clearRect(0, 0, W, H);
 
     // Warm studio backdrop
-    ctx.fillStyle = '#fbf9f6';
+    ctx.fillStyle = '#14121c';
     ctx.fillRect(0, 0, W, H);
 
     // Subtle architectural vertical grid
-    ctx.strokeStyle = '#f0ece6';
+    ctx.strokeStyle = '#201e2c';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = 48; x < W; x += 48) {
@@ -380,7 +380,7 @@ export function initCourtDemo(cfg) {
     ctx.stroke();
 
     // Warm hardwood maple parquet floor strip
-    ctx.fillStyle = '#efe3cf';
+    ctx.fillStyle = '#392731';
     ctx.fillRect(0, floorY, W, H - floorY);
 
     // Subtle hardwood plank grain lines
@@ -402,11 +402,11 @@ export function initCourtDemo(cfg) {
     ctx.stroke();
 
     // Paint zone highlight on floor
-    ctx.fillStyle = 'rgba(201, 34, 40, 0.13)';
+    ctx.fillStyle = 'rgba(255, 95, 105, 0.13)';
     ctx.fillRect(freeThrowX, floorY, W - freeThrowX, H - floorY);
 
     // Floor baseline
-    ctx.strokeStyle = '#b99f7c';
+    ctx.strokeStyle = '#a96969';
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(0, floorY);
@@ -414,14 +414,14 @@ export function initCourtDemo(cfg) {
     ctx.stroke();
 
     // Free-throw & 3-point floor markers
-    ctx.strokeStyle = '#c92228';
+    ctx.strokeStyle = '#ff626a';
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(threePtX, floorY);
     ctx.lineTo(threePtX, H);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(201, 34, 40, 0.42)';
+    ctx.strokeStyle = 'rgba(255, 95, 105, 0.42)';
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(freeThrowX, floorY);
@@ -430,10 +430,10 @@ export function initCourtDemo(cfg) {
 
     // Subtle floor zone labels (3P / 2P)
     ctx.font = '500 10px "IBM Plex Mono", monospace';
-    ctx.fillStyle = '#8f141a';
+    ctx.fillStyle = '#ff969e';
     ctx.textAlign = 'right';
     ctx.fillText('3P', threePtX - 7, floorY + 19);
-    ctx.fillStyle = '#6d6760';
+    ctx.fillStyle = '#d3bec6';
     ctx.textAlign = 'left';
     ctx.fillText('2P', threePtX + 7, floorY + 19);
 
@@ -457,11 +457,11 @@ export function initCourtDemo(cfg) {
     ctx.stroke();
 
     // Red square accent on backboard
-    ctx.fillStyle = '#c92228';
+    ctx.fillStyle = '#ff626a';
     ctx.fillRect(backboardX, rimY - 22, 2.5, 22);
 
     // Back rim bracket
-    ctx.fillStyle = '#c92228';
+    ctx.fillStyle = '#ff626a';
     ctx.fillRect(rimRight, rimY - 2, backboardX - rimRight, 4);
 
     // Dynamic mesh net (drawn behind ball if needed, or clean woven lines)
@@ -471,7 +471,7 @@ export function initCourtDemo(cfg) {
     const netBotL = rimLeft + 9 + netSwing;
     const netBotR = rimRight - 9 + netSwing;
 
-    ctx.strokeStyle = 'rgba(87, 83, 78, 0.58)';
+    ctx.strokeStyle = 'rgba(222, 213, 220, 0.58)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     // Outer net profile
@@ -502,7 +502,7 @@ export function initCourtDemo(cfg) {
 
     // Launch spot vertical guide tick when ready/aiming
     if (state !== 'flying') {
-      ctx.strokeStyle = 'rgba(201, 34, 40, 0.24)';
+      ctx.strokeStyle = 'rgba(255, 95, 105, 0.24)';
       ctx.setLineDash([3, 4]);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -513,7 +513,7 @@ export function initCourtDemo(cfg) {
 
       // Subtle invitation ring around ball before first shot
       if (!hasInteracted && state === 'ready') {
-        ctx.strokeStyle = 'rgba(201, 34, 40, 0.36)';
+        ctx.strokeStyle = 'rgba(255, 95, 105, 0.36)';
         ctx.lineWidth = 1.5;
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
@@ -526,14 +526,14 @@ export function initCourtDemo(cfg) {
     // Slingshot pull band + Angry Birds fading trajectory preview
     if (state === 'aiming' && aimVec.power > 0.05) {
       // Pull-back tension line
-      ctx.strokeStyle = 'rgba(21, 20, 19, 0.35)';
+      ctx.strokeStyle = 'rgba(255, 240, 249, 0.4)';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(launchPos.x, launchPos.y);
       ctx.lineTo(aimVec.pullX, aimVec.pullY);
       ctx.stroke();
 
-      ctx.fillStyle = '#c92228';
+      ctx.fillStyle = '#ff626a';
       ctx.beginPath();
       ctx.arc(aimVec.pullX, aimVec.pullY, 3.5, 0, TAU);
       ctx.fill();
@@ -546,7 +546,7 @@ export function initCourtDemo(cfg) {
         const py = launchPos.y + aimVec.vy * t + 0.5 * gravity * t * t;
         if (py > floorY - 4 || px > backboardX - 2) break;
         const fade = 1 - i / (dots + 1.5);
-        ctx.fillStyle = `rgba(201, 34, 40, ${(fade * 0.85).toFixed(2)})`;
+        ctx.fillStyle = `rgba(255, 95, 105, ${(fade * 0.85).toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(px, py, 1.5 + fade * 1.9, 0, TAU);
         ctx.fill();
@@ -557,7 +557,7 @@ export function initCourtDemo(cfg) {
     if (trail.length > 1) {
       for (let i = 1; i < trail.length; i++) {
         const f = i / trail.length;
-        ctx.fillStyle = `rgba(201, 34, 40, ${(f * 0.36).toFixed(2)})`;
+        ctx.fillStyle = `rgba(255, 95, 105, ${(f * 0.36).toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(trail[i].x, trail[i].y, 1.2 + f * 1.6, 0, TAU);
         ctx.fill();
@@ -570,7 +570,7 @@ export function initCourtDemo(cfg) {
     drawBasketball(drawX, drawY, R, ball.angle);
 
     // Front rim bar drawn OVER ball so ball visually drops cleanly inside the hoop
-    ctx.strokeStyle = '#c92228';
+    ctx.strokeStyle = '#ff626a';
     ctx.lineWidth = 3.6;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -581,7 +581,7 @@ export function initCourtDemo(cfg) {
     // Floating score popups (+2 / +3)
     for (const p of popups) {
       ctx.font = '700 13px "Space Grotesk", sans-serif';
-      ctx.fillStyle = `rgba(201, 34, 40, ${clamp(p.life, 0, 1).toFixed(2)})`;
+      ctx.fillStyle = `rgba(255, 95, 105, ${clamp(p.life, 0, 1).toFixed(2)})`;
       ctx.textAlign = 'center';
       ctx.fillText(p.text, p.x, p.y);
     }
