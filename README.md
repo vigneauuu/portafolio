@@ -6,7 +6,7 @@
 
 [Vista completa de escritorio](vistas/escritorio.webp) · [Vista completa de celular](vistas/celular.webp)
 
-El sitio reúne siete proyectos que se pueden filtrar por área. Los tres primeros tienen una vista interactiva propia.
+El sitio reúne siete proyectos que se pueden filtrar por área. La rama experimental añade una mesa de proyectos en perspectiva con SVG y CSS, un modo de lista alternativo y herramientas seleccionables con evidencia de uso. Los tres primeros tienen una vista interactiva propia.
 
 - [Filtros DNS y VPN](https://vigneauuu.github.io/portafolio/#proyecto-dns) permite comparar perfiles y explorar el índice de confiabilidad parental de mi Práctica I.
 - [Teclea.io](https://vigneauuu.github.io/portafolio/#proyecto-teclea) incluye una lección de mecanografía con una guía de dedos.
