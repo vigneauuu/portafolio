@@ -212,16 +212,16 @@ export const VPN_RESULTS = [
 
 export const ORSAY_VIEWS = {
   catalogo: {
-    src: './assets/orsay-catalogo.webp',
-    alt: 'Captura del catálogo de películas del widget MatiFlix para Samsung Orsay.'
+    src: './assets/orsay-catalogo-real.svg',
+    alt: 'Vista de demostración del catálogo de películas de MatiFlix con carátulas originales.'
   },
   series: {
-    src: './assets/orsay-series.webp',
-    alt: 'Captura de la sección Series del widget MatiFlix para Samsung Orsay.'
+    src: './assets/orsay-series-real.svg',
+    alt: 'Vista de demostración de Ozark y Rebelde con selector de capítulos.'
   },
   idioma: {
-    src: './assets/orsay-idioma.webp',
-    alt: 'Vista compuesta de los controles de audio y subtítulos del widget MatiFlix para Samsung Orsay.'
+    src: './assets/orsay-idioma-real.svg',
+    alt: 'Vista de demostración de los controles de audio y subtítulos de MatiFlix.'
   }
 };
 
