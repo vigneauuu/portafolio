@@ -1,3 +1,4 @@
+import { DNS_DEFAULTS } from '../data.js';
 import { $, escapeHTML } from './dom.js';
 
 function formatPct(num) {
@@ -10,16 +11,6 @@ function heatStyle(rate) {
   if (rate < 55) return 'background:#ec8d91;color:#3d080b;';
   if (rate < 95) return 'background:#cc2930;color:#ffffff;';
   return 'background:#8f141a;color:#ffffff;';
-}
-
-function verdictFor(rate, catId) {
-  if (catId === 'educativo_verif') {
-    return rate === 0 ? 'Sin falsos positivos' : 'Bloqueo indeseado';
-  }
-  if (rate >= 90) return 'Bloqueo alto';
-  if (rate >= 25) return 'Bloqueo parcial';
-  if (rate > 0) return 'Bloqueo mínimo';
-  return 'Sin bloqueo';
 }
 
 export function initDnsExplorer({ categories, profiles }) {
@@ -35,19 +26,17 @@ export function initDnsExplorer({ categories, profiles }) {
 
   if (!selectA || !selectB || !cardA || !cardB) return;
 
-  // Start on Apuestas CL (Subtel) where real policy contrast between providers is unmistakable
-  let activeCatIdx = Math.max(0, categories.findIndex(c => c.id === 'apuestas_subtel'));
-  let profAId = profiles[0]?.id || 'dns4eu_child';
-  let profBId = profiles[3]?.id || 'cloudflare_family';
-  let nextSwapSlot = 'b';
+  const comparisonLabel = $('#dns-comparison-label');
+  const list = new Intl.ListFormat('es-CL');
+  let activeCatIdx = categories.findIndex(c => c.id === DNS_DEFAULTS.category);
 
   const optionsHTML = profiles
     .map(p => `<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`)
     .join('');
   selectA.innerHTML = optionsHTML;
   selectB.innerHTML = optionsHTML;
-  selectA.value = profAId;
-  selectB.value = profBId;
+  selectA.value = DNS_DEFAULTS.a;
+  selectB.value = DNS_DEFAULTS.b;
 
   if (catTabs) {
     catTabs.innerHTML = categories
@@ -69,9 +58,13 @@ export function initDnsExplorer({ categories, profiles }) {
   function renderProbeCard(el, prof, slot, cat, idx) {
     const rate = prof.rates[idx];
     const count = prof.counts[idx];
-    const verdict = verdictFor(rate, cat.id);
-    const isEduClean = cat.id === 'educativo_verif' && rate === 0;
-    const toneCls = isEduClean ? 'is-clean' : rate >= 50 ? 'is-blocked' : 'is-open';
+    const education = cat.group === 'educativo';
+    const covered = prof.covers.includes(cat.group);
+    const policy = education ? 'Sin falsos positivos'
+      : covered ? 'Categoría incluida' : 'Categoría no incluida';
+    const tone = education ? 'is-clean' : covered ? 'is-blocked' : 'is-open';
+    const topics = prof.covers.map(group => group === 'adultos' ? 'contenido adulto' : group);
+    const scope = topics.length ? list.format(topics) : 'Sin filtro parental';
 
     el.innerHTML = `
       <div class="probe-rate-row">
@@ -82,20 +75,23 @@ export function initDnsExplorer({ categories, profiles }) {
         <span class="probe-fill ${slot}" style="width:${rate}%"></span>
       </div>
       <div class="probe-meta">
-        <span class="probe-verdict mono ${toneCls}">${escapeHTML(verdict)}</span>
-        <span class="probe-policy">${escapeHTML(prof.policy)}</span>
+        <span class="probe-verdict mono ${tone}">${policy}</span>
+        <span class="probe-policy">${escapeHTML(scope)}</span>
       </div>
       <div class="probe-signal-row">
-        <span class="probe-signal-label mono">Señal DNS</span>
-        <code class="probe-signal mono">${escapeHTML(prof.signal)}</code>
+        <span class="probe-signal-label mono">Índice global de confiabilidad</span>
+        <code class="probe-signal mono">${prof.trust.toFixed(1).replace('.', ',')} / 100</code>
       </div>
     `;
   }
 
   function render() {
     const cat = categories[activeCatIdx] || categories[0];
-    const a = profiles.find(p => p.id === profAId) || profiles[0];
-    const b = profiles.find(p => p.id === profBId) || profiles[3];
+    const a = profiles[selectA.selectedIndex];
+    const b = profiles[selectB.selectedIndex];
+    for (const option of selectA.options) option.disabled = option.value === b.id;
+    for (const option of selectB.options) option.disabled = option.value === a.id;
+    comparisonLabel.textContent = `A · ${a.name}  /  B · ${b.name}`;
 
     if (catTabs) {
       for (const btn of catTabs.querySelectorAll('.dns-cat-btn')) {
@@ -127,31 +123,26 @@ export function initDnsExplorer({ categories, profiles }) {
 
     if (matrixBody) {
       matrixBody.innerHTML = profiles.map(prof => {
-        const cls = prof.id === profAId ? 'selected-a' : prof.id === profBId ? 'selected-b' : '';
+        const cls = prof.id === a.id ? 'selected-a' : prof.id === b.id ? 'selected-b' : '';
         const cells = prof.rates.map((r, i) => `
           <td class="dns-cell ${i === activeCatIdx ? 'is-col' : ''}" style="${heatStyle(r)}">
             <strong>${formatPct(r)}</strong>
             <small>${escapeHTML(prof.counts[i])}</small>
           </td>
         `).join('');
-        return `<tr data-profile="${escapeHTML(prof.id)}" class="${cls}" tabindex="0" aria-label="Comparar ${escapeHTML(prof.name)}"><th>${escapeHTML(prof.name)}</th>${cells}</tr>`;
+        const action = cls === 'selected-a' ? 'Perfil A' : cls ? 'Perfil B' : 'Usar como perfil B';
+        return `<tr class="${cls}"><th scope="row"><button type="button" data-profile="${prof.id}" ${cls ? 'disabled' : ''} aria-label="${action} · ${escapeHTML(prof.name)}">${escapeHTML(prof.name)}</button></th>${cells}</tr>`;
       }).join('');
     }
   }
 
-  function pickRow(id) {
-    if (!id || id === profAId || id === profBId) return;
-    if (nextSwapSlot === 'b') {
-      profBId = id;
-      selectB.value = id;
-      nextSwapSlot = 'a';
-    } else {
-      profAId = id;
-      selectA.value = id;
-      nextSwapSlot = 'b';
-    }
+  // Continue the exact comparison previewed on the home screen.
+  $('#micro-dns .micro-project-link')?.addEventListener('click', () => {
+    activeCatIdx = $('#micro-dns-category').selectedIndex;
+    selectA.value = DNS_DEFAULTS.a;
+    selectB.value = DNS_DEFAULTS.b;
     render();
-  }
+  });
 
   catTabs?.addEventListener('click', event => {
     const btn = event.target.closest('.dns-cat-btn');
@@ -160,21 +151,15 @@ export function initDnsExplorer({ categories, profiles }) {
     render();
   });
 
-  selectA.addEventListener('change', () => { profAId = selectA.value; render(); });
-  selectB.addEventListener('change', () => { profBId = selectB.value; render(); });
-
+  selectA.addEventListener('change', render);
+  selectB.addEventListener('change', render);
   matrixBody?.addEventListener('click', event => {
-    const row = event.target.closest('tr[data-profile]');
-    if (row) pickRow(row.dataset.profile);
-  });
-  matrixBody?.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      const row = event.target.closest('tr[data-profile]');
-      if (row) {
-        event.preventDefault();
-        pickRow(row.dataset.profile);
-      }
-    }
+    const button = event.target.closest('tr')?.querySelector('button[data-profile]');
+    if (!button || button.disabled) return;
+    selectB.value = button.dataset.profile;
+    render();
+    selectB.focus({ preventScroll: true });
+    selectB.closest('.dns-compare-cards').scrollIntoView({ block: 'center' });
   });
 
   render();

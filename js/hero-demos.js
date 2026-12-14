@@ -1,5 +1,5 @@
 import { $, escapeHTML } from './dom.js';
-import { DNS_CATEGORIES, DNS_PROFILES, FINGER_MAP, STRIP_ACCENT } from '../data.js';
+import { DNS_CATEGORIES, DNS_DEFAULTS, DNS_PROFILES, FINGER_MAP, STRIP_ACCENT } from '../data.js';
 
 const typingPhrase = 'cada dedo en su tecla';
 const formatRate = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -69,8 +69,8 @@ export function initHeroDemos(screen, field) {
   renderTyping();
 
   category.replaceChildren(...DNS_CATEGORIES.map(item => new Option(categoryLabels[item.id] || item.short, item.id)));
-  category.value = 'apuestas_subtel';
-  const profiles = ['dns4eu_child', 'cloudflare_family'].map(id => DNS_PROFILES.find(item => item.id === id));
+  category.value = DNS_DEFAULTS.category;
+  const profiles = [DNS_DEFAULTS.a, DNS_DEFAULTS.b].map(id => DNS_PROFILES.find(item => item.id === id));
 
   function renderDNS() {
     const index = category.selectedIndex;

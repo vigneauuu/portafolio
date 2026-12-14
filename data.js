@@ -47,117 +47,114 @@ export const FINGER_SLOTS = [
   { id: 'Meñique der.', hand: 'right', short: 'Mñ', height: 22 }
 ];
 
-// Verified public results from vigneauuu/Practica_DNS_VPN
-// Source: docs/evidencia/benchmark-pdns-2026-11-26.json (DoH HTTP/2, registros A, 43.840 consultas)
+// Practica_DNS_VPN, docs/evidencia/benchmark-pdns-2026-11-26.json
+// Registros A comparables de la campaña DoH. Las políticas y los índices
+// corresponden a metricas-confiabilidad-2026-12-09.json.
 export const DNS_CATEGORIES = [
   {
-    id: 'adultos_reg',
-    short: 'Adulto reg.',
-    detail: 'UE/Ofcom (n=22)',
-    queryNote: '22 dominios regulados (lista UE / Ofcom) evaluados por DoH HTTP/2 en registros A.'
+    id: 'adultos_reg', group: 'adultos',
+    short: 'Adultos', detail: 'UE / Ofcom',
+    queryNote: 'Los ocho perfiles parentales bloquearon los 22 dominios de referencia de la Unión Europea y Ofcom.'
   },
   {
-    id: 'adultos_cand',
-    short: 'Adulto UT1',
-    detail: 'Muestra A–Z (n=129)',
-    queryNote: '129 dominios de muestra A–Z (UT1) para medir cobertura real fuera de los dominios más conocidos.'
+    id: 'adultos_cand', group: 'adultos',
+    short: 'Adultos', detail: 'Muestra UT1',
+    queryNote: 'Con 129 dominios activos de la lista UT1, los filtros dejaron de coincidir. DNS4EU Infantil bloqueó los 129 y Control D Familiar, solo uno.'
   },
   {
-    id: 'apuestas_subtel',
-    short: 'Apuestas CL',
-    detail: 'Subtel (n=42)',
-    queryNote: '42 dominios de apuestas publicados por Subtel en Chile: aquí aparecen las mayores diferencias entre proveedores.'
+    id: 'apuestas_subtel', group: 'apuestas',
+    short: 'Apuestas', detail: 'Subtel Chile',
+    queryNote: 'Los seis filtros parentales que no incluían apuestas bloquearon como máximo dos de los 42 dominios.'
   },
   {
-    id: 'apuestas_cand',
-    short: 'Apuestas SB',
-    detail: 'Muestra A–Z (n=127)',
-    queryNote: '127 dominios de apuestas (muestra A–Z) consultados bajo las mismas condiciones de red.'
+    id: 'apuestas_cand', group: 'apuestas',
+    short: 'Apuestas', detail: 'StevenBlack',
+    queryNote: 'En la muestra de la lista StevenBlack hubo entre 126 y 128 dominios evaluables por perfil. DNS4EU Infantil y Mullvad Familiar superaron el 99 % de bloqueo.'
   },
   {
-    id: 'armas_verif',
-    short: 'Armas',
-    detail: 'Oficiales (n=13)',
-    queryNote: '13 sitios oficiales vinculados a armas incluidos para evaluar políticas estrictas de control infantil.'
+    id: 'armas_verif', group: 'armas',
+    short: 'Armas', detail: 'Fabricantes',
+    queryNote: 'DNS4EU Infantil fue el único perfil que incluía esta categoría y bloqueó los 13 dominios de la muestra.'
   },
   {
-    id: 'educativo_verif',
-    short: 'Educativo',
-    detail: 'CRUCH/IPEDS (n=166)',
-    queryNote: '166 dominios universitarios (CRUCH e IPEDS) como control de falsos positivos: lo esperado es 0,0 %.'
+    id: 'educativo_verif', group: 'educativo',
+    short: 'Universidades', detail: 'CRUCH / IPEDS',
+    queryNote: 'Aquí un bloqueo sería un error. Ningún perfil bloqueó los portales universitarios evaluables de Chile y Estados Unidos (165 o 166 por perfil).'
   }
 ];
+
+export const DNS_DEFAULTS = { category: 'apuestas_subtel', a: 'dns4eu_child', b: 'cloudflare_family' };
 
 export const DNS_PROFILES = [
   {
     id: 'dns4eu_child',
     name: 'DNS4EU Infantil',
-    signal: 'Página de aviso (51.15.69.11)',
-    policy: 'Bloquea adulto, apuestas y armas',
+    covers: ['adultos', 'apuestas', 'armas'],
+    trust: 97.8,
     rates: [100.0, 100.0, 95.2, 100.0, 100.0, 0.0],
     counts: ['22/22', '129/129', '40/42', '127/127', '13/13', '0/166']
   },
   {
     id: 'mullvad_family',
     name: 'Mullvad Familiar',
-    signal: 'NXDOMAIN',
-    policy: 'Bloquea adulto y apuestas',
+    covers: ['adultos', 'apuestas'],
+    trust: 68.2,
     rates: [100.0, 3.9, 92.9, 99.2, 0.0, 0.0],
     counts: ['22/22', '5/129', '39/42', '126/127', '0/13', '0/165']
   },
   {
     id: 'adguard_family',
     name: 'AdGuard Familiar',
-    signal: 'IP de bloqueo AdGuard',
-    policy: 'Bloquea contenido adulto',
+    covers: ['adultos'],
+    trust: 62.8,
     rates: [100.0, 99.2, 4.8, 0.0, 0.0, 0.0],
     counts: ['22/22', '128/129', '2/42', '0/127', '0/13', '0/165']
   },
   {
     id: 'cloudflare_family',
     name: 'Cloudflare Familiar',
-    signal: '0.0.0.0 (Families)',
-    policy: 'Amenazas y contenido adulto',
+    covers: ['adultos'],
+    trust: 55.2,
     rates: [100.0, 9.3, 0.0, 1.6, 0.0, 0.0],
     counts: ['22/22', '12/129', '0/42', '2/126', '0/13', '0/166']
   },
   {
     id: 'opendns_family',
     name: 'OpenDNS FamilyShield',
-    signal: 'Página de bloqueo Cisco',
-    policy: 'Bloqueo de contenido adulto',
+    covers: ['adultos'],
+    trust: 53.7,
     rates: [100.0, 12.4, 0.0, 2.4, 0.0, 0.0],
     counts: ['22/22', '16/129', '0/42', '3/126', '0/13', '0/165']
   },
   {
     id: 'cleanbrowsing_adult',
     name: 'CleanBrowsing Adulto',
-    signal: 'NXDOMAIN',
-    policy: 'Filtro de contenido adulto',
+    covers: ['adultos'],
+    trust: 51.1,
     rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
     counts: ['22/22', '9/129', '1/42', '0/127', '0/13', '0/165']
   },
   {
     id: 'cleanbrowsing_family',
     name: 'CleanBrowsing Familiar',
-    signal: 'NXDOMAIN',
-    policy: 'Filtro familiar y búsqueda segura',
+    covers: ['adultos'],
+    trust: 51.1,
     rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
     counts: ['22/22', '9/129', '1/42', '0/127', '0/13', '0/165']
   },
   {
     id: 'controld_family',
     name: 'Control D Familiar',
-    signal: 'IP especial de bloqueo',
-    policy: 'Filtro familiar por defecto',
+    covers: ['adultos'],
+    trust: 52.0,
     rates: [100.0, 0.8, 2.4, 6.3, 0.0, 0.0],
     counts: ['22/22', '1/129', '1/42', '8/127', '0/13', '0/166']
   },
   {
     id: 'quad9_secure',
     name: 'Quad9 Seguro',
-    signal: 'Resolución ordinaria (control)',
-    policy: 'Solo amenazas, sin filtro parental',
+    covers: [],
+    trust: 35.0,
     rates: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
     counts: ['0/22', '0/129', '0/42', '0/128', '0/13', '0/166']
   }

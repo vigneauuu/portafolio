@@ -1027,7 +1027,33 @@ h1 {
   background-size: 110px 110px, 110px 110px, 22px 22px, 22px 22px;
   color: var(--ink);
 }
-.station-dns .station-head { border-bottom-color: var(--rule-strong); }
+.station-dns .station-head {
+  display: grid; grid-template-columns: 1.65fr 1fr;
+  align-items: center; gap: clamp(18px, 3vw, 44px);
+  border-bottom-color: var(--rule-strong);
+}
+.station-dns .station-meta { max-width: none; }
+.station-dns .pill { margin-top: 18px; }
+.dns-finding {
+  border-left: 3px solid var(--red);
+  padding: 4px 0 4px 18px;
+}
+.dns-finding h3, .dns-method dt {
+  font-size: 11.5px; font-weight: 600; color: var(--red-dark);
+  letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 6px;
+}
+.dns-finding p { font-size: clamp(15px, 1.3vw, 17px); }
+.dns-method dd { color: var(--muted); }
+.dns-index { padding: 18px; background: #faf9f6; border-top: 1px solid var(--rule); }
+.dns-index p { font-size: 15px; margin-top: 6px; }
+.dns-index a, .dns-evidence-foot a, .about-facts a {
+  color: var(--red-ink); text-decoration: underline; text-underline-offset: 3px;
+}
+.dns-index a { display: inline-block; margin: 10px 16px 0 0; font-size: 14px; }
+.dns-evidence-foot a { display: inline-flex; align-items: center; gap: 4px; }
+.dns-evidence-foot .icon { width: 14px; height: 14px; }
+.station-dns details + details { margin-top: 12px; }
+
 .station-dns .station-index { color: var(--red); }
 .station-dns h2 { color: var(--ink); }
 .station-dns .station-summary { color: var(--muted); }
@@ -1051,11 +1077,11 @@ h1 {
   color: var(--muted); margin-bottom: 10px;
 }
 .dns-cat-tabs {
-  display: flex; flex-wrap: wrap; gap: 7px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px;
 }
 .dns-cat-btn {
-  display: inline-flex; align-items: baseline; gap: 6px;
-  padding: 7px 12px; border-radius: 8px;
+  display: flex; align-items: center; flex-direction: column; gap: 1px;
+  padding: 7px 6px; border-radius: 8px;
   border: 1px solid var(--rule-strong);
   background: var(--surface);
   font-size: 13px; font-weight: 500; color: var(--ink);
@@ -1169,11 +1195,7 @@ h1 {
   border-top: 1px solid var(--rule);
   font-size: 11.5px; color: var(--muted);
 }
-.evidence-kpis {
-  display: flex; flex-wrap: wrap; gap: 8px 18px;
-}
-.evidence-kpis strong { color: var(--ink); font-weight: 600; }
-.evidence-src { color: var(--muted); overflow-wrap: anywhere; }
+#dns-comparison-label { padding: 16px 18px 0; margin: 0; color: var(--ink); }
 
 /* Full 9x6 Benchmark Matrix inside expandable <details> */
 .dns-full-dossier { background: #faf9f6; }
@@ -1214,9 +1236,12 @@ h1 {
   text-align: center; font-weight: 500; color: var(--muted);
   padding: 4px 6px 8px; vertical-align: bottom; line-height: 1.25;
 }
-.dns-matrix th:first-child { text-align: left; width: 175px; }
+.dns-matrix th:first-child { text-align: left; width: 175px; position: sticky; left: 0; }
+.dns-matrix thead th:first-child { background: #faf9f6; }
 .dns-matrix th small { display: block; font-size: 10px; font-weight: 400; opacity: 0.85; }
-.dns-matrix tbody tr { cursor: pointer; }
+.dns-matrix tbody tr:has(button:enabled) { cursor: pointer; }
+.dns-matrix button { color: inherit; background: none; border: 0; }
+.dns-matrix button:disabled { cursor: default; }
 .dns-matrix tbody th {
   text-align: left; font-weight: 500; color: var(--ink);
   padding: 6px 10px 6px 8px; border-radius: 5px;
@@ -1620,7 +1645,8 @@ h1 {
 
 @media (max-width: 960px) {
   .hero-grid, .teclea-stage, .about-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .details-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .station-dns .station-head, .details-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .dns-cat-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dns-diff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1648,7 +1674,8 @@ h1 {
   .station-inner { padding-block: 28px 40px; }
   .station-rail { font-size: 10px; padding-block: 9px; }
   .dns-query-bar { padding: 14px; }
-  .dns-cat-btn { padding: 6px 10px; font-size: 12.5px; }
+  .dns-cat-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dns-cat-btn { padding: 6px 2px; font-size: 12.5px; }
   .probe-card { padding: 14px; }
   .dns-evidence-foot { padding: 12px 14px; }
   .dns-diff-grid { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }

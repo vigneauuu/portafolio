@@ -8,16 +8,16 @@
   <meta property="og:title" content="Matías Vigneau · Portafolio">
   <meta property="og:description" content="Construyo software, estudio redes y pongo a andar sistemas en hardware real desde Santiago de Chile.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://matias-vigneau.vercel.app/">
-  <meta property="og:image" content="https://matias-vigneau.vercel.app/vistas/portada.jpg">
+  <meta property="og:url" content="https://vigneauuu.github.io/portafolio/">
+  <meta property="og:image" content="https://vigneauuu.github.io/portafolio/vistas/portada.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mesa de pruebas de Matías Vigneau con partículas rojas y tres proyectos: Teclea.io, DNS protector y Reviví mi TV antigua.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Matías Vigneau · Portafolio">
   <meta name="twitter:description" content="Construyo software, estudio redes y pongo a andar sistemas en hardware real desde Santiago de Chile.">
-  <meta name="twitter:image" content="https://matias-vigneau.vercel.app/vistas/portada.jpg">
-  <link rel="canonical" href="https://matias-vigneau.vercel.app/">
+  <meta name="twitter:image" content="https://vigneauuu.github.io/portafolio/vistas/portada.jpg">
+  <link rel="canonical" href="https://vigneauuu.github.io/portafolio/">
   <title>Matías Vigneau · Portafolio</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -121,13 +121,13 @@
               </div>
               <div class="micro-panel" id="micro-dns" hidden>
                 <div class="micro-head">
-                  <strong class="micro-label">Compara dos proveedores</strong>
-                  <a class="micro-project-link" href="#proyecto-dns">Ver la comparación <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+                  <strong class="micro-label">Compara dos filtros</strong>
+                  <a class="micro-project-link" href="#proyecto-dns">Ver la práctica <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
                 </div>
                 <div class="micro-content micro-dns">
                   <label class="micro-control" for="micro-dns-category">Categoría <select id="micro-dns-category"></select></label>
                   <div class="micro-results" id="micro-dns-results" role="status"></div>
-                  <p class="micro-note">Dominios bloqueados en el estudio de DNS protector.</p>
+                  <p class="micro-note">Bloqueos DNS observados en mi Práctica I · UDP</p>
                 </div>
               </div>
               <div class="micro-panel" id="micro-orsay" hidden>
@@ -157,7 +157,7 @@
           </a>
           <a class="bench-slot" href="#proyecto-dns">
             <span class="slot-num mono">02</span>
-            <span class="slot-copy"><strong>DNS protector</strong><span>Dos proveedores frente a la misma consulta</span></span>
+            <span class="slot-copy"><strong>DNS protector</strong><span>Práctica I · ¿Qué bloquea un DNS familiar?</span></span>
             <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
           </a>
           <a class="bench-slot" href="#proyecto-orsay">
@@ -263,35 +263,36 @@
     <article class="station station-dns" id="proyecto-dns" data-station="dns" aria-labelledby="title-dns">
       <div class="station-rail rail-telemetry mono" aria-hidden="true">
         <div class="wrap rail-inner">
-          <span class="rail-live"><i class="rail-dot"></i>ESTACIÓN 02 · BENCHMARK DNS · DoH HTTP/2 · TCP/53 · DoT/853</span>
-          <span class="rail-meta">43.840 consultas · 548 dominios · 0/166 falsos positivos</span>
+          <span class="rail-live"><i class="rail-dot"></i>ESTACIÓN 02 · REDES · OCT–DIC 2026</span>
+          <span class="rail-meta">9 proveedores · 20 perfiles · 43.840 consultas DoH</span>
         </div>
       </div>
 
       <div class="wrap station-inner">
         <header class="station-head">
           <div class="station-meta">
-            <span class="station-index mono">02 · Práctica laboral · Redes</span>
-            <h2 id="title-dns">DNS protector</h2>
-            <p class="station-summary">Medí cómo nueve servicios de DNS protector responden frente a un mismo conjunto de 548 dominios para evaluar control parental sin bloquear sitios universitarios.</p>
+            <span class="station-index mono">02 · Práctica I · Universidad Diego Portales</span>
+            <h2 id="title-dns">¿Qué bloquea un DNS familiar?</h2>
+            <p class="station-summary">Desarrollé <code>pdns-lab</code> en Python para comparar 20 perfiles DNS de nueve proveedores. Desde una red residencial chilena medí qué categorías cubría cada filtro parental y si bloqueaba por error sitios universitarios.</p>
+            <a class="pill light-primary" href="https://github.com/vigneauuu/Practica_DNS_VPN#resumen-del-estudio-y-resultados" target="_blank" rel="noopener noreferrer">Ver estudio y código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-          <div class="station-actions">
-            <a class="pill light-primary" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Ver estudio y código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-          </div>
+          <aside class="dns-finding">
+            <h3 class="mono">Lo que encontré</h3>
+            <p>Los ocho filtros parentales bloquearon los 22 sitios para adultos de referencia. <strong>Solo dos incluían las apuestas en su política.</strong> De los 42 dominios de la lista de Subtel, DNS4EU Infantil bloqueó 40 y Mullvad Familiar, 39.</p>
+          </aside>
         </header>
 
-        <!-- Gesto principal directo: dos proveedores frente a una misma categoría documentada -->
         <div class="dns-probe-stage" id="dns-explorer">
           <div class="dns-query-bar">
-            <span class="dns-query-label mono">Categoría consultada (registros A · DoH HTTP/2)</span>
+            <h3 class="dns-query-label mono">Compara los bloqueos por categoría</h3>
             <div class="dns-cat-tabs" id="dns-cat-tabs" role="group" aria-label="Elegir categoría de dominios"></div>
-            <p class="dns-query-note" id="dns-query-note"></p>
+            <p class="dns-query-note" id="dns-query-note" aria-live="polite"></p>
           </div>
 
           <div class="dns-compare-cards">
-            <section class="probe-card probe-a" aria-label="Proveedor A">
+            <section class="probe-card probe-a" aria-label="Perfil A">
               <div class="probe-head">
-                <label class="mono" for="dns-select-a">Proveedor A</label>
+                <label class="mono" for="dns-select-a">Perfil A</label>
                 <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
               </div>
               <div class="probe-body" id="dns-probe-a" aria-live="polite"></div>
@@ -299,9 +300,9 @@
 
             <div class="probe-vs mono" aria-hidden="true">vs</div>
 
-            <section class="probe-card probe-b" aria-label="Proveedor B">
+            <section class="probe-card probe-b" aria-label="Perfil B">
               <div class="probe-head">
-                <label class="mono" for="dns-select-b">Proveedor B</label>
+                <label class="mono" for="dns-select-b">Perfil B</label>
                 <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
               </div>
               <div class="probe-body" id="dns-probe-b" aria-live="polite"></div>
@@ -309,28 +310,51 @@
           </div>
 
           <div class="dns-evidence-foot">
-            <div class="evidence-kpis mono">
-              <span><strong>43.840</strong> consultas DoH HTTP/2</span>
-              <span><strong>0 / 166</strong> falsos positivos en universidades</span>
-              <span><strong>100 %</strong> paridad TCP/53 · DoH · DoT</span>
-            </div>
-            <span class="evidence-src mono">Fuente pública: vigneauuu/Practica_DNS_VPN · benchmark-pdns-2026-11-26.json</span>
+            <span>8 perfiles parentales y Quad9 Seguro como control · Registros A · 26 nov 2026</span>
+            <a href="https://github.com/vigneauuu/Practica_DNS_VPN/blob/a694e40df7c4c9be3532a411ddf39a702ece57af/docs/evidencia/benchmark-pdns-2026-11-26.json" target="_blank" rel="noopener noreferrer">Datos de la medición <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
         </div>
 
         <details class="bench-details details-light">
           <summary>
-            <span>Ver matriz completa · 9 proveedores × 6 categorías</span>
+            <span>Cómo medí el bloqueo y la confiabilidad</span>
             <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
           </summary>
+          <dl class="details-grid dns-method">
+            <div>
+              <dt class="mono">01 · Medición</dt>
+              <dd>Depuré las listas y consulté 543 dominios y 5 controles en 20 perfiles. Hice dos rondas por DNS sobre HTTPS con registros A y AAAA. Separé los errores de red de las señales de bloqueo.</dd>
+            </div>
+            <div>
+              <dt class="mono">02 · Falsos positivos</dt>
+              <dd>De los 166 portales universitarios, pude evaluar 165 o 166 según el perfil. No detecté bloqueos en ninguno de esos casos. Una respuesta DNS por sí sola no garantiza que la página cargue.</dd>
+            </div>
+            <div>
+              <dt class="mono">03 · VPN y proxies</dt>
+              <dd>Comparé VPN y proxies por separado sobre 15 dominios comunes. Cloudflare WARP filtró contenido adulto en modo túnel, pero su proxy SOCKS5 permitió acceder al sitio de control.</dd>
+            </div>
+          </dl>
+          <div class="dns-index">
+            <h3>El resultado depende de qué quieras filtrar</h3>
+            <p>Construí un índice de 0 a 100 que combina eficacia, precisión, consistencia, transparencia y disponibilidad. DNS4EU Infantil lideró la evaluación global con <strong>97,8 puntos</strong>. Al evaluar solo contenido adulto, AdGuard Familiar quedó primero con <strong>98,9 puntos</strong>.</p>
+            <a href="https://github.com/vigneauuu/Practica_DNS_VPN/blob/a694e40df7c4c9be3532a411ddf39a702ece57af/docs/informe/Practica1.tex#L779" target="_blank" rel="noopener noreferrer">Conclusiones del informe (LaTeX)</a>
+            <a href="https://github.com/vigneauuu/Practica_DNS_VPN/blob/a694e40df7c4c9be3532a411ddf39a702ece57af/docs/evidencia/metricas-confiabilidad-2026-12-09.json" target="_blank" rel="noopener noreferrer">Puntajes y ponderaciones</a>
+          </div>
+        </details>
 
+        <details class="bench-details details-light">
+          <summary>
+            <span>Ver matriz de bloqueos · 9 perfiles × 6 categorías</span>
+            <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
+          </summary>
           <div class="dns-full-dossier">
+            <div class="dns-matrix-head" id="dns-comparison-label"></div>
             <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
 
             <div class="dns-matrix-wrap">
               <div class="dns-matrix-head">
-                <span class="mono">Proporción bloqueada en registros A · 9 proveedores</span>
-                <span class="mono dns-matrix-note">Clic en una fila para cargarla arriba</span>
+                <span class="mono">Dominios bloqueados / evaluables</span>
+                <span class="mono dns-matrix-note">Elige una fila para cambiar el perfil B</span>
               </div>
               <div class="dns-table-scroll">
                 <table class="dns-matrix" id="dns-matrix">
@@ -571,7 +595,7 @@
           </div>
           <div>
             <dt>Redes y seguridad <span class="mono">Práctica · 2026</span></dt>
-            <dd>En mi práctica medí nueve servicios DNS con Python y pytest sobre 548 dominios. En la carrera además trabajé con RabbitMQ, Docker y análisis de tráfico en Wireshark.</dd>
+            <dd>En mi <a href="#proyecto-dns">Práctica I</a> desarrollé una herramienta en Python y SQLite para medir filtros DNS. Escribí 36 pruebas con pytest y analicé capturas de tráfico en Wireshark.</dd>
           </div>
           <div>
             <dt>Sistemas en terreno <span class="mono">Linux · Hardware</span></dt>
