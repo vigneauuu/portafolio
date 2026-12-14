@@ -4,9 +4,9 @@
 
 [![Portada del portafolio de Matías Vigneau](vistas/portada.jpg)](https://vigneauuu.github.io/portafolio/)
 
-[Vista completa de escritorio](vistas/escritorio.webp) · [Vista completa de celular](vistas/celular.webp)
+Las capturas de `vistas/` corresponden a una versión anterior; para el diseño vigente, abre el portafolio.
 
-El sitio reúne siete proyectos que se pueden filtrar por área. Los tres primeros tienen una vista interactiva propia.
+El sitio reúne siete proyectos. Los tres principales se presentan con ilustraciones interactivas y enlaces directos a sus casos de estudio, informes o aplicaciones. Los cuatro restantes aparecen en una selección de trabajos adicionales. No hay una segunda vista ni un selector de filtros.
 
 - [Filtros DNS y VPN](https://vigneauuu.github.io/portafolio/#proyecto-dns) permite comparar perfiles y explorar el índice de confiabilidad parental de mi Práctica I.
 - [Teclea.io](https://vigneauuu.github.io/portafolio/#proyecto-teclea) incluye una lección de mecanografía con una guía de dedos.
@@ -17,8 +17,8 @@ El sitio reúne siete proyectos que se pueden filtrar por área. Los tres primer
 Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abre [la vista local](http://127.0.0.1:8790). El sitio usa HTML, CSS y módulos ES nativos.
 
 - `index.html` contiene el perfil, los proyectos, la experiencia laboral, las tecnologías y el contacto. Cada proyecto destacado tiene un enlace permanente.
-- `styles.css` contiene la composición adaptable y los ajustes para quienes prefieren reducir las animaciones.
-- `app.js` conecta los módulos. `js/navigation.js` controla el menú, los filtros y los ejemplos de uso de las herramientas.
+- `styles.css` contiene la composición adaptable; `world.css` define la presentación de proyectos con ilustraciones y respeta la preferencia de movimiento reducido.
+- `app.js` conecta los módulos. `js/navigation.js` controla el menú, las vistas de casos de estudio y los ejemplos de uso de las herramientas.
 - `data.js` contiene los resultados del estudio, el teclado y las frases de la lección, las vistas del televisor y los parámetros de la cancha.
 - `js/study-results.js` y `js/dns-explorer.js` presentan los resultados y la comparación por categoría.
 - `js/constellation.js`, `js/typing-demo.js`, `js/orsay-viewer.js` y `js/court-demo.js` contienen la figura de partículas y las interacciones de cada sección.
