@@ -47,9 +47,8 @@ export const FINGER_SLOTS = [
   { id: 'Meñique der.', hand: 'right', short: 'Mñ', height: 22 }
 ];
 
-// Practica_DNS_VPN, docs/evidencia/benchmark-pdns-2026-11-26.json
-// Registros A comparables de la campaña DoH. Las políticas y los índices
-// corresponden a metricas-confiabilidad-2026-12-09.json.
+// Informe final del 13/12/2026: figura 4 (recuentos A), tabla 15 (índices).
+// El ISP se midió el 9 de diciembre por UDP, los perfiles PDNS el 26 de noviembre por DoH.
 export const DNS_CATEGORIES = [
   {
     id: 'adultos_reg', group: 'adultos',
@@ -59,12 +58,12 @@ export const DNS_CATEGORIES = [
   {
     id: 'adultos_cand', group: 'adultos',
     short: 'Adultos', detail: 'Muestra UT1',
-    queryNote: 'Con 129 dominios activos de la lista UT1, los filtros dejaron de coincidir. DNS4EU Infantil bloqueó los 129 y Control D Familiar, solo uno.'
+    queryNote: 'DNS4EU Infantil bloqueó los 129 dominios activos de UT1 y Control D Familiar, solo uno. En la medición posterior del ISP quedaron 128 dominios evaluables.'
   },
   {
     id: 'apuestas_subtel', group: 'apuestas',
     short: 'Apuestas', detail: 'Subtel Chile',
-    queryNote: 'Los seis filtros parentales que no incluían apuestas bloquearon como máximo dos de los 42 dominios.'
+    queryNote: 'DNS4EU Infantil bloqueó 40 de los 42 dominios de Subtel y Mullvad Familiar, 39. Los seis filtros que no incluían apuestas bloquearon dos o menos.'
   },
   {
     id: 'apuestas_cand', group: 'apuestas',
@@ -91,6 +90,7 @@ export const DNS_PROFILES = [
     name: 'DNS4EU Infantil',
     covers: ['adultos', 'apuestas', 'armas'],
     trust: 97.8,
+    adultTrust: 98.2,
     rates: [100.0, 100.0, 95.2, 100.0, 100.0, 0.0],
     counts: ['22/22', '129/129', '40/42', '127/127', '13/13', '0/166']
   },
@@ -99,6 +99,7 @@ export const DNS_PROFILES = [
     name: 'Mullvad Familiar',
     covers: ['adultos', 'apuestas'],
     trust: 68.2,
+    adultTrust: 69.7,
     rates: [100.0, 3.9, 92.9, 99.2, 0.0, 0.0],
     counts: ['22/22', '5/129', '39/42', '126/127', '0/13', '0/165']
   },
@@ -107,6 +108,7 @@ export const DNS_PROFILES = [
     name: 'AdGuard Familiar',
     covers: ['adultos'],
     trust: 62.8,
+    adultTrust: 98.9,
     rates: [100.0, 99.2, 4.8, 0.0, 0.0, 0.0],
     counts: ['22/22', '128/129', '2/42', '0/127', '0/13', '0/165']
   },
@@ -115,6 +117,7 @@ export const DNS_PROFILES = [
     name: 'Cloudflare Familiar',
     covers: ['adultos'],
     trust: 55.2,
+    adultTrust: 75.0,
     rates: [100.0, 9.3, 0.0, 1.6, 0.0, 0.0],
     counts: ['22/22', '12/129', '0/42', '2/126', '0/13', '0/166']
   },
@@ -123,6 +126,7 @@ export const DNS_PROFILES = [
     name: 'OpenDNS FamilyShield',
     covers: ['adultos'],
     trust: 53.7,
+    adultTrust: 74.1,
     rates: [100.0, 12.4, 0.0, 2.4, 0.0, 0.0],
     counts: ['22/22', '16/129', '0/42', '3/126', '0/13', '0/165']
   },
@@ -131,6 +135,7 @@ export const DNS_PROFILES = [
     name: 'CleanBrowsing Adulto',
     covers: ['adultos'],
     trust: 51.1,
+    adultTrust: 70.5,
     rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
     counts: ['22/22', '9/129', '1/42', '0/127', '0/13', '0/165']
   },
@@ -139,6 +144,7 @@ export const DNS_PROFILES = [
     name: 'CleanBrowsing Familiar',
     covers: ['adultos'],
     trust: 51.1,
+    adultTrust: 70.5,
     rates: [100.0, 7.0, 2.4, 0.0, 0.0, 0.0],
     counts: ['22/22', '9/129', '1/42', '0/127', '0/13', '0/165']
   },
@@ -147,6 +153,7 @@ export const DNS_PROFILES = [
     name: 'Control D Familiar',
     covers: ['adultos'],
     trust: 52.0,
+    adultTrust: 69.7,
     rates: [100.0, 0.8, 2.4, 6.3, 0.0, 0.0],
     counts: ['22/22', '1/129', '1/42', '8/127', '0/13', '0/166']
   },
@@ -155,9 +162,27 @@ export const DNS_PROFILES = [
     name: 'Quad9 Seguro',
     covers: [],
     trust: 35.0,
+    adultTrust: 35.0,
     rates: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
     counts: ['0/22', '0/129', '0/42', '0/128', '0/13', '0/166']
+  },
+  {
+    id: 'isp_nativo_artec',
+    name: 'ISP chileno (AS265675)',
+    covers: [],
+    trust: 35.0,
+    adultTrust: 35.0,
+    rates: [0, 0, 0, 0, 0, 0],
+    counts: ['0/22', '0/128', '0/42', '0/128', '0/13', '0/166']
   }
+];
+
+// Tabla 15, bloque B1. Esta muestra se analiza por separado de la de DNS.
+export const VPN_RESULTS = [
+  { name: 'RiseupVPN + DNS4EU Infantil', trust: 98.2, adultTrust: 98.2 },
+  { name: 'Cloudflare WARP familiar', trust: 63.3, adultTrust: 100.0 },
+  { name: 'AdGuard VPN familiar', trust: 62.4, adultTrust: 99.1 },
+  { name: 'RiseupVPN con DNS interno', trust: 35.0, adultTrust: 35.0 }
 ];
 
 export const ORSAY_VIEWS = {

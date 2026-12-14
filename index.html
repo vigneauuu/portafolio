@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://vigneauuu.github.io/portafolio/vistas/portada.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mesa de pruebas de Matías Vigneau con partículas rojas y tres proyectos: Teclea.io, DNS protector y Reviví mi TV antigua.">
+  <meta property="og:image:alt" content="Mesa de pruebas de Matías Vigneau con partículas rojas y tres proyectos: Teclea.io, Control parental en redes y Reviví mi TV antigua.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Matías Vigneau · Portafolio">
   <meta name="twitter:description" content="Construyo software, estudio redes y pongo a andar sistemas en hardware real desde Santiago de Chile.">
@@ -121,8 +121,8 @@
               </div>
               <div class="micro-panel" id="micro-dns" hidden>
                 <div class="micro-head">
-                  <strong class="micro-label">Compara dos filtros</strong>
-                  <a class="micro-project-link" href="#proyecto-dns">Ver la práctica <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+                  <strong class="micro-label">Dos filtros DNS</strong>
+                  <a class="micro-project-link" href="#comparar-dns">Comparar filtros <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
                 </div>
                 <div class="micro-content micro-dns">
                   <label class="micro-control" for="micro-dns-category">Categoría <select id="micro-dns-category"></select></label>
@@ -157,7 +157,7 @@
           </a>
           <a class="bench-slot" href="#proyecto-dns">
             <span class="slot-num mono">02</span>
-            <span class="slot-copy"><strong>DNS protector</strong><span>Práctica I · ¿Qué bloquea un DNS familiar?</span></span>
+            <span class="slot-copy"><strong>Control parental en redes</strong><span>Práctica I · DNS, VPN y proxies</span></span>
             <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
           </a>
           <a class="bench-slot" href="#proyecto-orsay">
@@ -259,12 +259,12 @@
       </div>
     </article>
 
-    <!-- ESTACIÓN 02 · DNS PROTECTOR (HOJA DE MEDICIÓN EN PAPEL MILIMETRADO SOBRE LA MESA) -->
+    <!-- ESTACIÓN 02 · PRÁCTICA I -->
     <article class="station station-dns" id="proyecto-dns" data-station="dns" aria-labelledby="title-dns">
       <div class="station-rail rail-telemetry mono" aria-hidden="true">
         <div class="wrap rail-inner">
           <span class="rail-live"><i class="rail-dot"></i>ESTACIÓN 02 · REDES · OCT–DIC 2026</span>
-          <span class="rail-meta">9 proveedores · 20 perfiles · 43.840 consultas DoH</span>
+          <span class="rail-meta">20 perfiles DNS · 4 entornos VPN · 4 proxies</span>
         </div>
       </div>
 
@@ -272,81 +272,91 @@
         <header class="station-head">
           <div class="station-meta">
             <span class="station-index mono">02 · Práctica I · Universidad Diego Portales</span>
-            <h2 id="title-dns">¿Qué bloquea un DNS familiar?</h2>
-            <p class="station-summary">Desarrollé <code>pdns-lab</code> en Python para comparar 20 perfiles DNS de nueve proveedores. Desde una red residencial chilena medí qué categorías cubría cada filtro parental y si bloqueaba por error sitios universitarios.</p>
-            <a class="pill light-primary" href="https://github.com/vigneauuu/Practica_DNS_VPN#resumen-del-estudio-y-resultados" target="_blank" rel="noopener noreferrer">Ver estudio y código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <h2 id="title-dns">Control parental en DNS, VPN y proxies</h2>
+            <p class="station-summary">¿Qué tan confiables son los filtros familiares y qué cambia al usar una VPN o un proxy? Desarrollé <code>pdns-lab</code> en Python, analicé tráfico desde una red residencial chilena y construí un índice para comparar los resultados.</p>
+            <div class="station-actions">
+              <a class="pill light-primary" href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe final (PDF) <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <a class="text-link" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </div>
           </div>
           <aside class="dns-finding">
-            <h3 class="mono">Lo que encontré</h3>
-            <p>Los ocho filtros parentales bloquearon los 22 sitios para adultos de referencia. <strong>Solo dos incluían las apuestas en su política.</strong> De los 42 dominios de la lista de Subtel, DNS4EU Infantil bloqueó 40 y Mullvad Familiar, 39.</p>
+            <h3 class="mono">¿Bloqueo DNS o error web?</h3>
+            <p>De nueve enlaces educativos que revisé, <strong>cinco devolvieron errores HTTP incluso sin filtro parental</strong>. En las consultas DNS no encontré señales de bloqueo. Por eso medí por separado la respuesta del DNS y el acceso a la página.</p>
+            <a href="./assets/practica-i-matias-vigneau.pdf#page=20" target="_blank" rel="noopener noreferrer">Ver la prueba · pág. 18</a>
           </aside>
         </header>
 
-        <div class="dns-probe-stage" id="dns-explorer">
-          <div class="dns-query-bar">
-            <h3 class="dns-query-label mono">Compara los bloqueos por categoría</h3>
-            <div class="dns-cat-tabs" id="dns-cat-tabs" role="group" aria-label="Elegir categoría de dominios"></div>
-            <p class="dns-query-note" id="dns-query-note" aria-live="polite"></p>
+        <section class="dns-probe-stage study" aria-labelledby="study-title">
+          <div class="study-head">
+            <h3 id="study-title">Resultados de la práctica</h3>
+            <div class="study-options" role="group" aria-label="Entorno de medición">
+              <button type="button" data-study="dns" aria-pressed="true">DNS e ISP</button>
+              <button type="button" data-study="vpn" aria-pressed="false">VPN</button>
+              <button type="button" data-study="proxy" aria-pressed="false">Proxies</button>
+            </div>
           </div>
-
-          <div class="dns-compare-cards">
-            <section class="probe-card probe-a" aria-label="Perfil A">
-              <div class="probe-head">
-                <label class="mono" for="dns-select-a">Perfil A</label>
-                <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
+          <div class="study-body">
+            <div class="study-context">
+              <span id="study-sample" class="mono"></span>
+              <div role="status">
+                <h4 id="study-finding"></h4>
+                <p id="study-explanation"></p>
               </div>
-              <div class="probe-body" id="dns-probe-a" aria-live="polite"></div>
-            </section>
-
-            <div class="probe-vs mono" aria-hidden="true">vs</div>
-
-            <section class="probe-card probe-b" aria-label="Perfil B">
-              <div class="probe-head">
-                <label class="mono" for="dns-select-b">Perfil B</label>
-                <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
+              <a id="study-source" href="./assets/practica-i-matias-vigneau.pdf#page=28" target="_blank" rel="noopener noreferrer">Tabla 15 · pág. 26</a>
+            </div>
+            <div class="study-plot">
+              <div class="study-options" id="study-metric" role="group" aria-label="Alcance del índice">
+                <button type="button" data-score="trust" aria-pressed="true">Global</button>
+                <button type="button" data-score="adultTrust" aria-pressed="false">Solo contenido adulto</button>
               </div>
-              <div class="probe-body" id="dns-probe-b" aria-live="polite"></div>
-            </section>
+              <p class="mono" id="study-unit"></p>
+              <ul id="study-chart" aria-labelledby="study-unit"></ul>
+              <p id="study-bands"><span><b>A</b> alta desde 80</span><span><b>B</b> moderada-alta desde 60</span><span><b>C</b> limitada desde 40</span><span><b>D</b> insuficiente bajo 40</span></p>
+            </div>
           </div>
-
           <div class="dns-evidence-foot">
-            <span>8 perfiles parentales y Quad9 Seguro como control · Registros A · 26 nov 2026</span>
-            <a href="https://github.com/vigneauuu/Practica_DNS_VPN/blob/a694e40df7c4c9be3532a411ddf39a702ece57af/docs/evidencia/benchmark-pdns-2026-11-26.json" target="_blank" rel="noopener noreferrer">Datos de la medición <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <span id="study-note"></span>
+            <a href="./assets/practica-i-matias-vigneau.pdf#page=29" target="_blank" rel="noopener noreferrer">Leer conclusiones <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-        </div>
+        </section>
 
-        <details class="bench-details details-light">
+        <details class="bench-details details-light" id="comparar-dns">
           <summary>
-            <span>Cómo medí el bloqueo y la confiabilidad</span>
+            <span>Comparar bloqueos por categoría · 8 filtros DNS y 2 referencias</span>
             <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
           </summary>
-          <dl class="details-grid dns-method">
-            <div>
-              <dt class="mono">01 · Medición</dt>
-              <dd>Depuré las listas y consulté 543 dominios y 5 controles en 20 perfiles. Hice dos rondas por DNS sobre HTTPS con registros A y AAAA. Separé los errores de red de las señales de bloqueo.</dd>
+          <div id="dns-explorer">
+            <div class="dns-query-bar">
+              <h3 class="dns-query-label mono">Compara los bloqueos por categoría</h3>
+              <div class="dns-cat-tabs" id="dns-cat-tabs" role="group" aria-label="Elegir categoría de dominios"></div>
+              <p class="dns-query-note" id="dns-query-note" aria-live="polite"></p>
             </div>
-            <div>
-              <dt class="mono">02 · Falsos positivos</dt>
-              <dd>De los 166 portales universitarios, pude evaluar 165 o 166 según el perfil. No detecté bloqueos en ninguno de esos casos. Una respuesta DNS por sí sola no garantiza que la página cargue.</dd>
-            </div>
-            <div>
-              <dt class="mono">03 · VPN y proxies</dt>
-              <dd>Comparé VPN y proxies por separado sobre 15 dominios comunes. Cloudflare WARP filtró contenido adulto en modo túnel, pero su proxy SOCKS5 permitió acceder al sitio de control.</dd>
-            </div>
-          </dl>
-          <div class="dns-index">
-            <h3>El resultado depende de qué quieras filtrar</h3>
-            <p>Construí un índice de 0 a 100 que combina eficacia, precisión, consistencia, transparencia y disponibilidad. DNS4EU Infantil lideró la evaluación global con <strong>97,8 puntos</strong>. Al evaluar solo contenido adulto, AdGuard Familiar quedó primero con <strong>98,9 puntos</strong>.</p>
-            <a href="https://github.com/vigneauuu/Practica_DNS_VPN/blob/a694e40df7c4c9be3532a411ddf39a702ece57af/docs/informe/Practica1.tex#L779" target="_blank" rel="noopener noreferrer">Conclusiones del informe (LaTeX)</a>
-            <a href="https://github.com/vigneauuu/Practica_DNS_VPN/blob/a694e40df7c4c9be3532a411ddf39a702ece57af/docs/evidencia/metricas-confiabilidad-2026-12-09.json" target="_blank" rel="noopener noreferrer">Puntajes y ponderaciones</a>
-          </div>
-        </details>
 
-        <details class="bench-details details-light">
-          <summary>
-            <span>Ver matriz de bloqueos · 9 perfiles × 6 categorías</span>
-            <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
-          </summary>
+            <div class="dns-compare-cards">
+              <section class="probe-card probe-a" aria-label="Perfil A">
+                <div class="probe-head">
+                  <label class="mono" for="dns-select-a">Perfil A</label>
+                  <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
+                </div>
+                <div class="probe-body" id="dns-probe-a" aria-live="polite"></div>
+              </section>
+
+              <div class="probe-vs mono" aria-hidden="true">vs</div>
+
+              <section class="probe-card probe-b" aria-label="Perfil B">
+                <div class="probe-head">
+                  <label class="mono" for="dns-select-b">Perfil B</label>
+                  <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
+                </div>
+                <div class="probe-body" id="dns-probe-b" aria-live="polite"></div>
+              </section>
+            </div>
+
+            <div class="dns-evidence-foot">
+              <span>Registros A · DNS sobre HTTPS el 26 de noviembre · ISP chileno por UDP el 9 de diciembre</span>
+              <a href="./assets/practica-i-matias-vigneau.pdf#page=19" target="_blank" rel="noopener noreferrer">Figura 4 · pág. 17</a>
+            </div>
+          </div>
           <div class="dns-full-dossier">
             <div class="dns-matrix-head" id="dns-comparison-label"></div>
             <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
@@ -358,12 +368,38 @@
               </div>
               <div class="dns-table-scroll">
                 <table class="dns-matrix" id="dns-matrix">
-                  <caption class="sr-only">Proporción de dominios bloqueados por nueve perfiles DNS en seis categorías del benchmark público.</caption>
+                  <caption class="sr-only">Proporción de dominios bloqueados por ocho filtros parentales, Quad9 Seguro y el DNS del ISP chileno en seis categorías del estudio.</caption>
                   <thead><tr id="dns-matrix-cols"></tr></thead>
                   <tbody id="dns-matrix-body"></tbody>
                 </table>
               </div>
             </div>
+          </div>
+        </details>
+        <details class="bench-details details-light">
+          <summary>
+            <span>Cómo medí el filtrado y calculé el índice</span>
+            <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
+          </summary>
+          <dl class="details-grid dns-method">
+            <div>
+              <dt class="mono">01 · Depuré la muestra</dt>
+              <dd>Corregí errores de clasificación y reemplacé los primeros resultados alfabéticos por muestras de toda la lista. Seleccioné 543 dominios y añadí 5 controles técnicos.</dd>
+            </div>
+            <div>
+              <dt class="mono">02 · Verifiqué las respuestas</dt>
+              <dd>Hice 43.840 consultas DNS sobre HTTPS en dos rondas con registros A y AAAA. De los 20 perfiles de nueve proveedores, ocho ofrecían control parental. Ningún perfil bloqueó los portales universitarios evaluables.</dd>
+            </div>
+            <div>
+              <dt class="mono">03 · Contrasté las rutas</dt>
+              <dd>Verifiqué por dónde salía el tráfico en cuatro entornos VPN y cuatro proxies, incluidos dos controles de laboratorio. Contrasté la red doméstica con 194 mediciones públicas de OONI en siete redes chilenas.</dd>
+            </div>
+          </dl>
+          <div class="dns-index">
+            <h3>Índice compuesto de confiabilidad parental</h3>
+            <p>Asigné un 55 % a la eficacia del bloqueo, un 15 % a la precisión en sitios educativos y un 10 % a cada uno de los otros tres factores (consistencia, transparencia y disponibilidad). Un servicio puede sumar hasta 35 puntos sin bloquear contenido, por su precisión, consistencia y disponibilidad. Al probar otras dos distribuciones de pesos, el orden de los perfiles se mantuvo.</p>
+            <a href="./assets/practica-i-matias-vigneau.pdf#page=15" target="_blank" rel="noopener noreferrer">Cálculo y bandas · pág. 13</a>
+            <a href="./assets/practica-i-matias-vigneau.pdf#page=25" target="_blank" rel="noopener noreferrer">Pruebas de red · pág. 23</a>
           </div>
         </details>
       </div>
@@ -595,7 +631,7 @@
           </div>
           <div>
             <dt>Redes y seguridad <span class="mono">Práctica · 2026</span></dt>
-            <dd>En mi <a href="#proyecto-dns">Práctica I</a> desarrollé una herramienta en Python y SQLite para medir filtros DNS. Escribí 36 pruebas con pytest y analicé capturas de tráfico en Wireshark.</dd>
+            <dd>En mi <a href="#proyecto-dns">Práctica I</a> comparé filtros DNS, VPN y proxies. Desarrollé <code>pdns-lab</code> con Python y SQLite, escribí 36 pruebas con pytest y analicé tráfico en Wireshark.</dd>
           </div>
           <div>
             <dt>Sistemas en terreno <span class="mono">Linux · Hardware</span></dt>
@@ -638,7 +674,7 @@
 
   <noscript>
     <div class="wrap">
-      <p class="noscript-note">Puedes probar <a href="https://teclea-io.vercel.app">Teclea.io</a> y revisar el estudio de DNS protector en <a href="https://github.com/vigneauuu/Practica_DNS_VPN">GitHub</a>.</p>
+      <p class="noscript-note">Puedes probar <a href="https://teclea-io.vercel.app">Teclea.io</a> y leer el <a href="./assets/practica-i-matias-vigneau.pdf">informe de Práctica I (PDF)</a>.</p>
     </div>
   </noscript>
 </body>

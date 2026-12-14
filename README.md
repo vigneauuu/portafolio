@@ -2,7 +2,7 @@
 
 [Abrir el portafolio](https://vigneauuu.github.io/portafolio/) · [Vista de escritorio](https://vigneauuu.github.io/portafolio/vistas/escritorio.webp) · [Vista de celular](https://vigneauuu.github.io/portafolio/vistas/celular.webp)
 
-Sitio estático en español organizado como una mesa de pruebas. El panel de partículas abre tres microdemos que enlazan a **Teclea.io**, **DNS protector** y **Reviví mi TV antigua**. Cada proyecto tiene una demostración y detalles técnicos. Construido con HTML, CSS y módulos ES nativos.
+Sitio estático en español organizado como una mesa de pruebas. El panel de partículas abre tres microdemos que enlazan a **Teclea.io**, **Control parental en DNS, VPN y proxies** y **Reviví mi TV antigua**. Cada proyecto tiene una demostración y detalles técnicos. Construido con HTML, CSS y módulos ES nativos.
 
 ## Vista local
 
@@ -14,14 +14,20 @@ Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abr
 - `app.js`: punto de entrada que conecta todos los módulos interactivos y los botones de copiado.
 - `data.js`: fuente única de datos para formas de partículas, frases, mapa de dedos y teclado de Teclea.io, resultados de [Práctica I](https://github.com/vigneauuu/Practica_DNS_VPN#resumen-del-estudio-y-resultados), vistas de Orsay y parámetros de física de la cancha.
 - `molecules.js`: motor de partículas interactivo sobre `requestAnimationFrame` con integración por tiempo transcurrido, respuesta inmediata al puntero/toque, pausa fuera de pantalla y respeto a `prefers-reduced-motion`.
-- `js/`: módulos pequeños por responsabilidad (`dom.js`, `particles-ui.js`, `typing-demo.js`, `dns-explorer.js`, `orsay-viewer.js`, `court-demo.js`, `bench-nav.js`).
+- `js/`: módulos pequeños por responsabilidad (`dom.js`, `particles-ui.js`, `typing-demo.js`, `study-results.js`, `dns-explorer.js`, `orsay-viewer.js`, `court-demo.js`, `bench-nav.js`).
 - `favicon.svg`: letra tipográfica `V` limpia para la pestaña del navegador.
 - `assets/`: captura de Teclea.io, vistas del widget MatiFlix con datos de ejemplo y tipografías locales (`Space Grotesk`, `IBM Plex Sans`, `IBM Plex Mono`).
 - `vistas/`: capturas públicas de escritorio (`escritorio.webp`), móvil (`celular.webp`) y tarjeta social (`portada.jpg`).
 
 ## Práctica I
 
-El comparador muestra ocho perfiles parentales y Quad9 Seguro como control. Los recuentos de registros A provienen del [benchmark DoH](https://github.com/vigneauuu/Practica_DNS_VPN/blob/main/docs/evidencia/benchmark-pdns-2026-11-26.json). Cada fracción divide los bloqueos señalizados por los casos comparables con bloqueo o resolución observada. Los puntajes globales y para contenido adulto provienen del [índice de confiabilidad](https://github.com/vigneauuu/Practica_DNS_VPN/blob/main/docs/evidencia/metricas-confiabilidad-2026-12-09.json). Las mediciones son históricas y se muestran sin realizar consultas DNS desde el navegador.
+La sección [Control parental en DNS, VPN y proxies](https://vigneauuu.github.io/portafolio/#proyecto-dns) reproduce resultados del [informe final del 13 de diciembre de 2026](assets/practica-i-matias-vigneau.pdf). Las cifras son históricas. El navegador no envía consultas a los servicios evaluados.
+
+- La figura 4 (pág. 17) compara los registros A de ocho perfiles parentales, Quad9 Seguro y el DNS del proveedor residencial chileno. Los denominadores corresponden a los dominios evaluables en cada medición.
+- Las tablas 12 y 15 (págs. 24 y 26) separan los 543 dominios de la evaluación DNS, los 15 dominios comunes de los túneles VPN y los cuatro controles HTTPS de los proxies SOCKS5. Solo los dos primeros grupos tienen puntajes, cada uno en su propia escala.
+- La tabla 5 (pág. 13) documenta los pesos y bandas del índice. El gráfico permite alternar entre las tres categorías de la evaluación global y el escenario de solo contenido adulto.
+
+[Repositorio de la práctica y datos agregados](https://github.com/vigneauuu/Practica_DNS_VPN)
 
 ## Despliegue
 

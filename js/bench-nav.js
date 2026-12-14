@@ -3,7 +3,7 @@ import { $ } from './dom.js';
 const STATION_META = {
   hero:    { surface: 'dark',  themeColor: '#090a0d', badge: '', nav: '' },
   teclea:  { surface: 'dark',  themeColor: '#121419', badge: '01 · Teclea.io', nav: '#proyectos' },
-  dns:     { surface: 'light', themeColor: '#f1efe9', badge: '02 · DNS protector', nav: '#proyectos' },
+  dns:     { surface: 'light', themeColor: '#f1efe9', badge: '02 · Práctica I', nav: '#proyectos' },
   orsay:   { surface: 'dark',  themeColor: '#07080c', badge: '03 · Reviví mi TV antigua', nav: '#proyectos' },
   stack:   { surface: 'dark',  themeColor: '#15141a', badge: '', nav: '' },
   about:   { surface: 'light', themeColor: '#f5f3ef', badge: '', nav: '#sobre-mi' },

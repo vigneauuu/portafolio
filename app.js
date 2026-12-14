@@ -14,6 +14,7 @@ import { $, bindCopy } from './js/dom.js';
 import { initParticlesUI } from './js/particles-ui.js';
 import { initTypingDemo } from './js/typing-demo.js';
 import { initDnsExplorer } from './js/dns-explorer.js';
+import { initStudyResults } from './js/study-results.js';
 import { initOrsayViewer } from './js/orsay-viewer.js';
 import { initCourtDemo } from './js/court-demo.js';
 import { initBenchNav } from './js/bench-nav.js';
@@ -26,6 +27,7 @@ initTypingDemo({
   fingerMap: FINGER_MAP,
   fingerSlots: FINGER_SLOTS
 });
+initStudyResults();
 initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
 initOrsayViewer(ORSAY_VIEWS);
 initCourtDemo(COURT_CONFIG);
