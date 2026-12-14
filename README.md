@@ -14,6 +14,8 @@ El sitio reúne siete proyectos. Los tres principales se presentan con ilustraci
 
 El selector de herramientas incluye 37 entradas relacionadas con proyectos y experiencias académicas. Cada entrada enlaza a un caso concreto; no implica dominio equivalente de todas las tecnologías.
 
+Los proyectos tienen fechas discretas según el período documentado; el archivo académico recupera experiencias de 2024–2026 sin afirmar que todas tienen código publicado.
+
 ## Desarrollo local
 
 Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abre [la vista local](http://127.0.0.1:8790). El sitio usa HTML, CSS y módulos ES nativos.
