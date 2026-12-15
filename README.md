@@ -22,11 +22,13 @@ El portafolio también incluye Notas UDP, la tienda, los laboratorios de criptog
 
 Juego básquet y trabajo en Metro. En la cancha del portafolio los dos se cruzan. Detrás del aro pasa el tren y, si activas la luna, se encienden las luces de Santiago.
 
-- **Libre**. Toca la cancha para cambiar de posición. Anota dos puntos desde dentro del arco o tres desde fuera.
+- **Libre**. Cada canasta cambia tu posición. Anota dos puntos desde dentro del arco o tres desde fuera.
 - **Contrarreloj**. El primer tiro inicia los 45 segundos. Cada acierto te mueve a otra posición. Si el balón ya está en el aire al terminar el tiempo, el tiro cuenta.
-- **Ruta L1**. Avanza desde Estación Central hasta Los Dominicos. Son cinco canastas con viento y un aro que se mueve en las últimas estaciones. El viaje termina al tercer fallo.
+- **Extremo**. Aro móvil y tres vidas. Solo cuentan las canastas limpias, sin contacto con el aro ni el tablero.
 
-Arrastra en horizontal para ajustar la fuerza y en vertical para cambiar el ángulo. Suelta para tirar o usa los dos controles y pulsa **Lanzar**. Con la cancha enfocada, apunta con las flechas y lanza con Enter o espacio. En Libre también puedes moverte con A y D.
+Desliza un dedo o el ratón hacia arriba y a la derecha desde cualquier punto de la cancha. Suelta para lanzar; vuelve al inicio del gesto para cancelar. La guía corta solo aparece al apuntar, y se borra tras cada intento. Con teclado, prepara cada tiro con las flechas y lanza con Enter o espacio; Escape cancela.
+
+Cuatro escenarios: azotea de Santiago (original), laguna nocturna con árbol, estadio techado y playa. Se alternan cada tres aciertos y también se pueden elegir manualmente. La distancia se ajusta al acertar para que repetir el mismo gesto no sea una solución fácil.
 
 Desde la tercera canasta seguida sumas un punto extra por acierto. Los récords se guardan por modo en el navegador. Puedes ampliar la cancha y activar los efectos de sonido en su barra superior.
 
