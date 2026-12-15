@@ -20,15 +20,15 @@ El portafolio también incluye Notas UDP, la tienda, los laboratorios de criptog
 
 ## [Tiros al aro](https://vigneauuu.github.io/portafolio/#cancha)
 
-Juego básquet y trabajo en Metro. En la cancha del portafolio los dos se cruzan. Detrás del aro pasa el tren y, si activas la luna, se encienden las luces de Santiago.
+Desliza un dedo en diagonal hacia arriba y a la derecha desde cualquier punto de la cancha. La inclinación marca el ángulo y la distancia del gesto da la fuerza. Mientras apuntas solo se ven los primeros puntos del recorrido. Vuelve al punto de partida para cancelar o suelta para tirar.
 
-- **Libre**. Toca la cancha para cambiar de posición. Anota dos puntos desde dentro del arco o tres desde fuera.
-- **Contrarreloj**. El primer tiro inicia los 45 segundos. Cada acierto te mueve a otra posición. Si el balón ya está en el aire al terminar el tiempo, el tiro cuenta.
-- **Ruta L1**. Avanza desde Estación Central hasta Los Dominicos. Son cinco canastas con viento y un aro que se mueve en las últimas estaciones. El viaje termina al tercer fallo.
+- **Libre** te deja practicar sin límite. Cada acierto te cambia de posición.
+- **Contrarreloj** te da 45 segundos desde el primer lanzamiento. El aro sube y baja. Si el balón está en el aire cuando se acaba el tiempo, el tiro cuenta.
+- **Extremo** te manda al fondo de la cancha con tres vidas y viento. El aro es más angosto y se mueve en dos direcciones. Solo cuenta si el balón entra sin tocar el aro ni el tablero.
 
-Arrastra en horizontal para ajustar la fuerza y en vertical para cambiar el ángulo. Suelta para tirar o usa los dos controles y pulsa **Lanzar**. Con la cancha enfocada, apunta con las flechas y lanza con Enter o espacio. En Libre también puedes moverte con A y D.
+Cada tres canastas cambia el escenario. Puedes elegirlo también bajo el juego. Hay una azotea en Santiago, una cancha junto a una laguna de noche, un estadio techado y una playa.
 
-Desde la tercera canasta seguida sumas un punto extra por acierto. Los récords se guardan por modo en el navegador. Puedes ampliar la cancha y activar los efectos de sonido en su barra superior.
+Con el mouse puedes hacer el mismo gesto. Con la cancha enfocada, usa las flechas horizontales para la fuerza y las verticales para el ángulo. Lanza con Enter o espacio. Cada tiro empieza de cero. Los récords se guardan por modo en el navegador.
 
 ## Desarrollo local
 

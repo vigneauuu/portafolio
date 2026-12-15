@@ -34,9 +34,9 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=d46c4c4437b1">
-  <script type="module" src="./app.js?v=a32e386d20ce"></script>
+  <script type="module" src="./app.js?v=a450ac38d4fb"></script>
   <link rel="stylesheet" href="./world.css?v=1566a7e5e0ce">
-  <link rel="stylesheet" href="./court.css?v=a253e19ed718">
+  <link rel="stylesheet" href="./court.css?v=33eb447b811a">
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -344,55 +344,62 @@
           <h2 id="about-title">Sobre mí<span>.</span></h2>
           <p>Me gusta entender qué pasa entre un clic y lo que aparece en pantalla. En mi <a href="#proyecto-dns">práctica en la UDP</a> eso significó averiguar si un sitio no abría por el filtro de la red o porque la página estaba caída.</p>
           <p>Uso Linux a diario. En casa monto servicios y pruebo hasta dónde puedo llevar equipos antiguos. También he diagnosticado y reparado computadores de compañeros de trabajo.</p>
-          <p>Cuando cierro el computador, me gusta salir a jugar básquet. Por eso dejé una cancha acá, con la cordillera de fondo y el Metro pasando detrás del aro.</p>
+          <p>Cuando cierro el computador, me gusta salir a jugar básquet. Acá puedes tirar al aro en cuatro canchas. En la de Santiago, el Metro pasa justo detrás del tablero.</p>
         </div>
         <figure id="cancha" class="court-figure" aria-labelledby="court-caption">
-          <figcaption id="court-caption" class="sr-only">Tiros al aro en Santiago</figcaption>
+          <figcaption id="court-caption" class="sr-only">Tiros al aro</figcaption>
           <div class="arcade">
             <div class="court-top">
               <span class="court-lead" aria-hidden="true"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#281630" d="M3 3h2v1h1v1h1v2h2V5h1V4h1V3h2v1h-1v1h-1v1h-1v1h5v1h-5v2h1v1h1v1h1v2h-2v-1h-1v-1H9v-2H8v5H7v-5H6v2H5v1H4v1H3v-2h1v-1h1v-1h1V8H1V7h5V6H5V5H4V4H3zM7 1h1v6H7z"/></svg>Tiros al aro</span>
-              <button type="button" id="court-night" aria-label="Cancha de noche" title="Cancha de noche" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 14.2A9 9 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z"/><path d="M17 3v6m-3-3h6"/></svg></button>
               <button type="button" id="court-audio" aria-label="Sonido de la cancha" title="Sonido de la cancha" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
               <button type="button" id="court-pause" aria-label="Pausar partida" title="Pausar partida" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="off" d="M7 5h3v14H7zm7 0h3v14h-3z"/><path class="on" d="M7 4v16l12-8Z"/></svg></button>
-              <button type="button" id="court-reset" aria-label="Reiniciar partida" title="Reiniciar partida"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
               <button type="button" id="court-expand" aria-label="Ampliar cancha" title="Ampliar cancha" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
             </div>
-            <div class="court-modes" role="group" aria-label="Modo de juego">
-              <button type="button" data-mode="free" aria-pressed="true">Libre</button>
-              <button type="button" data-mode="time" aria-pressed="false">Contrarreloj</button>
-              <button type="button" data-mode="line" aria-pressed="false">Ruta L1</button>
-            </div>
             <div class="court-screen">
-              <canvas id="court-canvas" class="court-canvas" width="480" height="280" tabindex="0" role="application"
-                aria-label="Cancha de básquet. Usa las flechas izquierda y derecha para la fuerza, arriba y abajo para el ángulo. Enter o espacio para lanzar. En modo libre, A y D para moverte."
-                aria-describedby="court-rules"></canvas>
+              <canvas id="court-canvas" width="480" height="280" tabindex="0" role="application"
+                aria-label="Básquet. Desliza hacia arriba y a la derecha y suelta. Con teclado, apunta con las flechas y lanza con Enter o espacio. Para cancelar usa Escape."
+                aria-describedby="court-note"></canvas>
               <div class="court-hud">
                 <span id="court-score">0 pts</span>
-                <span id="court-streak">Racha 0</span>
+                <span id="court-status"></span>
                 <span id="court-best">Récord 0</span>
               </div>
-              <div id="court-result" hidden>
+              <span id="court-tip">Desliza en diagonal y suelta <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></span>
+              <div class="court-layer" id="court-options" role="group" aria-label="Elige el modo de juego" hidden>
+                <button type="button" data-mode="free" aria-pressed="true">Libre<small>Sin límite de tiros</small></button>
+                <button type="button" data-mode="time" aria-pressed="false">Contrarreloj<small>45 segundos · Aro móvil</small></button>
+                <button type="button" data-mode="extreme" aria-pressed="false">Extremo<small>3 vidas · Solo canastas limpias</small></button>
+              </div>
+              <div class="court-layer" id="court-places" role="group" aria-label="Elige la cancha" hidden>
+                <button type="button" data-scene="santiago" aria-pressed="true">Santiago</button>
+                <button type="button" data-scene="tree" aria-pressed="false">La laguna</button>
+                <button type="button" data-scene="arena" aria-pressed="false">El estadio</button>
+                <button type="button" data-scene="beach" aria-pressed="false">La playa</button>
+                <span>La cancha cambia cada 3 canastas.</span>
+              </div>
+              <div class="court-layer" id="court-result" hidden>
                 <strong></strong>
                 <span></span>
-                <button type="button">Volver a jugar</button>
+                <div>
+                  <button type="button" id="court-again">Seguir</button>
+                  <button type="button" id="court-reset">Reiniciar</button>
+                </div>
               </div>
             </div>
-            <div class="court-aim">
-              <label>Fuerza <span id="power-value">60%</span>
-                <input type="range" id="court-power" aria-label="Fuerza" min="0" max="100" value="60">
-              </label>
-              <label>Ángulo <span id="angle-value">52°</span>
-                <input type="range" id="court-angle" aria-label="Ángulo" min="28" max="72" value="52">
-              </label>
-              <button type="button" id="court-throw">Lanzar <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+            <div class="court-select">
+              <button type="button" id="court-modes" aria-expanded="false" aria-controls="court-options">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14l3 11-2 2-5-4H9l-5 4-2-2zM8 9v4m-2-2h4m5 1h.4m2-2h.4"/></svg>
+                <span>Libre</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
+              </button>
+              <button type="button" id="court-scenes" aria-expanded="false" aria-controls="court-places">
+                <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+                <span>Santiago</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
+              </button>
             </div>
-            <p id="court-rules" aria-live="polite">Toca la cancha para moverte. Desde fuera del arco sumas 3 puntos.</p>
-            <p class="court-help">Arrastra para ajustar fuerza y ángulo. Suelta para tirar.<span> También puedes usar las flechas y Enter.</span></p>
-            <span class="sr-only" id="court-timer" role="timer"></span>
             <span class="sr-only" id="court-note" aria-live="polite"></span>
           </div>
         </figure>
-        <dialog id="court-dialog" aria-label="Tiros al aro en Santiago"></dialog>
+        <dialog id="court-dialog" aria-label="Tiros al aro"></dialog>
       </section>
     </div>
 

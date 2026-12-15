@@ -1,13 +1,12 @@
-// Ejecutar con Node.js 22 o posterior. La simulación usa los mismos pasos del navegador.
+// Node.js 22+. The same trajectory and collision functions run in the browser.
 import assert from 'node:assert/strict';
-import { launch, hoop, step, stops, STEP, RIM, project } from '../js/court/physics.js';
+import { launch, project, preview, stageFor, step, swipe, STEP } from '../js/court/physics.js';
 
-function play(stage, power, angle=52, start=0) {
-  const ball=launch(stage,power,angle);
+function play(stage, aim, start=0) {
+  const ball=launch(stage,aim);
   let baskets=0;
   while (!ball.over) {
-    const t=ball.time+start;
-    const event=step(ball,hoop(stage,t),hoop(stage,t+STEP));
+    const event=step(ball,stage,start+ball.time+STEP);
     if (event==='score') baskets++;
     assert.ok(ball.time<3.1);
   }
@@ -15,24 +14,44 @@ function play(stage, power, angle=52, start=0) {
   return ball;
 }
 
-const first={...stops[0],x:110};
-const swish=play(first,60);
-assert.ok(swish.scored && !swish.board && !swish.rim);
-assert.ok(play(first,69).board && play(first,69).scored);
-assert.ok(play(first,62).rim);
-assert.ok(!play(stops[0],5).long && !play(stops[0],5).scored);
-assert.ok(play(first,100).long && !play(first,100).scored);
-assert.equal(stops.length,5);
-for (const [i,stage] of stops.entries()) {
-  // Several phases of the moving hoop, including wind on the last station.
+// No shot on a tap, a backward gesture, or a return to the starting point.
+for (const vector of [[0,0],[4,8],[20,-50],[-60,60]]) assert.equal(swipe(...vector),null);
+const free=stageFor('free',0), hard=stageFor('extreme',0), aim=swipe(76,98);
+assert.deepEqual(preview(free,null),[]);
+assert.equal(preview(free,aim).length,5);
+assert.equal(preview(hard,aim).length,2);
+assert.ok(preview(free,aim).at(-1).x<free.x+90);
+assert.ok(play(free,aim).scored);
+assert.ok(!play(stageFor('free',1),aim).scored);
+assert.ok(play(stageFor('free',1),swipe(57,73)).scored);
+assert.ok(play(stageFor('free',2),swipe(86,110)).scored);
+const bank=play(free,{angle:50,speed:460});
+assert.ok(bank.board && bank.scored);
+for (const [speed,part] of [[525,'rim'],[540,'board']]) {
+  const shot=play(hard,{angle:50,speed});
+  assert.ok(shot.passed && shot[part] && !shot.scored);
+}
+assert.ok(play(hard,{angle:50,speed:520}).scored);
+
+// Each far position is reachable at different release phases of the moving rim.
+for (let i=0;i<6;i++) {
+  const stage=stageFor('extreme',i);
   for (const phase of [0,.65,1.3,1.95]) {
-    assert.ok(play(stage,[37,53,56,55,73][i],52,phase).scored, stage.name);
+    let found=false;
+    // Whole CSS pixels in the 354px wide play area of a phone.
+    for(let dx=30; dx<=102 && !found; dx++) {
+      for(let dy=60; dy<=140; dy++) {
+        if (play(stage,swipe(dx*480/354,dy*480/354),phase).scored) {
+          found=true;
+          break;
+        }
+      }
+    }
+    assert.ok(found,'No hay tiro limpio en la posición '+i+' para la fase '+phase);
   }
-  const ball=launch(stage,55,52);
+  const ball=launch(stage,aim);
   const guide=project(ball,.25);
-  for (let j=0; j<45; j++) step(ball,116,116);
+  for (let j=1; j<=45; j++) step(ball,stage,j*STEP);
   assert.ok(Math.hypot(guide.x-ball.x,guide.y-ball.y)<1e-6);
 }
-const below={...launch(first,60,52),x:RIM,y:117,vx:0,vy:-250};
-assert.notEqual(step(below,116,116),'score');
-console.log('OK · canastas, rebotes, guía, viento y estaciones de la Línea 1');
+console.log('OK · gesto, guía parcial, cambio de posición, viento y tiros limpios');

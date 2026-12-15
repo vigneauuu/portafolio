@@ -1,7 +1,7 @@
-import { BOARD, RIM, HALF, RADIUS, FLOOR, launch, project, hoop, stops } from './physics.js?v=4f95babf1c51';
+import { RADIUS, FLOOR, preview, project, hoop } from './physics.js?v=9de52a4e60f3';
 
 const W = 480, H = 280, ink = '#140f2a', cream = '#fff3cc';
-const assets = ['santiago','noche','metro','piso','piso-noche','player'];
+const assets = ['santiago','noche','metro','piso','piso-noche','player','tree','arena','beach'];
 const images = {};
 function surface(w = W, h = H) {
   const canvas = document.createElement('canvas');
@@ -119,16 +119,17 @@ function makeBall(frame) {
   return c.canvas;
 }
 
-function basket(c, y, night) {
+function basket(c, y, night, center, half) {
+  const board=center+half+6;
   const steel = night ? '#776fbd' : '#b06074';
   const edge = night ? '#c3c5fc' : '#ffd093';
   // Weighted base, steel support and illuminated glass backboard.
   rect(c,431,245,49,4,'#140f2a99');
   rect(c,438,237,36,10,ink);
   rect(c,440,239,32,4,steel);
-  rect(c,448,85,13,155,ink);
-  rect(c,450,87,3,150,steel);
-  rect(c,450,88,1,147,edge);
+  rect(c,448,69,13,171,ink);
+  rect(c,450,71,3,166,steel);
+  rect(c,450,72,1,163,edge);
   rect(c,445,163,19,76,ink);
   rect(c,447,165,15,70,'#71304d');
   rect(c,448,166,9,68,'#d34249');
@@ -138,29 +139,29 @@ function basket(c, y, night) {
     line(c,453,179+k*9,456,182+k*9,cream,2);
   }
   for (const offset of [-34,1]) {
-    line(c,431,y+offset,452,y+offset+15,ink,6);
-    line(c,433,y+offset,452,y+offset+15,steel,2);
+    line(c,board+5,y+offset,452,y+offset+15,ink,6);
+    line(c,board+7,y+offset,452,y+offset+15,steel,2);
   }
   const h = y-56;
-  rect(c,BOARD-2,h-2,17,72,ink);
-  rect(c,BOARD,h,13,68,edge);
-  rect(c,BOARD+2,h+2,10,64,'#453867');
-  rect(c,BOARD+3,h+3,7,60,'#806c9c');
-  line(c,BOARD+3,h+22,BOARD+9,h+7,'#c8c2f5',2);
-  line(c,BOARD+3,h+28,BOARD+9,h+13,'#c8c2f5');
-  rect(c,BOARD,h+34,9,25,'#ff724f');
-  rect(c,BOARD+2,h+36,5,20,'#36365d');
-  rect(c,BOARD+1,h+1,1,66,cream);
-  rect(c,RIM-HALF-2,y-3,52,5,ink);
-  rect(c,RIM-HALF,y-2,49,3,'#ff6f48');
+  rect(c,board-2,h-2,17,72,ink);
+  rect(c,board,h,13,68,edge);
+  rect(c,board+2,h+2,10,64,'#453867');
+  rect(c,board+3,h+3,7,60,'#806c9c');
+  line(c,board+3,h+22,board+9,h+7,'#c8c2f5',2);
+  line(c,board+3,h+28,board+9,h+13,'#c8c2f5');
+  rect(c,board,h+34,9,25,'#ff724f');
+  rect(c,board+2,h+36,5,20,'#36365d');
+  rect(c,board+1,h+1,1,66,cream);
+  rect(c,center-half-2,y-3,2*half+8,5,ink);
+  rect(c,center-half,y-2,2*half+5,3,'#ff6f48');
 }
 
-function net(c, y, hit, front) {
+function net(c, y, hit, front, center, half) {
   const tension = Math.max(0,1-hit*1.85);
   const end = y+31+Math.round(9*tension);
   const drift = tension ? Math.sin(hit*22)*tension*6 : 0;
   const color = front ? '#fff0cf' : '#9d82a8';
-  const node = (u,v) => [RIM+(u-3)*(6.9-v*.79)+drift*v/4, y+(end-y)*v/4];
+  const node = (u,v) => [center+(u-3)*((half-1)/3-v*.79)+drift*v/4, y+(end-y)*v/4];
   for (let v=0;v<4;v++) for (let u=0;u<6;u++) {
     const d = (u+v)%2;
     line(c,...node(u+d,v),...node(u+1-d,v+1),color);
@@ -170,44 +171,88 @@ function net(c, y, hit, front) {
     }
   }
   if (front) {
-    rect(c,RIM-HALF-2,y,48,4,'#821b3b');
-    rect(c,RIM-HALF-2,y,48,2,'#ff5738');
-    rect(c,RIM-HALF,y,42,1,'#ffcf83');
+    rect(c,center-half-2,y,2*half+4,4,'#821b3b');
+    rect(c,center-half-2,y,2*half+4,2,'#ff5738');
+    rect(c,center-half,y,2*half-2,1,'#ffcf83');
   }
 }
 
 function trajectory(c, g) {
-  const b = launch(g.stage,g.power,g.angle);
-  const dt = 14 / Math.hypot(b.vx,b.vy);
-  for (let t=dt;t<2;t+=dt) {
-    const p = project(b,t);
-    if (p.x >= BOARD-7 || p.y >= FLOOR || (p.y > 122 && p.x > RIM-12)) break;
-    if (p.y < 0) continue;
-    const fade = t > .78 ? .65 : .9;
-    c.globalAlpha = fade;
-    rect(c,p.x-2,p.y-2,5,5,ink);
-    rect(c,p.x-1,p.y-1,3,3,t > .78 ? '#ffe08e' : '#fff3d4');
+  const dots=preview(g.stage,g.aim);
+  for (let i=0;i<dots.length;i++) {
+    const p=dots[i], r=i<2 ? 3 : 2;
+    c.globalAlpha=1-i*.13;
+    rect(c,p.x-r,p.y-r,r*2+1,r*2+1,ink);
+    rect(c,p.x-r+1,p.y-r+1,r*2-1,r*2-1,i ? cream : '#ffb15a');
   }
-  c.globalAlpha = 1;
+  c.globalAlpha=1;
 }
 
-function banner(c, g) {
-  // The station strip doubles as a level indicator, clear of the flight path.
-  if (g.mode === 'line') {
-    const x=240;
-    rect(c,x-116,249,232,25,ink);
-    rect(c,x-113,252,26,19,'#df384b');
-    label(c,'L1',x-100,267,17);
-    label(c,g.stage.name,x-81,267,18,cream,'left');
-    rect(c,x+59,261,47,2,'#a3485f');
-    for(let i=0;i<stops.length;i++) {
-      rect(c,x+57+i*12,258,7,7,i<=g.level ? '#ff5c50' : '#796481');
-      if(i===g.level) rect(c,x+59+i*12,260,3,3,cream);
+function sparkle(c,x,y,color) {
+  rect(c,x-2,y,5,1,color);
+  rect(c,x,y-2,1,5,color);
+}
+function atmosphere(c,place,t) {
+  if (place==='tree') {
+    for (let i=0;i<20;i++) {
+      const phase=i*5.3+t*.7, x=10+i*23+14*Math.sin(phase), y=178+20*Math.cos(phase*1.7);
+      const brightness=(1+Math.sin(phase*2.9))*.5;
+      if (brightness<.4) continue;
+      c.globalAlpha=brightness;
+      glow(c,x,y,6,'#dafa6255');
+      rect(c,x,y,brightness>.95 ? 2 : 1,1,'#e6ff7b');
+    }
+    c.globalAlpha=1;
+    const u=(t+1.5)%11;
+    if (u<1.1) {
+      const x=405-99*u, y=14+52*u;
+      c.globalAlpha=Math.sin(u*Math.PI/1.1);
+      line(c,x,y,x+18,y-10,'#a5d8ff77');
+      rect(c,x,y,2,1,'#e9f1ff');
+      c.globalAlpha=1;
+    }
+  } else if (place==='beach') {
+    for (let i=0;i<3;i++) {
+      const x=510-(t*23+115)%605+i*19;
+      const y=84+Math.sin(t*1.4+i)*4+i*6;
+      const h=Math.round(2.5*Math.sin(t*5+i)-1);
+      for (const s of [-1,1]) {
+        line(c,x,y,x+s*3,y+h-1,'#27244e');
+        line(c,x+s*3,y+h-1,x+s*6,y+h,'#27244e');
+      }
+    }
+    for (let i=0;i<11;i++) if (Math.sin(i*9.7+t*4)>.84) {
+      sparkle(c,90+i*28,155+9*Math.sin(i*11.7),'#fffce2');
+    }
+  } else if (place==='arena') {
+    // Camera flashes across three tiers of seats.
+    const n=Math.floor(t*2.4), f=t*2.4-n;
+    if (f<.45) {
+      const x=29+n*151%410, y=97+39*(n%3)+n*13%16;
+      c.globalAlpha=1-f/.45;
+      glow(c,x,y,9,'#cbecffcc');
+      sparkle(c,x,y,'#fff');
+      c.globalAlpha=1;
     }
   }
-  if (g.mode==='time') {
-    const left = Math.ceil(g.clock);
-    label(c,'0:'+String(left).padStart(2,'0'),240,271,28,left<=10 ? '#ff6e61' : cream);
+}
+
+function wind(c,g) {
+  const force=g.stage.wind;
+  if (!force) return;
+  const dir=Math.sign(force), count=Math.abs(force)>75 ? 3 : 2;
+  const start=55-dir*5*(count-1);
+  rect(c,32,254,47,19,'#100e27da');
+  for (let i=0;i<count;i++) {
+    const x=start+i*dir*10;
+    const color=cream;
+    line(c,x-3*dir,258,x+dir*2,262,color,2);
+    line(c,x+2*dir,262,x-3*dir,266,color,2);
+  }
+  for(let i=0;i<6;i++) {
+    const x=(g.ambient*force*1.8+i*78+50)%550;
+    const y=49+i*23;
+    rect(c,x<0?x+550:x,y,10+i*2,1,'#d3f8ff90');
   }
 }
 
@@ -216,8 +261,8 @@ function sparks(c, g) {
   if (t < .75 && !g.quiet) {
     for (let i=0;i<26;i++) {
       const a = i*2.4, speed=48+(i%7)*11;
-      const x = RIM + Math.sin(a)*speed*t;
-      const y = g.impact - (94+Math.cos(a)*speed)*t + t*t*215;
+      const x = g.impact.x + Math.sin(a)*speed*t;
+      const y = g.impact.y - (94+Math.cos(a)*speed)*t + t*t*215;
       rect(c,x,y,t<.4 ? 3 : 2,3,['#ff9160',cream,'#ffee78','#c2b5ff'][i%4]);
     }
   }
@@ -236,33 +281,48 @@ export function createCourtArt(canvas, invalidate) {
   for(const name of assets) load(name);
   document.fonts.ready.then(invalidate);
 
-  return function paint(g) {
-    const night = g.night && images.noche && images['piso-noche'] ? 1 : 0;
-    if (!images.santiago || !images.piso || !images.player) return;
-    const [sky,rail] = layers[night] ??= [skyline(night),fence(night)];
+  function backdrop(g,place) {
+    if (place!=='santiago' && images[place]) {
+      c.drawImage(images[place],0,0);
+      if (!g.quiet) atmosphere(c,place,g.ambient);
+      return;
+    }
+    const night=g.night && images.noche && images['piso-noche'] ? 1 : 0;
+    const [sky,rail]=layers[night] ??= [skyline(night),fence(night)];
     c.drawImage(sky,0,0);
-    const train = Math.round(480 - (g.ambient*76+380)%1290);
-    if (images.metro && train > -342) c.drawImage(images.metro,train,144,338,23);
+    const train=Math.round(480-(g.ambient*76+380)%1290);
+    if (images.metro && train>-342) c.drawImage(images.metro,train,144,338,23);
     c.drawImage(rail,0,0);
-    const y = Math.round(hoop(g.stage,g.time));
-    const hit = g.time-g.hit;
-    basket(c,y,night);
-    net(c,y,hit,false);
-    const {x} = g.stage, b=g.ball;
-    const winding = b && g.time<g.releaseAt;
-    let frame = g.aiming || winding ? 1 : 0;
-    if (b && !winding) frame = b.scored ? 4 : b.time < .14 ? 2 : 3;
-    const jump = b && b.time<.34 && !g.quiet ? Math.round(Math.sin(Math.PI*b.time/.34)*6) : 0;
+  }
+  return function paint(g) {
+    if (!images.santiago || !images.piso || !images.player) return;
+    if (g.from && !g.quiet) {
+      // A stepped wipe swaps only the scenery. The court remains playable.
+      backdrop(g,g.from);
+      const progress=(g.time-g.changeAt)/.4;
+      c.save();
+      c.beginPath();
+      for(let y=0;y<H;y+=10) c.rect(0,y,Math.max(0,Math.round(progress*62-y/20)*10),10);
+      c.clip();
+      backdrop(g,g.place);
+      c.restore();
+    } else backdrop(g,g.place);
+    const target=hoop(g.stage,g.time);
+    const y=Math.round(target.y), center=Math.round(target.x);
+    const night=g.place==='tree' || g.place==='arena' || (g.place==='santiago' && g.night);
+    const hit=g.time-g.hit;
+    basket(c,y,night,center,g.stage.half);
+    net(c,y,hit,false,center,g.stage.half);
+    const {x}=g.stage, b=g.ball;
+    let frame=g.aim ? 2 : 0;
+    if (b) frame=b.scored ? 4 : b.time<.12 ? 2 : 3;
+    const jump=b && b.time<.34 && !g.quiet ? Math.round(Math.sin(Math.PI*b.time/.34)*6) : 0;
     rect(c,x-27,FLOOR-2,57,4,'#201337aa');
     rect(c,x-19,FLOOR+2,43,2,'#20133770');
     c.drawImage(images.player,frame*64,0,64,88,x-27,FLOOR-87-jump,64,88);
-    if (!b) trajectory(c,g);
-    let bx = x+20, by = FLOOR-87+(frame===1 ? 39 : 42);
-    if (winding) {
-      const lift = Math.max(0, 1-(g.releaseAt-g.time)/.065);
-      bx-=4*lift;
-      by-=34*lift;
-    } else if (b) {
+    if (g.aim) trajectory(c,g);
+    let bx=x+(g.aim ? 16 : 20), by=g.aim ? 164 : FLOOR-45;
+    if (b) {
       bx=b.x;
       by=b.y;
       if (b.over && !g.quiet && b.y>=FLOOR-RADIUS) {
@@ -289,11 +349,9 @@ export function createCourtArt(canvas, invalidate) {
     } else {
       c.drawImage(balls[b ? Math.floor(b.time*26)%24 : 2],bx-10,by-10);
     }
-    net(c,y,hit,true);
+    net(c,y,hit,true,center,g.stage.half);
     sparks(c,g);
-    banner(c,g);
-    if (g.stage.wind) label(c,g.stage.wind<0 ? '< Viento' : 'Viento >',239,24,18,'#b6f7ff');
-    else if (g.stage.travel) label(c,'Aro móvil',239,22,17,'#b6f7ff');
+    wind(c,g);
     if (g.feedback && g.time-g.messageTime < 1.15) {
       const dy = g.quiet ? 0 : Math.round(Math.min(g.time-g.messageTime,.5)*20);
       label(c,g.feedback,240,69-dy,28,g.success ? '#ffdd7c' : cream);
