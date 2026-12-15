@@ -72,7 +72,6 @@ html:has(#court-dialog[open]) {overflow:hidden}
  #court-dialog .court-modes {grid-template-columns:1fr 1fr;gap:5px}
  #court-dialog .court-modes button {font-size:19px;min-height:29px}
  #court-dialog [data-mode=time] {order:1;grid-column:1/-1}
- #court-dialog #court-throw {min-height:34px;font-size:22px}
  #court-dialog .court-hud {font-size:20px;padding:6px 10px}
 }
 
