@@ -60,7 +60,7 @@ html:has(#court-dialog[open]) {overflow:hidden}
  .court-modes {gap:5px;margin-bottom:11px}
 }
 @container (max-width:325px) {
- .court-lead svg svg {display:none}
+ .court-lead svg {display:none}
  .court-top button {width:30px}
 }
 @media (orientation:landscape) and (max-height:570px) {
