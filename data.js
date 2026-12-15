@@ -224,24 +224,3 @@ export const ORSAY_VIEWS = {
     alt: 'Vista de demostración de los controles de audio y subtítulos de MatiFlix.'
   }
 };
-
-// Side-view physics court configuration (logical coordinates 480 x 280)
-export const COURT_CONFIG = {
-  width: 480,
-  height: 280,
-  floorY: 246,
-  ballRadius: 10.5,
-  rimY: 114,
-  rimLeft: 388,
-  rimRight: 430,
-  backboardX: 436,
-  backboardTop: 62,
-  backboardBottom: 136,
-  threePtX: 196,
-  freeThrowX: 286,
-  defaultX: 150,
-  defaultY: 184,
-  gravity: 680,
-  maxPull: 92,
-  maxSpeed: 670
-};

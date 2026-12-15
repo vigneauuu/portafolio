@@ -187,16 +187,22 @@ export function makeKeyboard(THREE) {
   };
   group.userData.tick = time => {
     if (!active.size) return false;
+    let moved = false;
     for (const cap of active) {
       if (cap.down === null) cap.down = time;
       const dt = Math.max(0,time - cap.down);
       const dip = dt < .072 ? 1 : Math.pow(Math.max(0,1-(dt-.072)/.16),2);
+      if (dt >= .232) active.delete(cap);
+      if (cap.dip === dip) continue;
+      cap.dip = dip;
       for (let i=cap.start+1;i<cap.end;i+=3)
         position.array[i] = caps.xyz[i] - .064 * dip;
-      if (dt >= .232) active.delete(cap);
+      // Each cap occupies a contiguous range in the shared position buffer.
+      position.addUpdateRange(cap.start, cap.end - cap.start);
+      moved = true;
     }
-    position.needsUpdate = true;
-    return true;
+    if (moved) position.needsUpdate = true;
+    return moved;
   };
   return group;
 }

@@ -148,7 +148,7 @@ export function initNavigation() {
   window.addEventListener('resize', update);
   new ResizeObserver(update).observe(document.body);
   if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-    for (const box of document.querySelectorAll('.project-small,.stack-group,.court-figure')) {
+    for (const box of document.querySelectorAll('.project-small,.stack-group')) {
       box.addEventListener('pointermove', event => {
         const bounds = box.getBoundingClientRect();
         box.style.setProperty('--mx', (event.clientX - bounds.left) + 'px');

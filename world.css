@@ -186,7 +186,7 @@ body { background:var(--obs); }
 .world-links a:hover{color:var(--sunset);}
 .world-scene .arrive{animation:reveal .38s ease-out both;}
 .other-heading {font-size:clamp(24px,2.8vw,34px);margin:72px 0 24px}
-.project-small,.stack-group,.court-figure {border-radius:7px;background-color:#171429;border-color:#342c49;}
+.project-small,.stack-group {border-radius:7px;background-color:#171429;border-color:#342c49;}
 .academic-history{display:grid;grid-template-columns:34% 60%;grid-template-rows:auto 1fr;gap:22px 6%;}
 .academic-history header{margin:0}
 .academic-history h3{font-size:clamp(30px,3vw,40px);}
@@ -201,7 +201,7 @@ body { background:var(--obs); }
 .work,.station-stack {background:linear-gradient(145deg,#17152a,#100f21 70%);}
 .job-icon {background:#311e32;border-color:#93526a;color:#ffae91;}
 .stack-tools button{border-radius:4px}
-.job-time b,.tool-detail a,.block-head .text-link,.bio-text a,.court-score{color:#ffb188}
+.job-time b,.tool-detail a,.block-head .text-link,.bio-text a{color:#ffb188}
 .contact-section{position:relative;background:linear-gradient(90deg,#100d23 10%,#100d23eb 32%,#23163754),url(./assets/scene/santiago.png) center 68%/cover;}
 .footer{background:#0d0b1b}
 @media(max-width:1060px){
@@ -306,8 +306,6 @@ body { background:var(--obs); }
 .turn-guide svg {color:var(--sunset)}
 .stage {padding-top:6px}
 .object-controls {margin-top:0}
-.court-canvas {background:#19182e url(./assets/scene/santiago.png) center 42% / cover}
-body:has(.intro-hero.night) :is(.court-canvas,.contact-section) {background-image:linear-gradient(#0c0b1c50,#0c0b1c50),url(./assets/scene/noche.png)}
 body:has(.intro-hero.night) .contact-section{background-image:linear-gradient(90deg,#100d23 10%,#100d23e0 33%,#23163754),url(./assets/scene/noche.png)}
 @media(max-width:700px){
  .turn-guide{margin-top:10px;font-size:11px}
@@ -334,9 +332,6 @@ body:has(.intro-hero.night) .contact-section{background-image:linear-gradient(90
 .year-picker [aria-pressed=false]:hover{border-color:var(--sunset);}
 .stack-group h3 {color:#ffbe9d;}
 .stack-tools button[aria-pressed=true]{background:#473044;border-color:#ffab83;}
-.court-lead,.court-score {font:400 28px var(--pixel);}
-.court-figure {overflow:hidden;}
-#court-canvas:focus-visible {outline:2px solid var(--sunset);outline-offset:3px}
 .site-header:not(.solid) .wordmark:hover {color:#ffb989;}
 @media(max-width:850px){
  .project-small {gap:12px}

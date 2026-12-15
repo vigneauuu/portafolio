@@ -3,17 +3,12 @@ import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js?v=7d9147df2b
 // The LCD reads the same global scores as the full study in data.js.
 export function makeRouter(T) {
   const group = new T.Group();
-  const materials = new Map();
-  function matte(color) {
-    if (!materials.has(color)) materials.set(color, new T.MeshStandardMaterial({color,roughness:.59}));
-    return materials.get(color);
-  }
-  const cream = matte(0xe7d7bd);
-  const upper = matte(0xffefd2);
-  const charcoal = matte(0x2e2839);
-  const plastic = matte(0x49405a);
-  const dark = matte(0x130f21);
-  const coral = matte(0xf46745);
+  const cream = new T.Color(0xe7d7bd);
+  const upper = new T.Color(0xffefd2);
+  const charcoal = new T.Color(0x2e2839);
+  const plastic = new T.Color(0x49405a);
+  const dark = new T.Color(0x130f21);
+  const coral = new T.Color(0xf46745);
   const mint = new T.MeshBasicMaterial({color:0x72ffe1});
   function place(geometry,material,x,y,z) {
     const mesh = new T.Mesh(geometry, material);
@@ -21,18 +16,29 @@ export function makeRouter(T) {
     group.add(mesh);
     return mesh;
   }
-  function box(x,y,z,w,h,d,material,r=0) {
-    return place(r ? new RoundedBoxGeometry(w,h,d,2,r) : new T.BoxGeometry(w,h,d),material,x,y,z);
+
+  // Bake the shell, ports and aerials into one draw. Keep the original
+  // bevel normals and linear colours, and leave the LEDs and screens live.
+  const xyz = [], normals = [], colors = [];
+  function solid(geometry,color,x,y,z) {
+    const {position,normal} = geometry.attributes;
+    for (let i=0;i<position.count;i++) {
+      xyz.push(position.getX(i)+x,position.getY(i)+y,position.getZ(i)+z);
+      normals.push(normal.getX(i),normal.getY(i),normal.getZ(i));
+      colors.push(color.r,color.g,color.b);
+    }
   }
-  function repeat(x,y,z,w,h,d,mat,count,step) {
-    const pieces = new T.InstancedMesh(new T.BoxGeometry(w,h,d),mat,count);
-    const transform = new T.Matrix4();
-    for (let i = 0; i < count; i++) pieces.setMatrixAt(i,transform.makeTranslation(x+step[0]*i,y+step[1]*i,z+step[2]*i));
-    group.add(pieces);
-    return pieces;
+  function box(x,y,z,w,h,d,color,r=0,tilt=0) {
+    const geometry = r ? new RoundedBoxGeometry(w,h,d,2,r) : new T.BoxGeometry(w,h,d).toNonIndexed();
+    if (tilt) geometry.rotateX(tilt);
+    solid(geometry,color,x,y,z);
+  }
+  function repeat(x,y,z,w,h,d,color,count,step) {
+    const shape = new T.BoxGeometry(w,h,d).toNonIndexed();
+    for (let i=0;i<count;i++) solid(shape,color,x+step[0]*i,y+step[1]*i,z+step[2]*i);
   }
 
-  // Layered plastic shell. Vents are instanced to avoid a draw call per slot.
+  // Layered plastic shell.
   box(0,.255,0,4.05,.34,2.17,charcoal,.14);
   box(0,.45,0,4.24,.33,2.26,cream,.11);
   box(0,.675,0,4.18,.23,2.21,charcoal,.08);
@@ -49,21 +55,16 @@ export function makeRouter(T) {
     // Two hinged aerials, each leaning outwards from the rear.
     const x=side*1.65;
     box(x,1.5,-.78,.38,.22,.49,charcoal,.055);
-    const aerial = new T.Group();
-    aerial.position.set(x,1.57,-.78);
-    group.add(aerial);
-    const rod=(ry,height,r1,r2,mat)=>{
-      const part=new T.Mesh(new T.CylinderGeometry(r1,r2,height,16),mat);
-      part.position.y=ry;
-      aerial.add(part);
+    const rod=(ry,height,r1,r2,color)=>{
+      const shape=new T.CylinderGeometry(r1,r2,height,16).toNonIndexed();
+      shape.translate(0,ry,0).rotateZ(-side*.17).rotateX(-.15);
+      solid(shape,color,x,1.57,-.78);
     };
     rod(.13,.26,.147,.147,plastic);
     rod(.29,.07,.126,.126,coral);
     rod(1.04,1.45,.068,.112,charcoal);
     rod(1.77,.055,.068,.068,cream);
     rod(1.835,.085,.06,.068,coral);
-    aerial.rotation.z=-side*.17;
-    aerial.rotation.x=-.15;
   }
   repeat(-1.65,.43,1.132,.29,.038,.014,plastic,11,[.33,0,0]);
   // Sockets, cable ports and the rear power connection.
@@ -74,16 +75,22 @@ export function makeRouter(T) {
     box(x,1,-1.246,.36,.265,.014,dark);
     repeat(x-.125,.933,-1.257,.021,.08,.01,cream,7,[.041,0,0]);
   }
-  place(new T.CylinderGeometry(.165,.165,.12,18),dark,1.35,1,-1.2).rotation.x=Math.PI/2;
-  place(new T.CylinderGeometry(.04,.04,.12,12),cream,1.35,1,-1.22).rotation.x=Math.PI/2;
+  solid(new T.CylinderGeometry(.165,.165,.12,18).toNonIndexed().rotateX(Math.PI/2),dark,1.35,1,-1.2);
+  solid(new T.CylinderGeometry(.04,.04,.12,12).toNonIndexed().rotateX(Math.PI/2),cream,1.35,1,-1.22);
   box(1.535,.99,1.243,.34,.48,.12,dark,.05);
-  box(1.535,1,1.318,.25,.36,.1,coral,.035).rotation.x=.2;
+  box(1.535,1,1.318,.25,.36,.1,coral,.035,.2);
   const leds=[];
+  const lamp = new T.BoxGeometry(.29,.048,.015);
   for (let i=0;i<3;i++) {
     const y=1.19-i*.185;
     box(.96,y,1.217,.41,.113,.065,dark,.032);
-    leds.push(box(.95,y,1.255,.29,.048,.015,mint));
+    leds.push(place(lamp,mint,.95,y,1.255));
   }
+  const shell = new T.BufferGeometry();
+  shell.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+  shell.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+  shell.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  group.add(new T.Mesh(shell,new T.MeshStandardMaterial({vertexColors:true,roughness:.59})));
 
   function screen(w,h,width,height,x,y,z) {
     const canvas=document.createElement('canvas');

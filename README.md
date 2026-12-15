@@ -1,6 +1,6 @@
 # Matías Vigneau · Software, redes y sistemas
 
-[Abrir el portafolio](https://vigneauuu.github.io/portafolio/) · [Proyectos](https://vigneauuu.github.io/portafolio/#proyectos) · [Experiencia](https://vigneauuu.github.io/portafolio/#experiencia) · [Mi stack](https://vigneauuu.github.io/portafolio/#herramientas) · [Contacto](https://vigneauuu.github.io/portafolio/#contacto)
+[Abrir el portafolio](https://vigneauuu.github.io/portafolio/) · [Proyectos](https://vigneauuu.github.io/portafolio/#proyectos) · [Experiencia](https://vigneauuu.github.io/portafolio/#experiencia) · [Mi stack](https://vigneauuu.github.io/portafolio/#herramientas) · [Tiros al aro](https://vigneauuu.github.io/portafolio/#cancha) · [Contacto](https://vigneauuu.github.io/portafolio/#contacto)
 
 [![Portada del portafolio de Matías Vigneau](vistas/portada.jpg)](https://vigneauuu.github.io/portafolio/)
 
@@ -14,9 +14,21 @@ La portada es una ilustración de Santiago en pixel art. El tren lleva a mi expe
 - [Teclea.io](https://vigneauuu.github.io/portafolio/#proyecto-teclea). Escribe con el teclado físico o pulsa «Probar teclado». En la lección puedes seguir la guía de dedos.
 - [MatiFlix](https://vigneauuu.github.io/portafolio/#proyecto-orsay). Cambia de pantalla en la TV para ver el catálogo, las series y los controles de audio y subtítulos.
 
-Los objetos se pueden girar con el mouse, el dedo o las flechas del visor. Sin WebGL 2, se muestran vistas calculadas previamente a partir de los mismos modelos. La entrada se reproduce una vez por sesión, respeta la preferencia de movimiento reducido y se omite al llegar por un enlace directo.
+Los objetos se pueden girar con el mouse, el dedo o las flechas del visor. Mientras el visor está en pantalla, se actualiza al ritmo del navegador. Sin WebGL 2, se muestran vistas calculadas previamente a partir de los mismos modelos. La entrada se reproduce una vez por sesión, respeta la preferencia de movimiento reducido y se omite al llegar por un enlace directo.
 
 El portafolio también incluye Notas UDP, la tienda, los laboratorios de criptografía y mensajería, un archivo académico que se puede consultar por año y 37 herramientas vinculadas a ejemplos de uso. Se indica el alcance de cada proyecto y mi participación en los trabajos en equipo.
+
+## [Tiros al aro](https://vigneauuu.github.io/portafolio/#cancha)
+
+Juego básquet y trabajo en Metro. En la cancha del portafolio los dos se cruzan. Detrás del aro pasa el tren y, si activas la luna, se encienden las luces de Santiago.
+
+- **Libre**. Toca la cancha para cambiar de posición. Anota dos puntos desde dentro del arco o tres desde fuera.
+- **Contrarreloj**. El primer tiro inicia los 45 segundos. Cada acierto te mueve a otra posición. Si el balón ya está en el aire al terminar el tiempo, el tiro cuenta.
+- **Ruta L1**. Avanza desde Estación Central hasta Los Dominicos. Son cinco canastas con viento y un aro que se mueve en las últimas estaciones. El viaje termina al tercer fallo.
+
+Arrastra en horizontal para ajustar la fuerza y en vertical para cambiar el ángulo. Suelta para tirar o usa los dos controles y pulsa **Lanzar**. Con la cancha enfocada, apunta con las flechas y lanza con Enter o espacio. En Libre también puedes moverte con A y D.
+
+Desde la tercera canasta seguida sumas un punto extra por acierto. Los récords se guardan por modo en el navegador. Puedes ampliar la cancha y activar los efectos de sonido en su barra superior.
 
 ## Desarrollo local
 
@@ -25,11 +37,12 @@ Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abr
 - `index.html` contiene el perfil, los proyectos, la experiencia laboral, las tecnologías y el contacto. Cada proyecto destacado tiene un enlace permanente.
 - `styles.css` contiene la composición adaptable. `world.css` define el paisaje, la navegación por proyectos y los ajustes de movimiento.
 - `app.js` conecta los módulos. `js/navigation.js` controla el menú, las vistas de casos de estudio y los ejemplos de uso de las herramientas.
-- `data.js` contiene los resultados del estudio, el teclado y las frases de la lección, las vistas del televisor y los parámetros de la cancha.
+- `data.js` contiene los resultados del estudio, el teclado y las frases de la lección y las vistas del televisor.
 - `js/study-results.js` y `js/dns-explorer.js` presentan los resultados y la comparación por categoría.
-- `js/city.js` controla la portada, el reloj y la música opcional con Web Audio. Los dibujos están en `assets/scene/` y sus generadores en `_tools/art/`. Para regenerar los PNG, ejecuta los cuatro archivos con Node.js en un directorio vacío con ImageMagick instalado.
+- `js/city.js` controla la portada, el reloj y la música opcional con Web Audio. Los dibujos están en `assets/scene/` y sus generadores en `_tools/art/`. Para regenerar los PNG, ejecuta los archivos .mjs con Node.js en un directorio vacío con ImageMagick instalado.
 - `js/showcase.js` gestiona la selección de proyectos y el archivo académico. `js/scene/` contiene los modelos y el visor. Los módulos de Three.js r170 se sirven localmente desde `js/vendor/` con su licencia MIT.
-- `js/typing-demo.js`, `js/orsay-viewer.js` y `js/court-demo.js` contienen las interacciones de mecanografía, televisor y básquet.
+- `js/typing-demo.js` y `js/orsay-viewer.js` contienen las interacciones de mecanografía y televisor.
+- `court.css` y `js/court-demo.js` controlan la cancha, las partidas y los marcadores. En `js/court/` están la física, los dibujos en Canvas y los efectos de audio. Para comprobar los tiros, ejecuta `node _tools/court.mjs` con Node.js 22 o posterior.
 - `assets/` incluye fuentes locales, imágenes, iconos y el informe final. Las capturas del sitio están en `vistas/`.
 
 Para probar la navegación con el servidor anterior en marcha, instala Playwright para Python y sus navegadores Chromium y WebKit. Ejecuta `python3 _tools/smoke.py` y `python3 _tools/smoke.py --motion no-preference`. El script también acepta una URL como primer argumento.

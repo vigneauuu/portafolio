@@ -124,7 +124,7 @@ export function initShowcase({ profiles, screens }) {
     try {
       const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
       if (!gl) return;
-      const {createStudio}=await import('./scene/studio.js?v=bc6c7f4e4e52');
+      const {createStudio}=await import('./scene/studio.js?v=7af66fccc117');
       studio=createStudio(canvas,gl,cases,views);
       studio.show(active);
       setLabel();

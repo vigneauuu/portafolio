@@ -1,734 +1,354 @@
-import { $ } from './dom.js?v=eda65346e763';
+import { clamp, launch, hoop, step, stops, STEP } from './court/physics.js?v=4f95babf1c51';
+import { createCourtArt } from './court/art.js?v=24838c50ca53';
+import { courtSound } from './court/sound.js?v=c20c3c768295';
 
-const TAU = Math.PI * 2;
-const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const positions = [110,208,78,150,237,47,189,122];
+const pointValue = x => x < 180 ? 3 : 2;
+const instructions = {
+  free:'Toca la cancha para moverte. Desde fuera del arco sumas 3 puntos.',
+  time:'Tienes 45 segundos desde el primer tiro. Cada acierto te cambia de lugar.',
+  line:'Encesta en 5 estaciones. Al tercer fallo termina el viaje.'
+};
+const timeLabel = t => Math.ceil(t)===1 ? '1 segundo' : Math.ceil(t)+' segundos';
+const recordKey = mode => 'mv-cancha-v1-' + mode;
+function loadBest(mode) {
+  try {return Number(localStorage.getItem(recordKey(mode))) || 0;} catch {return 0;}
+}
 
-export function initCourtDemo(cfg) {
-  const canvas = $('#court-canvas');
-  const scoreEl = $('#court-score');
-  const noteEl = $('#court-note');
-  if (!canvas) return;
+export function initCourtDemo() {
+  const id = name => document.getElementById('court-'+name);
+  const canvas = id('canvas'), figure = document.getElementById('cancha');
+  const panel = figure.querySelector('.arcade'), modes = [...panel.querySelectorAll('[data-mode]')];
+  const dialog = id('dialog'), expand = id('expand'), pause = id('pause');
+  const result = id('result'), again = result.querySelector('button');
+  const power = id('power'), angle = id('angle'), shoot = id('throw');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const quiet = () => motion.matches || document.documentElement.classList.contains('paused');
+  const sound = courtSound(id('audio'));
+  let g, pointer, visible = false, pending = null, last = null, remainder = 0;
+  const paint = createCourtArt(canvas, () => {if (g) paint(g);});
 
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const {
-    width: W, height: H, floorY, ballRadius: R,
-    rimY, rimLeft, rimRight, backboardX, backboardTop, backboardBottom,
-    threePtX, freeThrowX, defaultX, defaultY,
-    gravity, maxPull, maxSpeed
-  } = cfg;
-
-  const rimPosts = [
-    { x: rimLeft, y: rimY, r: 2.6 },
-    { x: rimRight, y: rimY, r: 2.6 }
-  ];
-
-  let dpr = 1;
-  let state = 'ready'; // 'ready' | 'aiming' | 'flying'
-  let launchPos = { x: defaultX, y: defaultY };
-  let ball = { x: defaultX, y: defaultY, vx: 0, vy: 0, angle: -0.3, spin: 0 };
-  let aimVec = { vx: 0, vy: 0, pullX: defaultX, pullY: defaultY, power: 0 };
-  let activePointerId = null;
-  let pointerDownPt = null;
-  let startedNearBall = false;
-  let hasInteracted = false;
-
-  // Shot & scoring state
-  let score = 0;
-  let streak = 0;
-  let shotScored = false;
-  let touchedRimOrBoard = false;
-  let shotWorth = 3;
-  let settleTimer = 0;
-  let trail = [];
-  let popups = [];
-  let netSwing = 0;
-  let netVel = 0;
-
-  // Keyboard aim state (for keyboard-only accessibility)
-  let kbAngleDeg = 53;
-  let kbPower = 0.78;
-
-  let rafId = 0;
-  let prevTime = 0;
-
-  function worthAt(x) {
-    return x < threePtX ? 3 : 2;
-  }
-
-  function updateScoreUI(note = '') {
-    if (scoreEl) {
-      scoreEl.textContent = streak >= 2 ? `${score} pts · ×${streak}` : `${score} pts`;
-    }
-    if (noteEl && note !== null) {
-      noteEl.textContent = note;
-    }
-  }
-
-  function resetToLaunch(pos = launchPos) {
-    launchPos = {
-      x: clamp(pos.x, 30, rimLeft - 24),
-      y: clamp(pos.y, 132, floorY - R - 18)
-    };
-    ball = { x: launchPos.x, y: launchPos.y, vx: 0, vy: 0, angle: -0.3, spin: 0 };
-    state = 'ready';
-    shotScored = false;
-    touchedRimOrBoard = false;
-    settleTimer = 0;
-    trail = [];
-    if (motion.matches) popups = [];
-    shotWorth = worthAt(launchPos.x);
-    render();
-  }
-
-  function launchVelocityFromPull(px, py) {
-    let dx = launchPos.x - px;
-    let dy = launchPos.y - py;
-    const dist = Math.hypot(dx, dy);
-    if (dist < 8) return { vx: 0, vy: 0, power: 0 };
-    const clamped = Math.min(dist, maxPull);
-    const ratio = clamped / maxPull;
-    // Slight non-linear curve gives finer control on short & long shots
-    const speed = maxSpeed * (0.18 + 0.82 * Math.pow(ratio, 0.92));
-    return {
-      vx: (dx / dist) * speed,
-      vy: (dy / dist) * speed,
-      power: ratio
-    };
-  }
-
-  function fireShot(vx, vy) {
-    if (Math.hypot(vx, vy) < 60) {
-      resetToLaunch();
+  function queue() {
+    if (pending !== null || !visible || document.hidden || g.paused || g.ended) return;
+    if (g.quiet && !g.ball && !g.stage.travel && !g.feedback && !(g.mode==='time' && g.attempts)) {
+      last=null;
       return;
     }
-    hasInteracted = true;
-    shotWorth = worthAt(launchPos.x);
-    shotScored = false;
-    touchedRimOrBoard = false;
-    settleTimer = 0;
-    trail = [{ x: launchPos.x, y: launchPos.y }];
+    pending = requestAnimationFrame(frame);
+  }
+  function stop() {
+    if (pending !== null) cancelAnimationFrame(pending);
+    pending = last = null;
+    remainder = 0;
+  }
+  function refresh() {
+    paint(g);
+    queue();
+  }
+  function syncAim() {
+    power.value = g.power;
+    angle.value = g.angle;
+    for (const input of [power,angle]) {
+      const fraction = (input.valueAsNumber - Number(input.min)) / (Number(input.max) - Number(input.min));
+      input.style.setProperty('--fill',fraction*100+'%');
+    }
+    document.getElementById('power-value').textContent = g.power + '%';
+    document.getElementById('angle-value').textContent = g.angle + '°';
+    power.setAttribute('aria-valuetext',g.power+' por ciento');
+    angle.setAttribute('aria-valuetext',g.angle+' grados');
+  }
+  function hud() {
+    id('score').textContent = g.score+' pts';
+    const route = g.mode==='line';
+    const streak = id('streak');
+    streak.textContent = route ? '♥︎'.repeat(g.lives)+'♡'.repeat(3-g.lives) : 'Racha '+g.streak;
+    streak.setAttribute('aria-label',route ? g.lives+(g.lives===1 ? ' vida' : ' vidas') : streak.textContent);
+    streak.classList.toggle('hot',route || g.streak>=3);
+    id('best').textContent = 'Récord '+g.best;
+    const conditions = [];
+    if (g.stage.travel) conditions.push('Aro móvil');
+    if (g.stage.wind) conditions.push('Viento hacia la '+(g.stage.wind>0 ? 'derecha' : 'izquierda'));
+    const extra = conditions.length ? ' '+conditions.join('. ')+'.' : '';
+    const bonus = g.streak>=2 ? ' Con 3 aciertos seguidos ganas 1 punto extra por canasta.' : '';
+    const rules = instructions[g.mode]+(extra || bonus);
+    if (id('rules').textContent!==rules) id('rules').textContent=rules;
+    id('timer').textContent = g.mode==='time' ? timeLabel(g.clock) : '';
+    pause.disabled = g.ended;
+    pause.setAttribute('aria-pressed',String(g.paused));
+    pause.title = g.paused ? 'Reanudar partida' : 'Pausar partida';
+    pause.setAttribute('aria-label',pause.title);
+    shoot.disabled = angle.disabled = power.disabled = !!g.ball || g.paused || g.ended;
+    result.hidden = !g.paused && !g.ended;
+    if (!result.hidden) {
+      const title = g.paused ? 'Pausa' : g.mode==='time' ? '¡Tiempo!' : g.lives ? '¡Llegaste a Los Dominicos!' : 'Fin del viaje';
+      result.querySelector('strong').textContent = title;
+      result.querySelector('span').textContent = g.score+' pts · '+g.made+' de '+g.attempts+' tiros';
+      again.textContent = g.paused ? 'Seguir jugando' : 'Volver a jugar';
+      if (visible && !document.hidden) again.focus({preventScroll:true});
+    }
+  }
 
-    if (motion.matches) {
-      // Simulate trajectory instantaneously for reduced-motion accessibility
-      simulateInstantShot(vx, vy);
-      render();
+  function cancelAim() {
+    if (!pointer) return;
+    const {id:pid,startPower,startAngle} = pointer;
+    pointer = null;
+    if (canvas.hasPointerCapture(pid)) canvas.releasePointerCapture(pid);
+    g.aiming=false;
+    g.power=startPower;
+    g.angle=startAngle;
+    syncAim();
+    refresh();
+  }
+  function reset(mode) {
+    cancelAim();
+    stop();
+    g = {
+      mode,stage:mode==='line' ? stops[0] : {...stops[0],x:positions[0]},level:0,
+      power:mode==='line' ? 45 : 60,angle:52,aiming:false,ball:null,
+      score:0,streak:0,lives:3,made:0,attempts:0,best:loadBest(mode),
+      hit:-10,feedback:'',clock:45,time:0,ambient:g?.ambient || 0,
+      paused:false,ended:false,night:id('night').getAttribute('aria-pressed')==='true',quiet:quiet()
+    };
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+    id('note').textContent=mode==='line' ? 'Primera estación, '+g.stage.name : '';
+    syncAim();
+    hud();
+    refresh();
+  }
+  function pauseGame(value) {
+    if (g.ended || g.paused===value) return;
+    cancelAim();
+    g.paused = value;
+    stop();
+    hud();
+    refresh();
+    if (!value) canvas.focus({preventScroll:true});
+  }
+  function finish() {
+    stop();
+    g.ended = true;
+    if (g.mode==='line' && g.lives) sound('win');
+    hud();
+  }
+  function flash(text, success) {
+    g.success = success;
+    g.messageTime = g.time;
+    g.feedback = text;
+    id('note').textContent = text;
+  }
+  function basket() {
+    g.streak++;
+    g.made++;
+    g.hit = g.time;
+    g.impact = hoop(g.stage,g.time);
+    const points = pointValue(g.stage.x) + (g.streak>=3 ? 1 : 0);
+    g.score += points;
+    if (g.score>g.best) {
+      g.best=g.score;
+      try {localStorage.setItem(recordKey(g.mode),String(g.best));} catch {}
+    }
+    const kind = g.streak>=3 ? '¡En racha!' : g.ball.board ? '¡Tablero!' : g.ball.rim ? '¡Adentro!' : '¡Limpio!';
+    flash(kind+' +'+points,true);
+    hud();
+  }
+  function resolveShot() {
+    const made = g.ball.scored;
+    g.ball=null;
+    if (g.mode==='line') {
+      if (!g.lives || g.made===stops.length) return finish();
+      if (made) {
+        g.hit=-10;
+        g.stage=stops[++g.level];
+        id('note').textContent+=' Siguiente estación, '+g.stage.name;
+      }
+    }
+    if (g.mode==='time') {
+      if (!g.clock) return finish();
+      if (made) g.stage.x=positions[g.made%positions.length];
+    }
+    hud();
+  }
+  function update() {
+    const y = hoop(g.stage,g.time);
+    g.time+=STEP;
+    if (!g.quiet) g.ambient+=STEP;
+    if (g.feedback && g.time-g.messageTime>1.15) g.feedback='';
+    if (!g.ball) return;
+    if (g.time < g.releaseAt) return;
+    if (g.ball.over) {
+      if (g.time>=g.returnAt) resolveShot();
       return;
     }
+    const event = step(g.ball,y,hoop(g.stage,g.time));
+    if (event) sound(event);
+    if (event==='score') basket();
+    if (event==='miss') {
+      g.streak=0;
+      if(g.mode==='line') g.lives--;
+      const hint = g.ball.rim || g.ball.board ? '¡Casi!' :
+        g.ball.long ? '¡Se pasó!' : g.angle<40 ? 'Sube el ángulo' : 'Faltó fuerza';
+      flash(hint,false);
+      hud();
+    }
+    if (g.ball.over) {
+      g.bounceAt=g.time;
+      g.returnAt=g.time+(g.mode==='time' ? .08 : .32);
+    }
+  }
+  function frame(now) {
+    pending=null;
+    const elapsed=last===null ? 0 : Math.max(0,(now-last)/1000);
+    last=now;
+    const seconds=Math.ceil(g.clock);
+    const moving=g.ball || g.stage.travel || g.feedback;
+    // The competition clock follows real visible time. A shot released before
+    // the buzzer is always resolved, even if its flight ends after zero.
+    if (g.mode==='time' && g.attempts) {
+      g.clock=Math.max(0,g.clock-elapsed);
+      if (Math.ceil(g.clock)!==seconds) id('timer').textContent=timeLabel(g.clock);
+      if (!g.clock && !g.ball) {
+        cancelAim();
+        finish();
+      }
+    }
+    remainder+=Math.min(.15,elapsed);
+    while (!g.ended && remainder>=STEP) {
+      remainder-=STEP;
+      update();
+    }
+    if (!g.quiet || moving || Math.ceil(g.clock)!==seconds) paint(g);
+    queue();
+  }
+  function ready() {
+    return !g.ball && !g.paused && !g.ended;
+  }
+  function fire() {
+    if (!ready() || pointer) return;
+    g.releaseAt=g.time+(g.quiet ? 0 : .105);
+    g.ball=launch(g.stage,g.power,g.angle);
+    g.attempts++;
+    g.feedback='';
+    g.aiming=false;
+    sound('throw');
+    hud();
+    refresh();
+  }
+  function move(x) {
+    if (!ready() || g.mode!=='free') return;
+    g.stage.x=clamp(Math.round(x),42,265);
+    flash('Tiro de '+pointValue(g.stage.x)+' pts',false);
+    refresh();
+  }
+  function aim(p,a) {
+    if (!ready()) return;
+    g.power=clamp(Math.round(p),0,100);
+    g.angle=clamp(Math.round(a),28,72);
+    g.feedback='';
+    syncAim();
+    refresh();
+  }
 
-    ball = {
-      x: launchPos.x,
-      y: launchPos.y,
-      vx,
-      vy,
-      angle: -0.3,
-      spin: vx >= 0 ? -7.5 : 7.5
+  canvas.addEventListener('pointerdown',e=>{
+    if (!e.isPrimary || e.button!==0 || !ready() || pointer) return;
+    canvas.focus({preventScroll:true});
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,startPower:g.power,startAngle:g.angle,box:canvas.getBoundingClientRect()};
+    canvas.setPointerCapture(e.pointerId);
+  });
+  function drag(e) {
+    if (pointer?.id!==e.pointerId) return;
+    const {x,y,startPower,startAngle,box}=pointer;
+    const dx=e.clientX-x,dy=e.clientY-y;
+    if (Math.hypot(dx,dy)>6) g.aiming=true;
+    if (g.aiming) aim(startPower+dx*105/box.width,startAngle-dy*52/box.height);
+  }
+  canvas.addEventListener('pointermove',drag);
+  canvas.addEventListener('pointerup',e=>{
+    if (pointer?.id!==e.pointerId) return;
+    drag(e);
+    const {box}=pointer;
+    pointer=null;
+    if (g.aiming) fire();
+    else move((e.clientX-box.left)*480/box.width);
+  });
+  for (const event of ['pointercancel','lostpointercapture']) {
+    canvas.addEventListener(event,e=>{if (pointer?.id===e.pointerId) cancelAim();});
+  }
+  canvas.addEventListener('keydown',e=>{
+    if (e.altKey || e.metaKey || e.ctrlKey || pointer) return;
+    const keys = {
+      ArrowRight:()=>aim(g.power+1,g.angle), ArrowLeft:()=>aim(g.power-1,g.angle),
+      ArrowUp:()=>aim(g.power,g.angle+1), ArrowDown:()=>aim(g.power,g.angle-1),
+      a:()=>move(g.stage.x-12), d:()=>move(g.stage.x+12),
+      Enter:fire,' ':fire
     };
-    state = 'flying';
-    prevTime = 0;
-    schedule();
+    if (!Object.hasOwn(keys,e.key)) return;
+    e.preventDefault();
+    if (!e.repeat || keys[e.key]!==fire) keys[e.key]();
+  });
+  for (const slider of [power,angle]) {
+    slider.oninput=()=>aim(Number(power.value),Number(angle.value));
+    slider.onkeydown=e=>{if(e.key==='Enter') fire();};
   }
-
-  function simulateInstantShot(vx, vy) {
-    let sim = { x: launchPos.x, y: launchPos.y, vx, vy, angle: -0.3, spin: -6 };
-    const dt = 1 / 360;
-    trail = [];
-    popups = [];
-    for (let step = 0; step < 900; step++) {
-      if (step % 12 === 0) trail.push({ x: sim.x, y: sim.y });
-      const res = stepBallPhysics(sim, dt);
-      if (res.scored) {
-        score += shotWorth;
-        streak++;
-        const swish = !touchedRimOrBoard;
-        const label = swish ? `+${shotWorth} · limpia` : `+${shotWorth}`;
-        popups = [{ x: (rimLeft + rimRight) / 2, y: rimY - 16, text: label, life: 1 }];
-        updateScoreUI(label);
-        ball = { ...sim };
-        state = 'ready';
-        return;
-      }
-      if (sim.y >= floorY - R && Math.abs(sim.vy) < 40 && step > 90) break;
-    }
-    streak = 0;
-    updateScoreUI('');
-    ball = { x: launchPos.x, y: launchPos.y, vx: 0, vy: 0, angle: -0.3, spin: 0 };
-    state = 'ready';
-  }
-
-  function collideCirclePoint(b, px, py, pr, restitution = 0.66) {
-    const dx = b.x - px;
-    const dy = b.y - py;
-    const minDist = R + pr;
-    const distSq = dx * dx + dy * dy;
-    if (distSq >= minDist * minDist || distSq < 0.0001) return false;
-
-    const dist = Math.sqrt(distSq);
-    const nx = dx / dist;
-    const ny = dy / dist;
-    b.x = px + nx * minDist;
-    b.y = py + ny * minDist;
-
-    const vn = b.vx * nx + b.vy * ny;
-    if (vn < 0) {
-      b.vx -= (1 + restitution) * vn * nx;
-      b.vy -= (1 + restitution) * vn * ny;
-      // Add slight realistic English spin transfer
-      const tx = -ny, ty = nx;
-      const vt = b.vx * tx + b.vy * ty;
-      b.spin = clamp(vt * 0.045, -14, 14);
-    }
-    return true;
-  }
-
-  function stepBallPhysics(b, dt) {
-    const prevY = b.y;
-    b.vy += gravity * dt;
-    b.x += b.vx * dt;
-    b.y += b.vy * dt;
-    b.angle += b.spin * dt;
-
-    // Backboard front face & edges
-    if (b.y + R > backboardTop && b.y - R < backboardBottom) {
-      if (b.x + R > backboardX && b.x < backboardX + 6) {
-        b.x = backboardX - R;
-        if (b.vx > 0) b.vx = -b.vx * 0.64;
-        b.vy *= 0.92;
-        b.spin = clamp(-b.vy * 0.03, -12, 12);
-        touchedRimOrBoard = true;
-      }
-    }
-    // Backboard top corner
-    if (collideCirclePoint(b, backboardX + 2, backboardTop, 2.5, 0.58)) {
-      touchedRimOrBoard = true;
-    }
-
-    // Rim front & back lips
-    for (const post of rimPosts) {
-      if (collideCirclePoint(b, post.x, post.y, post.r, 0.62)) {
-        touchedRimOrBoard = true;
-      }
-    }
-
-    // Support pole behind backboard
-    if (b.x + R > backboardX + 12 && b.y > backboardTop + 26) {
-      b.x = backboardX + 12 - R;
-      if (b.vx > 0) b.vx = -b.vx * 0.5;
-    }
-
-    // Floor bounce
-    if (b.y + R > floorY) {
-      b.y = floorY - R;
-      if (Math.abs(b.vy) > 38) {
-        b.vy = -b.vy * 0.58;
-        b.vx *= 0.84;
-        b.spin = b.vx * 0.06;
-      } else {
-        b.vy = 0;
-        b.vx *= 0.91;
-        b.spin = b.vx * 0.05;
-      }
-    }
-
-    // Left / right bounds
-    if (b.x - R < 10) {
-      b.x = 10 + R;
-      if (b.vx < 0) b.vx = -b.vx * 0.55;
-    } else if (b.x + R > W - 10) {
-      b.x = W - 10 - R;
-      if (b.vx > 0) b.vx = -b.vx * 0.55;
-    }
-
-    // Score detection: ball center passes downward cleanly through the rim opening
-    let scored = false;
-    if (!shotScored && prevY <= rimY && b.y > rimY && b.vy > 0 && b.x > rimLeft + 1.5 && b.x < rimRight - 1.5) {
-      shotScored = true;
-      scored = true;
-      netVel += clamp(b.vx * 0.045, -14, 14) + (b.vx >= 0 ? 4 : -4);
-      // Slight net drag slows ball realistically as it passes through mesh
-      b.vx *= 0.55;
-      b.vy *= 0.72;
-    }
-
-    return { scored };
-  }
-
-  function tick(now) {
-    rafId = 0;
-    const elapsed = prevTime ? Math.min(0.034, (now - prevTime) / 1000) : 1 / 60;
-    prevTime = now;
-
-    // Net spring oscillation
-    netVel += -netSwing * 68 * elapsed;
-    netVel *= Math.pow(0.84, elapsed * 60);
-    netSwing += netVel * elapsed;
-    if (Math.abs(netSwing) < 0.05 && Math.abs(netVel) < 0.05) {
-      netSwing = 0;
-      netVel = 0;
-    }
-
-    // Floating score popups
-    for (let i = popups.length - 1; i >= 0; i--) {
-      const p = popups[i];
-      p.y -= 26 * elapsed;
-      p.life -= elapsed * 1.15;
-      if (p.life <= 0) popups.splice(i, 1);
-    }
-
-    if (state === 'flying') {
-      const substeps = 6;
-      const subDt = elapsed / substeps;
-      for (let s = 0; s < substeps; s++) {
-        const { scored } = stepBallPhysics(ball, subDt);
-        if (scored) {
-          score += shotWorth;
-          streak++;
-          const swish = !touchedRimOrBoard;
-          const label = swish ? `+${shotWorth} · limpia` : `+${shotWorth}`;
-          popups.push({ x: (rimLeft + rimRight) / 2, y: rimY - 16, text: label, life: 1 });
-          updateScoreUI(label);
-        }
-      }
-
-      const last = trail[trail.length - 1];
-      if (!last || Math.hypot(ball.x - last.x, ball.y - last.y) > 9) {
-        trail.push({ x: ball.x, y: ball.y });
-        if (trail.length > 34) trail.shift();
-      }
-
-      const slow = ball.y >= floorY - R - 1 && Math.abs(ball.vy) < 25 && Math.abs(ball.vx) < 35;
-      const outLow = shotScored && ball.y >= floorY - R - 1;
-      if (slow || outLow) {
-        settleTimer += elapsed;
-      }
-      if (settleTimer > (shotScored ? 0.55 : 0.72)) {
-        if (!shotScored) {
-          streak = 0;
-          updateScoreUI('');
-        }
-        resetToLaunch();
-      }
-    }
-
-    render();
-
-    if (state === 'flying' || popups.length || Math.abs(netSwing) > 0.05) {
-      schedule();
-    }
-  }
-
-  function schedule() {
-    if (!rafId && !motion.matches) {
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  function drawBasketball(x, y, radius, angle) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-
-    // Subtle ground/air depth shadow
-    ctx.fillStyle = '#ff8858';
-    ctx.beginPath();
-    ctx.arc(0, 0, radius, 0, TAU);
-    ctx.fill();
-
-    // Seams
-    ctx.strokeStyle = '#151413';
-    ctx.lineWidth = 1.25;
-    ctx.beginPath();
-    ctx.arc(0, 0, radius - 0.5, 0, TAU);
-    ctx.moveTo(-radius + 0.5, 0);
-    ctx.lineTo(radius - 0.5, 0);
-    ctx.moveTo(0, -radius + 0.5);
-    ctx.lineTo(0, radius - 0.5);
-    ctx.moveTo(-radius * 0.65, -radius * 0.75);
-    ctx.quadraticCurveTo(-radius * 0.18, 0, -radius * 0.65, radius * 0.75);
-    ctx.moveTo(radius * 0.65, -radius * 0.75);
-    ctx.quadraticCurveTo(radius * 0.18, 0, radius * 0.65, radius * 0.75);
-    ctx.stroke();
-
-    // Crisp highlight
-    ctx.strokeStyle = 'rgba(255,255,255,0.42)';
-    ctx.lineWidth = 1.2;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.68, -2.55, -1.75);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function render() {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    // The city shines through the court. Draw the rooftop rail below the hoop.
-    ctx.fillStyle = '#130e27aa';
-    ctx.fillRect(0,0,W,H);
-    ctx.fillStyle = '#110c22';
-    ctx.fillRect(0,floorY-5,W,6);
-    ctx.fillRect(0,floorY-49,W,4);
-    for(let x=4;x<W;x+=18)ctx.fillRect(x,floorY-45,3,42);
-
-    // Warm hardwood maple parquet floor strip
-    ctx.fillStyle = '#392731';
-    ctx.fillRect(0, floorY, W, H - floorY);
-
-    // Subtle hardwood plank grain lines
-    ctx.strokeStyle = 'rgba(138, 102, 56, 0.14)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let y = floorY + 9; y < H; y += 9) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-    }
-    for (let x = 28; x < W; x += 56) {
-      ctx.moveTo(x, floorY);
-      ctx.lineTo(x, floorY + 9);
-      ctx.moveTo(x + 28, floorY + 9);
-      ctx.lineTo(x + 28, floorY + 18);
-      ctx.moveTo(x + 12, floorY + 18);
-      ctx.lineTo(x + 12, floorY + 27);
-    }
-    ctx.stroke();
-
-    // Paint zone highlight on floor
-    ctx.fillStyle = 'rgba(255, 164, 96, 0.13)';
-    ctx.fillRect(freeThrowX, floorY, W - freeThrowX, H - floorY);
-
-    // Floor baseline
-    ctx.strokeStyle = '#a96969';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.moveTo(0, floorY);
-    ctx.lineTo(W, floorY);
-    ctx.stroke();
-
-    // Free-throw & 3-point floor markers
-    ctx.strokeStyle = '#ff8858';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(threePtX, floorY);
-    ctx.lineTo(threePtX, H);
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(255, 164, 96, 0.42)';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(freeThrowX, floorY);
-    ctx.lineTo(freeThrowX, H);
-    ctx.stroke();
-
-    // Subtle floor zone labels (3P / 2P)
-    ctx.font = '500 10px "IBM Plex Mono", monospace';
-    ctx.fillStyle = '#ff969e';
-    ctx.textAlign = 'right';
-    ctx.fillText('3P', threePtX - 7, floorY + 19);
-    ctx.fillStyle = '#d3bec6';
-    ctx.textAlign = 'left';
-    ctx.fillText('2P', threePtX + 7, floorY + 19);
-
-    // Support pole & arm
-    ctx.strokeStyle = '#78716c';
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(backboardX + 16, floorY);
-    ctx.lineTo(backboardX + 16, 102);
-    ctx.lineTo(backboardX + 2, 102);
-    ctx.stroke();
-
-    // Backboard
-    ctx.fillStyle = '#ffffff';
-    ctx.strokeStyle = '#151413';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.roundRect(backboardX, backboardTop, 6, backboardBottom - backboardTop, 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Red square accent on backboard
-    ctx.fillStyle = '#ff8858';
-    ctx.fillRect(backboardX, rimY - 22, 2.5, 22);
-
-    // Back rim bracket
-    ctx.fillStyle = '#ff8858';
-    ctx.fillRect(rimRight, rimY - 2, backboardX - rimRight, 4);
-
-    // Dynamic mesh net (drawn behind ball if needed, or clean woven lines)
-    const netTopL = rimLeft + 2;
-    const netTopR = rimRight - 2;
-    const netBotY = rimY + 34;
-    const netBotL = rimLeft + 9 + netSwing;
-    const netBotR = rimRight - 9 + netSwing;
-
-    ctx.strokeStyle = 'rgba(222, 213, 220, 0.58)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    // Outer net profile
-    ctx.moveTo(netTopL, rimY + 1);
-    ctx.quadraticCurveTo(netTopL + 4 + netSwing * 0.4, rimY + 18, netBotL, netBotY);
-    ctx.moveTo(netTopR, rimY + 1);
-    ctx.quadraticCurveTo(netTopR - 4 + netSwing * 0.4, rimY + 18, netBotR, netBotY);
-    // Cross-hatch strands
-    for (let i = 1; i <= 3; i++) {
-      const f = i / 4;
-      const tx = netTopL + (netTopR - netTopL) * f;
-      const bx = netBotL + (netBotR - netBotL) * f;
-      ctx.moveTo(tx, rimY + 1);
-      ctx.lineTo(bx + (i < 2 ? 4 : -4), netBotY);
-      ctx.moveTo(tx, rimY + 1);
-      ctx.lineTo(bx + (i > 2 ? -4 : 4), netBotY);
-    }
-    ctx.stroke();
-
-    // Launch floor shadow under launchPos
-    const floorShadowX = state === 'flying' ? ball.x : launchPos.x;
-    const heightAboveFloor = Math.max(0, floorY - (state === 'flying' ? ball.y : launchPos.y) - R);
-    const shadowScale = clamp(1 - heightAboveFloor / 260, 0.25, 1);
-    ctx.fillStyle = `rgba(21, 20, 19, ${0.14 * shadowScale})`;
-    ctx.beginPath();
-    ctx.ellipse(floorShadowX, floorY, R * 0.95 * shadowScale, 2.8 * shadowScale, 0, 0, TAU);
-    ctx.fill();
-
-    // Launch spot vertical guide tick when ready/aiming
-    if (state !== 'flying') {
-      ctx.strokeStyle = 'rgba(255, 164, 96, 0.24)';
-      ctx.setLineDash([3, 4]);
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(launchPos.x, launchPos.y + R + 3);
-      ctx.lineTo(launchPos.x, floorY - 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Subtle invitation ring around ball before first shot
-      if (!hasInteracted && state === 'ready') {
-        ctx.strokeStyle = 'rgba(255, 164, 96, 0.36)';
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.arc(launchPos.x, launchPos.y, R + 7, 0, TAU);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-    }
-
-    // Slingshot pull band + Angry Birds fading trajectory preview
-    if (state === 'aiming' && aimVec.power > 0.05) {
-      // Pull-back tension line
-      ctx.strokeStyle = 'rgba(255, 240, 249, 0.4)';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(launchPos.x, launchPos.y);
-      ctx.lineTo(aimVec.pullX, aimVec.pullY);
-      ctx.stroke();
-
-      ctx.fillStyle = '#ff8858';
-      ctx.beginPath();
-      ctx.arc(aimVec.pullX, aimVec.pullY, 3.5, 0, TAU);
-      ctx.fill();
-
-      // Short fading predictive arc (farther shots must judge the rest of the curve!)
-      const dots = 11;
-      for (let i = 1; i <= dots; i++) {
-        const t = i * 0.04;
-        const px = launchPos.x + aimVec.vx * t;
-        const py = launchPos.y + aimVec.vy * t + 0.5 * gravity * t * t;
-        if (py > floorY - 4 || px > backboardX - 2) break;
-        const fade = 1 - i / (dots + 1.5);
-        ctx.fillStyle = `rgba(255, 164, 96, ${(fade * 0.85).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(px, py, 1.5 + fade * 1.9, 0, TAU);
-        ctx.fill();
-      }
-    }
-
-    // Flight trail
-    if (trail.length > 1) {
-      for (let i = 1; i < trail.length; i++) {
-        const f = i / trail.length;
-        ctx.fillStyle = `rgba(255, 164, 96, ${(f * 0.36).toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(trail[i].x, trail[i].y, 1.2 + f * 1.6, 0, TAU);
-        ctx.fill();
-      }
-    }
-
-    // Basketball
-    const drawX = state === 'aiming' ? launchPos.x - (launchPos.x - aimVec.pullX) * 0.16 : ball.x;
-    const drawY = state === 'aiming' ? launchPos.y - (launchPos.y - aimVec.pullY) * 0.16 : ball.y;
-    drawBasketball(drawX, drawY, R, ball.angle);
-
-    // Front rim bar drawn OVER ball so ball visually drops cleanly inside the hoop
-    ctx.strokeStyle = '#ff8858';
-    ctx.lineWidth = 3.6;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(rimLeft, rimY);
-    ctx.lineTo(rimRight, rimY);
-    ctx.stroke();
-
-    // Floating score popups (+2 / +3)
-    for (const p of popups) {
-      ctx.font = '700 13px "Space Grotesk", sans-serif';
-      ctx.fillStyle = `rgba(255, 164, 96, ${clamp(p.life, 0, 1).toFixed(2)})`;
-      ctx.textAlign = 'center';
-      ctx.fillText(p.text, p.x, p.y);
-    }
-  }
-
-  function toLogical(event) {
-    const rect = canvas.getBoundingClientRect();
-    return {
-      x: ((event.clientX - rect.left) / rect.width) * W,
-      y: ((event.clientY - rect.top) / rect.height) * H
-    };
-  }
-
-  canvas.addEventListener('pointerdown', event => {
-    if (!event.isPrimary) return;
-    const pt = toLogical(event);
-    const distToBall = Math.hypot(pt.x - ball.x, pt.y - ball.y);
-    startedNearBall = distToBall <= 44;
-
-    if (startedNearBall) {
-      if (state === 'flying') {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-        resetToLaunch();
-      }
-      activePointerId = event.pointerId;
-      pointerDownPt = pt;
-      try {
-        canvas.setPointerCapture?.(event.pointerId);
-      } catch {}
-      state = 'aiming';
-      aimVec = { vx: 0, vy: 0, pullX: launchPos.x, pullY: launchPos.y, power: 0 };
-      render();
-    } else if (pt.x < rimLeft - 20 && pt.y < floorY + 26) {
-      // Allow repositioning anywhere on the court AND immediately dragging back to shoot!
-      if (state === 'flying') {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-      activePointerId = event.pointerId;
-      pointerDownPt = pt;
-      try {
-        canvas.setPointerCapture?.(event.pointerId);
-      } catch {}
-      resetToLaunch({ x: pt.x, y: clamp(pt.y, 134, floorY - R - 18) });
-      state = 'aiming';
-      aimVec = { vx: 0, vy: 0, pullX: launchPos.x, pullY: launchPos.y, power: 0 };
-      render();
-    }
+  shoot.onclick=fire;
+  pause.onclick=()=>pauseGame(!g.paused);
+  again.onclick=()=>{
+    if(g.ended) reset(g.mode);
+    else pauseGame(false);
+    canvas.focus({preventScroll:true});
+  };
+  id('reset').onclick=()=>reset(g.mode);
+  modes.forEach(b=>b.onclick=()=>{if (g.mode!==b.dataset.mode) reset(b.dataset.mode);});
+  id('night').onclick=()=>{
+    g.night=!g.night;
+    id('night').setAttribute('aria-pressed',String(g.night));
+    refresh();
+  };
+  document.getElementById('night').addEventListener('click',()=>{
+    queueMicrotask(()=>{
+      g.night=document.querySelector('.intro-hero').classList.contains('night');
+      id('night').setAttribute('aria-pressed',String(g.night));
+      refresh();
+    });
   });
 
-  canvas.addEventListener('pointermove', event => {
-    if (event.pointerId !== activePointerId || state !== 'aiming') return;
-    const pt = toLogical(event);
-    const vel = launchVelocityFromPull(pt.x, pt.y);
-    const dx = pt.x - launchPos.x;
-    const dy = pt.y - launchPos.y;
-    const dist = Math.hypot(dx, dy);
-    const pullDist = Math.min(dist, maxPull);
-    aimVec = {
-      ...vel,
-      pullX: dist > 0.1 ? launchPos.x + (dx / dist) * pullDist : launchPos.x,
-      pullY: dist > 0.1 ? launchPos.y + (dy / dist) * pullDist : launchPos.y
-    };
-    render();
-  });
-
-  function safeReleaseCapture(pointerId) {
-    try {
-      if (canvas.hasPointerCapture?.(pointerId)) {
-        canvas.releasePointerCapture(pointerId);
-      }
-    } catch {}
+  function sizeButton(open) {
+    expand.title=open ? 'Reducir cancha' : 'Ampliar cancha';
+    expand.setAttribute('aria-label',expand.title);
+    expand.setAttribute('aria-expanded',String(open));
   }
-
-  function releasePointer(event) {
-    if (event.pointerId !== activePointerId) return;
-    safeReleaseCapture(event.pointerId);
-    activePointerId = null;
-    if (state !== 'aiming') return;
-    const pt = toLogical(event);
-    const moved = pointerDownPt ? Math.hypot(pt.x - pointerDownPt.x, pt.y - pointerDownPt.y) : 0;
-    pointerDownPt = null;
-
-    if (moved < 10) {
-      // Pure tap on the court simply placed the ball there ready to pull & shoot
-      state = 'ready';
-      render();
-      return;
-    }
-
-    fireShot(aimVec.vx, aimVec.vy);
-  }
-
-  canvas.addEventListener('pointerup', releasePointer);
-  canvas.addEventListener('pointercancel', event => {
-    if (event.pointerId !== activePointerId) return;
-    safeReleaseCapture(event.pointerId);
-    activePointerId = null;
-    pointerDownPt = null;
-    state = 'ready';
-    render();
+  expand.onclick=()=>{
+    if (dialog.open) return dialog.close();
+    figure.style.height=figure.offsetHeight+'px';
+    dialog.append(panel);
+    dialog.showModal();
+    sizeButton(true);
+    (result.hidden ? canvas : again).focus({preventScroll:true});
+  };
+  dialog.addEventListener('close',()=>{
+    figure.append(panel);
+    figure.style.height='';
+    sizeButton(false);
+    expand.focus({preventScroll:true});
   });
-
-  // Keyboard support: arrows move position & adjust angle/power, Enter/Space launches!
-  canvas.addEventListener('keydown', event => {
-    const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' '];
-    if (!keys.includes(event.key)) return;
-    event.preventDefault();
-
-    if (event.key === 'ArrowLeft') {
-      resetToLaunch({ x: launchPos.x - 24, y: launchPos.y });
-    } else if (event.key === 'ArrowRight') {
-      resetToLaunch({ x: launchPos.x + 24, y: launchPos.y });
-    } else if (event.key === 'ArrowUp') {
-      kbAngleDeg = clamp(kbAngleDeg + 3, 28, 72);
-      kbPower = clamp(kbPower + 0.04, 0.35, 1);
-    } else if (event.key === 'ArrowDown') {
-      kbAngleDeg = clamp(kbAngleDeg - 3, 28, 72);
-      kbPower = clamp(kbPower - 0.04, 0.35, 1);
-    } else if (event.key === 'Enter' || event.key === ' ') {
-      const rad = (kbAngleDeg * Math.PI) / 180;
-      const speed = maxSpeed * (0.22 + 0.78 * kbPower);
-      fireShot(Math.cos(rad) * speed, -Math.sin(rad) * speed);
-      return;
-    }
-
-    // Preview keyboard aim briefly on adjustment
-    const rad = (kbAngleDeg * Math.PI) / 180;
-    const speed = maxSpeed * (0.22 + 0.78 * kbPower);
-    const pullDist = maxPull * kbPower;
-    state = 'aiming';
-    aimVec = {
-      vx: Math.cos(rad) * speed,
-      vy: -Math.sin(rad) * speed,
-      pullX: launchPos.x - Math.cos(rad) * pullDist,
-      pullY: launchPos.y + Math.sin(rad) * pullDist,
-      power: kbPower
-    };
-    render();
-  });
-
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    render();
+  window.addEventListener('hashchange',()=>{if(dialog.open) dialog.close();});
+  function visibility() {
+    if (document.hidden || !visible) {
+      cancelAim();
+      stop();
+      if (g.mode==='time' && g.attempts && !g.ended) pauseGame(true);
+    } else refresh();
   }
-
-  const ro = new ResizeObserver(resize);
-  ro.observe(canvas);
-  resize();
-  updateScoreUI('');
+  function syncMotion() {
+    g.quiet=quiet();
+    stop();
+    refresh();
+  }
+  reset('free');
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    visibility();
+  }).observe(canvas);
+  document.addEventListener('visibilitychange',visibility);
+  document.addEventListener('mv-motion',syncMotion);
+  motion.addEventListener('change',syncMotion);
 }
