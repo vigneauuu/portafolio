@@ -226,23 +226,46 @@ class Portfolio:
         c=self.find('#court-canvas')
         c.scroll_into_view_if_needed()
         expect(c).to_be_visible()
+        expect(self.find('#court-power,#court-angle,#court-throw')).to_have_count(0)
+        scene=self.find('#court-scene')
+        expect(scene.locator('option')).to_have_count(4)
         sample="""el=>{
           const a=el.getContext('2d').getImageData(0,0,el.width,el.height).data
           let v=0
           for(let i=0;i<a.length;i+=4) v=(Math.imul(v,31)+a[i]+a[i+1]+a[i+2])>>>0
           return v
         }"""
-        initial=c.evaluate(sample)
-        assert initial!=0,'Canvas vacío'
-        c.press('ArrowRight')
-        changed=c.evaluate(sample)
-        assert changed!=initial,'El canvas no respondió al apuntar'
+        self.p.wait_for_function("()=>document.querySelector('#court-canvas').getContext('2d').getImageData(0,0,1,1).data[3]===255")
+        snapshots=set()
+        for i in range(4):
+            scene.select_option(str(i))
+            snapshots.add(c.evaluate(sample))
+        assert len(snapshots)==4, 'Escenarios distintos'
+        scene.select_option('0')
+        self.activate('#court-reset')
         c.press('Enter')
-        expect(self.find('#court-score')).to_have_text(re.compile(r'\d+ pts'))
-        if opt.motion=='reduce':
-            assert c.evaluate(sample)!=changed, 'El canvas no respondió al lanzamiento'
-        expect(self.find('#court-score')).to_have_text('3 pts')
-        expect(self.find('#court-throw')).to_be_enabled()
+        expect(self.find('#court-score')).to_have_text('0 pts')
+        expect(scene).to_be_enabled()
+        c.press('ArrowRight')
+        c.press('Escape')
+        c.press('Enter')
+        expect(scene).to_be_enabled()
+        # Real mouse gesture in Chromium; WebKit also exercises the keyboard alternative.
+        if not self.p.context.pages[0].evaluate("()=>matchMedia('(pointer:coarse)').matches"):
+            box=c.bounding_box()
+            x=box['x']+box['width']*.35
+            y=box['y']+box['height']*.75
+            self.p.mouse.move(x,y)
+            self.p.mouse.down()
+            self.p.mouse.move(x+76*box['width']/480,y-98*box['height']/280,steps=5)
+            self.p.mouse.up()
+            expect(scene).to_be_disabled()
+            expect(scene).to_be_enabled(timeout=6000)
+        else:
+            c.press('ArrowRight')
+            c.press('Enter')
+            expect(scene).to_be_disabled()
+            expect(scene).to_be_enabled(timeout=6000)
         self.activate('[data-mode="time"]')
         expect(self.find('#court-timer')).to_have_text('45 segundos')
         self.activate('#court-pause')
@@ -250,15 +273,18 @@ class Portfolio:
         self.activate('#court-result button')
         self.activate('#court-expand')
         expect(self.find('#court-dialog')).to_be_visible()
-        self.activate('[data-mode="line"]')
-        expect(self.find('#court-note')).to_contain_text('Estación Central')
-        self.activate('#court-throw')
-        expect(self.find('#court-note')).to_contain_text('Universidad de Chile')
-        expect(self.find('#court-score')).to_have_text('2 pts')
+        self.activate('[data-mode="extreme"]')
+        expect(self.find('#court-streak')).to_have_attribute('aria-label','3 vidas')
+        expect(self.find('#court-rules')).to_contain_text('canastas sin tocar aro ni tablero')
+        for _ in range(3):
+            c.press('ArrowLeft')
+            for _ in range(30): c.press('ArrowLeft')
+            c.press('Enter')
+            expect(scene).to_be_enabled(timeout=6000)
+        expect(self.find('#court-result strong')).to_have_text('Sin vidas')
         self.activate('#court-expand')
         expect(self.find('#court-dialog')).not_to_be_visible()
         self.activate('[data-mode="free"]')
-        expect(self.find('#court-best')).to_have_text('Récord 3')
         self.fits()
     def run(self):
         self.visit()
