@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Comprueba la navegación de la portada, proyectos, herramientas y cancha.
+python _tools/smoke.py
+python _tools/smoke.py https://vigneauuu.github.io/portafolio/ --browser webkit
+"""
+import argparse
+import re
+import traceback
+import os
+from urllib.parse import urlsplit, urldefrag
+from playwright.sync_api import expect, sync_playwright
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('url', nargs='?', default='http://127.0.0.1:8790/')
+parser.add_argument('--browser', choices=['chromium','webkit','both'],default='both')
+parser.add_argument('--timeout', type=int, default=9000)
+parser.add_argument('--motion', choices=['reduce','no-preference'],default='reduce')
+parser.add_argument('--width', type=int, help='Ancho de pantalla alternativo en píxeles CSS.')
+opt = parser.parse_args()
+base = urldefrag(opt.url)[0]
+expect.set_options(timeout=opt.timeout)
+cases = ['dns','teclea','orsay']
+sections = ['proyectos','experiencia','herramientas','sobre-mi']
+def step(s): print(' ·',s,flush=True)
+
+class Portfolio:
+    def __init__(self,page,phone):
+        self.p = page
+        self.phone = phone
+        self.find = page.locator
+        self.errors = []
+        page.set_default_timeout(opt.timeout)
+        page.on("pageerror", lambda e:self.errors.append(f'JS: {e}'))
+        page.on("response", lambda r:self.errors.append(f'HTTP {r.status}: {r.url}') if r.status>=400 and urlsplit(r.url).netloc==urlsplit(base).netloc else None)
+    def activate(self,selector):
+        control = self.find(selector) if isinstance(selector,str) else selector
+        if self.phone: control.tap()
+        else: control.click()
+    def hash(self,anchor):
+        self.p.wait_for_function('a=>location.hash==="#"+a',arg=anchor)
+        expect(self.find('#'+anchor)).to_be_visible()
+    def fits(self):
+        dims = self.p.evaluate('''() => [document.documentElement.scrollWidth,document.documentElement.clientWidth,window.innerWidth]''')
+        assert dims[0] <= dims[1]+1, (self.p.url, dims)
+    def home(self):
+        expect(self.find('.home')).to_be_visible()
+        expect(self.find('article[data-station]:visible')).to_have_count(0)
+        self.fits()
+    def visit(self):
+        r = self.p.goto(base,wait_until='domcontentloaded',timeout=max(30000,opt.timeout))
+        assert r.ok, r.status
+        self.p.evaluate('document.fonts.ready')
+        self.home()
+        self.p.wait_for_function("() => !document.documentElement.classList.contains('entering') || getComputedStyle(document.querySelector('.welcome')).pointerEvents === 'none'")
+        expect(self.find('#hero-name')).to_be_visible()
+        expect(self.find('.train')).to_have_attribute('href','#experiencia')
+        for selector in ('#night','#pause'):
+            button=self.find(selector)
+            if selector=='#pause' and opt.motion=='reduce' and (not button.is_visible() or button.is_disabled()):
+                print(' · Pausa inactiva en movimiento reducido. Validar con --motion no-preference', flush=True)
+                continue
+            expect(button).to_be_visible()
+            original=button.get_attribute('aria-pressed')
+            assert original in ('true','false'),(selector,original)
+            self.activate(button)
+            expect(button).to_have_attribute('aria-pressed','true' if original=='false' else 'false')
+            self.activate(button)
+            expect(button).to_have_attribute('aria-pressed',original)
+        assert not self.errors,self.errors
+    def menu(self,anchor):
+        trigger = self.find('.menu-toggle')
+        if self.phone:
+            expect(trigger).to_be_visible()
+            expect(trigger).to_have_attribute('aria-expanded','false')
+            self.activate(trigger)
+            expect(trigger).to_have_attribute('aria-expanded','true')
+        else: expect(trigger).to_be_hidden()
+        self.activate(f'#menu a[href="#{anchor}"]')
+        self.hash(anchor)
+        if self.phone: expect(trigger).to_have_attribute('aria-expanded','false')
+        self.home()
+        expect(self.find('#'+anchor)).to_be_in_viewport()
+    def overview(self):
+        self.activate('.intro-actions a[href="#proyectos"]')
+        self.hash('proyectos')
+        expect(self.find('#proyectos [data-stop]:visible')).to_have_count(3)
+        expect(self.find('#proyectos article.world-project')).to_have_count(3)
+        expect(self.find('#proyectos article.world-project:visible')).to_have_count(1)
+        expect(self.find('#proyectos article.world-project:visible')).to_have_attribute('data-case','dns')
+        expect(self.find('#proyectos article.project-small:visible')).to_have_count(4)
+        names = self.find('#proyectos article h3').all_text_contents()
+        assert len(set(names))==7 and all(names), names
+        for row in self.find('#proyectos .project-small').all():
+            links = row.locator('a').evaluate_all('els=>els.map(a=>a.href)')
+            assert links and all(s.startswith('https://') for s in links), links
+        self.fits()
+    def choose(self, name):
+        control=self.find(f'[data-stop="{cases.index(name)}"]')
+        self.activate(control)
+        expect(control).to_have_attribute('aria-pressed','true')
+        expect(self.find('[data-stop][aria-pressed=true]')).to_have_count(1)
+        visible=self.find('#proyectos article.world-project:visible')
+        expect(visible).to_have_count(1)
+        expect(visible).to_have_attribute('data-case',name)
+        link=visible.locator(f'a[href="#proyecto-{name}"]')
+        expect(link).to_be_visible()
+        self.fits()
+        self.activate(link)
+    def academic(self):
+        year_buttons=self.find('.year-picker button')
+        expect(year_buttons).to_have_count(4)
+        expect(self.find('.history-list > li')).to_have_count(6)
+        for label,count in [('2026',1),('2025',4),('2024',1),('Todos',6)]:
+            choice=year_buttons.filter(has_text=label)
+            self.activate(choice)
+            expect(choice).to_have_attribute('aria-pressed','true')
+            expect(self.find('.year-picker button[aria-pressed=true]')).to_have_count(1)
+            rows=self.find('.history-list > li:visible')
+            expect(rows).to_have_count(count)
+            for record in rows.all():
+                stamp=record.locator('time').get_attribute('datetime')
+                assert stamp and (label=='Todos' or stamp.startswith(label)),(label,stamp)
+                expect(record.locator('h4')).to_be_visible()
+            self.fits()
+    def case(self,name):
+        self.hash('proyecto-'+name)
+        expect(self.find('.home')).to_be_hidden()
+        expect(self.find('article[data-station]:visible')).to_have_count(1)
+        expect(self.find(f'#proyecto-{name} .case-nav')).to_be_visible()
+        self.fits()
+    def back(self,name):
+        self.activate(f'#proyecto-{name} .case-nav a[href="#proyectos"]')
+        self.hash('proyectos')
+        self.home()
+        expect(self.find('#proyectos')).to_be_in_viewport()
+    def typing(self):
+        line=self.find('#typing-line')
+        box=self.find('#typing-input')
+        target=line.text_content()
+        assert len(target)>6,target
+        self.activate('.typing-surface')
+        expect(box).to_be_focused()
+        self.p.keyboard.type(target[:3])
+        expect(line.locator('.ch-ok')).to_have_count(3)
+        expect(self.find('#mini-keyboard .active')).to_have_attribute('data-key',target[3])
+        expect(self.find('#finger-guide .active')).to_have_count(1)
+        self.p.keyboard.type('!')
+        expect(line.locator('.ch-err')).to_have_count(1)
+        expect(self.find('#typing-acc')).to_have_text('75%')
+        self.activate('#typing-reset')
+        expect(box).to_have_value('')
+        expect(self.find('#typing-acc')).to_have_text('100%')
+        self.p.keyboard.insert_text(target)
+        expect(self.find('#typing-finger')).to_have_text('Completado')
+        expect(line.locator('.ch-ok')).to_have_count(len(target))
+        self.activate('#typing-next')
+        expect(line).not_to_have_text(target)
+        expect(box).to_have_value('')
+    def tv(self):
+        img=self.find('#orsay-image')
+        seen=set()
+        for mode in ['series','idioma','catalogo']:
+            b=self.find(f'[data-orsay="{mode}"]')
+            self.activate(b)
+            expect(b).to_have_attribute('aria-pressed','true')
+            expect(self.find('[data-orsay][aria-pressed=true]')).to_have_count(1)
+            self.p.wait_for_function("""() => {
+                const img=document.getElementById('orsay-image')
+                return img.complete && img.naturalWidth>0
+            }""")
+            src=img.get_attribute('src')
+            assert mode in src and src not in seen and img.get_attribute('alt'), src
+            seen.add(src)
+    def projects(self):
+        for name in cases:
+            self.choose(name)
+            self.case(name)
+            if name=='teclea': self.typing()
+            if name=='orsay': self.tv()
+            self.back(name)
+        self.choose('dns')
+        self.case('dns')
+        for prev,nxt in zip(cases,cases[1:]+cases[:1]):
+            self.activate(f'#proyecto-{prev} .case-nav a[href="#proyecto-{nxt}"]')
+            self.case(nxt)
+        self.p.go_back()
+        self.case('orsay')
+        self.p.go_forward()
+        self.case('dns')
+        self.back('dns')
+        for name in cases:
+            self.p.goto(base+'#proyecto-'+name,wait_until='domcontentloaded')
+            self.p.reload(wait_until='domcontentloaded')
+            self.case(name)
+            self.back(name)
+    def detail(self,key):
+        info=self.find('.tool-detail')
+        expect(info).to_be_visible()
+        expect(info.locator('p')).to_have_text(re.compile(r'\S{2,}'))
+        expect(self.find(f'[data-tool="{key}"]')).to_have_attribute('aria-pressed','true')
+        expect(self.find('[data-tool][aria-pressed=true]')).to_have_count(1)
+        link=info.locator('a')
+        expect(link).to_be_visible()
+        href=link.get_attribute('href')
+        assert href and href.startswith(('#','https://','./')), (key,href)
+        if href.startswith('#'): expect(self.find(href)).to_have_count(1)
+        self.fits()
+        return info.locator('p').inner_text()
+    def tools(self):
+        self.activate('.wordmark')
+        self.p.wait_for_function('()=>location.hash==="#inicio"')
+        self.menu('herramientas')
+        all_tools=self.find('button[data-tool]')
+        expect(all_tools).to_have_count(37)
+        icons=self.find('button[data-tool] :is(img,svg)')
+        expect(icons).to_have_count(37)
+        texts=set()
+        for b in all_tools.all():
+            # Place the tool below the sticky bar before a real click or tap.
+            b.evaluate("""el=>el.scrollIntoView({block:'center',behavior:'instant'})""")
+            self.activate(b)
+            key=b.get_attribute('data-tool')
+            texts.add(self.detail(key))
+        assert len(texts)==37, ('Ejemplos distintos',len(texts))
+    def court(self):
+        c=self.find('#court-canvas')
+        c.scroll_into_view_if_needed()
+        expect(c).to_be_visible()
+        sample="""el=>{
+          const a=el.getContext('2d').getImageData(0,0,el.width,el.height).data
+          let v=0
+          for(let i=0;i<a.length;i+=4) v=(Math.imul(v,31)+a[i]+a[i+1]+a[i+2])>>>0
+          return v
+        }"""
+        initial=c.evaluate(sample)
+        assert initial!=0,'Canvas vacío'
+        c.press('ArrowRight')
+        changed=c.evaluate(sample)
+        assert changed!=initial,'El canvas no respondió al apuntar'
+        c.press('Enter')
+        expect(self.find('#court-score')).to_have_text(re.compile(r'\d+ pts'))
+        if opt.motion=='reduce':
+            assert c.evaluate(sample)!=changed, 'El canvas no respondió al lanzamiento'
+    def run(self):
+        self.visit()
+        step('Portada, modo noche y pausa')
+        self.overview()
+        step('7 proyectos con enlaces')
+        self.academic()
+        step('6 registros académicos y selección por año')
+        self.projects()
+        step('3 casos, teclado, controles de TV, hashes directos, atrás y adelante')
+        for s in sections: self.menu(s)
+        self.court()
+        self.activate('.nav-contact')
+        self.hash('contacto')
+        expect(self.find('#contacto')).to_be_in_viewport()
+        step('Menú, contacto y cancha')
+        self.tools()
+        step('37 herramientas con icono, ejemplo y enlace')
+        assert not self.errors,self.errors
+
+failed=False
+with sync_playwright() as w:
+    for browser in (['chromium','webkit'] if opt.browser=='both' else [opt.browser]):
+        phone=browser=='webkit'
+        config=w.devices['iPhone 13'].copy() if phone else {'viewport':{'width':1440,'height':900}}
+        if opt.width: config['viewport']={**config['viewport'],'width':opt.width}
+        executable=os.getenv('WEBKIT_PATH' if phone else 'CHROMIUM_PATH')
+        launch={'executable_path':executable} if executable else {}
+        print(browser,'iPhone 13' if phone else 'desktop',config['viewport'],base,flush=True)
+        if browser=='chromium':
+            launch['args']=['--enable-unsafe-swiftshader']
+        b=getattr(w,browser).launch(**launch)
+        page=b.new_page(**config,locale='es-CL',reduced_motion=opt.motion)
+        check=Portfolio(page,phone)
+        try:
+            check.run()
+            print('OK',browser,flush=True)
+        except Exception:
+            failed=True
+            print('Fallo',page.url,check.errors,flush=True)
+            traceback.print_exc()
+        finally:
+            b.close()
+raise SystemExit(int(failed))

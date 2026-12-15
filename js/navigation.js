@@ -75,32 +75,7 @@ function initTools() {
       }
     });
   }
-  for (const icon of document.querySelectorAll('[data-orbit]')) {
-    icon.addEventListener('click', () => select(icon.dataset.orbit));
-  }
   select('python');
-}
-
-function initFilters() {
-  const group = $('.filters');
-  if (!group) return;
-  const filters = group.querySelectorAll('[data-filter]');
-  const cards = document.querySelectorAll('[data-areas]');
-  const featured = $('.featured');
-  group.hidden = false;
-  for (const button of filters) {
-    button.addEventListener('click', () => {
-      const choice = button.dataset.filter;
-      let count = 0;
-      for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
-      for (const card of cards) {
-        card.hidden = choice !== 'todos' && !card.dataset.areas.split(' ').includes(choice);
-        if (!card.hidden) count++;
-      }
-      featured.dataset.count = featured.querySelectorAll('.project-card:not([hidden])').length;
-      $('#filter-status').textContent = count + ' proyectos visibles';
-    });
-  }
 }
 
 export function initNavigation() {
@@ -136,6 +111,7 @@ export function initNavigation() {
   function update() {
     const length = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty('--read', length > 0 ? Math.min(1, Math.max(0, scrollY / length)) : 0);
+    header.classList.toggle('solid', !!activeCase || scrollY > 24);
     const line = header.offsetHeight + 70;
     let current = activeCase ? sections[0][0] : null;
     if (!activeCase) {
@@ -156,6 +132,7 @@ export function initNavigation() {
     const switchView = activeCase !== next;
     activeCase = next;
     document.title = next ? $('h2', next).textContent + ' · Matías Vigneau' : title;
+    if (next) document.dispatchEvent(new CustomEvent('mv-case', {detail: next.dataset.station}));
     if (target?.id === 'comparar-dns') target.open = true;
     if (target && (switchView || target.id === 'comparar-dns')) {
       target.scrollIntoView({behavior:'instant', block:'start'});
@@ -164,7 +141,6 @@ export function initNavigation() {
     setMenu(false);
     update();
   }
-  initFilters();
   initTools();
   route();
   window.addEventListener('hashchange', route);
@@ -172,7 +148,7 @@ export function initNavigation() {
   window.addEventListener('resize', update);
   new ResizeObserver(update).observe(document.body);
   if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-    for (const box of document.querySelectorAll('.project-card,.project-small,.stack-group,.court-figure')) {
+    for (const box of document.querySelectorAll('.project-small,.stack-group,.court-figure')) {
       box.addEventListener('pointermove', event => {
         const bounds = box.getBoundingClientRect();
         box.style.setProperty('--mx', (event.clientX - bounds.left) + 'px');

@@ -6,7 +6,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE = re.compile(r"""((?:src=|href=|from\s+)['"])(\.{1,2}/[\w./-]+\.(?:js|css))(?:\?v=[\da-f]+)?(?=['"])""")
+REFERENCE = re.compile(r"""((?:src=|href=|from\s+|import\(\s*)['"])(\.{1,2}/[\w./-]+\.(?:js|css))(?:\?v=[\da-f]+)?(?=['"])""")
 changed = []
 
 
