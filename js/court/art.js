@@ -1,4 +1,4 @@
-import { BOARD, RIM, HALF, RADIUS, FLOOR, launch, project, hoop } from './physics.js?v=0bdf1561f6a8';
+import { BOARD, RIM, HALF, RADIUS, FLOOR, launch, project, hoop } from './physics.js?v=5857febb2e1b';
 
 const W = 480, H = 280, ink = '#140f2a', cream = '#fff3cc';
 const assets = ['santiago','noche','metro','piso','piso-noche','player'];
