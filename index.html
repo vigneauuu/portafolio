@@ -360,11 +360,11 @@
             <div class="court-modes" role="group" aria-label="Modo de juego">
               <button type="button" data-mode="free" aria-pressed="true">Libre</button>
               <button type="button" data-mode="time" aria-pressed="false">Contrarreloj</button>
-              <button type="button" data-mode="line" aria-pressed="false">Ruta L1</button>
+              <button type="button" data-mode="extreme" aria-pressed="false">Extremo</button>
             </div>
             <div class="court-screen">
               <canvas id="court-canvas" class="court-canvas" width="480" height="280" tabindex="0" role="application"
-                aria-label="Cancha de básquet. Usa las flechas izquierda y derecha para la fuerza, arriba y abajo para el ángulo. Enter o espacio para lanzar. En modo libre, A y D para moverte."
+                aria-label="Cancha de básquet. Desliza hacia arriba y a la derecha y suelta para tirar. Con teclado, prepara un tiro con las flechas y pulsa Enter; Escape cancela."
                 aria-describedby="court-rules"></canvas>
               <div class="court-hud">
                 <span id="court-score">0 pts</span>
@@ -377,17 +377,18 @@
                 <button type="button">Volver a jugar</button>
               </div>
             </div>
-            <div class="court-aim">
-              <label>Fuerza <span id="power-value">60%</span>
-                <input type="range" id="court-power" aria-label="Fuerza" min="0" max="100" value="60">
-              </label>
-              <label>Ángulo <span id="angle-value">52°</span>
-                <input type="range" id="court-angle" aria-label="Ángulo" min="28" max="72" value="52">
-              </label>
-              <button type="button" id="court-throw">Lanzar <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></button>
+            <div class="court-settings">
+              <label for="court-scene">Cancha</label>
+              <select id="court-scene" aria-label="Elegir cancha">
+                <option value="0">Santiago</option>
+                <option value="1">La laguna</option>
+                <option value="2">El estadio</option>
+                <option value="3">La playa</option>
+              </select>
+              <span>Cambia cada 3 aciertos</span>
             </div>
-            <p id="court-rules" aria-live="polite">Toca la cancha para moverte. Desde fuera del arco sumas 3 puntos.</p>
-            <p class="court-help">Arrastra para ajustar fuerza y ángulo. Suelta para tirar.<span> También puedes usar las flechas y Enter.</span></p>
+            <p id="court-rules" aria-live="polite">Desliza hacia arriba y a la derecha. Cada acierto cambia tu posición.</p>
+            <p class="court-help">Arrastra con un dedo hacia el aro y suelta. Vuelve al inicio del gesto para cancelar.<span> Con teclado: flechas y Enter; Escape cancela.</span></p>
             <span class="sr-only" id="court-timer" role="timer"></span>
             <span class="sr-only" id="court-note" aria-live="polite"></span>
           </div>
