@@ -1,16 +1,16 @@
-import { clamp, launch, hoop, step, stops, STEP } from './court/physics.js?v=4f95babf1c51';
+import { clamp, launch, hoop, step, stageFor, swipe, STEP } from './court/physics.js?v=4f95babf1c51';
 import { createCourtArt } from './court/art.js?v=24838c50ca53';
 import { courtSound } from './court/sound.js?v=c20c3c768295';
 
-const positions = [110,208,78,150,237,47,189,122];
+const scenes = ['Santiago','La laguna','El estadio','La playa'];
 const pointValue = x => x < 180 ? 3 : 2;
 const instructions = {
-  free:'Toca la cancha para moverte. Desde fuera del arco sumas 3 puntos.',
+  free:'Desliza hacia arriba y a la derecha. Cada acierto cambia tu posición.',
   time:'Tienes 45 segundos desde el primer tiro. Cada acierto te cambia de lugar.',
-  line:'Encesta en 5 estaciones. Al tercer fallo termina el viaje.'
+  extreme:'Tres vidas. Aro móvil: solo cuentan las canastas sin tocar aro ni tablero.'
 };
 const timeLabel = t => Math.ceil(t)===1 ? '1 segundo' : Math.ceil(t)+' segundos';
-const recordKey = mode => 'mv-cancha-v1-' + mode;
+const recordKey = mode => 'mv-cancha-v2-' + mode;
 function loadBest(mode) {
   try {return Number(localStorage.getItem(recordKey(mode))) || 0;} catch {return 0;}
 }
@@ -21,7 +21,7 @@ export function initCourtDemo() {
   const panel = figure.querySelector('.arcade'), modes = [...panel.querySelectorAll('[data-mode]')];
   const dialog = id('dialog'), expand = id('expand'), pause = id('pause');
   const result = id('result'), again = result.querySelector('button');
-  const power = id('power'), angle = id('angle'), shoot = id('throw');
+  const selector = id('scene');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const quiet = () => motion.matches || document.documentElement.classList.contains('paused');
   const sound = courtSound(id('audio'));
@@ -45,21 +45,9 @@ export function initCourtDemo() {
     paint(g);
     queue();
   }
-  function syncAim() {
-    power.value = g.power;
-    angle.value = g.angle;
-    for (const input of [power,angle]) {
-      const fraction = (input.valueAsNumber - Number(input.min)) / (Number(input.max) - Number(input.min));
-      input.style.setProperty('--fill',fraction*100+'%');
-    }
-    document.getElementById('power-value').textContent = g.power + '%';
-    document.getElementById('angle-value').textContent = g.angle + '°';
-    power.setAttribute('aria-valuetext',g.power+' por ciento');
-    angle.setAttribute('aria-valuetext',g.angle+' grados');
-  }
   function hud() {
     id('score').textContent = g.score+' pts';
-    const route = g.mode==='line';
+    const route = g.mode==='extreme';
     const streak = id('streak');
     streak.textContent = route ? '♥︎'.repeat(g.lives)+'♡'.repeat(3-g.lives) : 'Racha '+g.streak;
     streak.setAttribute('aria-label',route ? g.lives+(g.lives===1 ? ' vida' : ' vidas') : streak.textContent);
@@ -77,10 +65,11 @@ export function initCourtDemo() {
     pause.setAttribute('aria-pressed',String(g.paused));
     pause.title = g.paused ? 'Reanudar partida' : 'Pausar partida';
     pause.setAttribute('aria-label',pause.title);
-    shoot.disabled = angle.disabled = power.disabled = !!g.ball || g.paused || g.ended;
+    selector.disabled = !!g.ball || !!pointer;
+    selector.value=String(g.scene);
     result.hidden = !g.paused && !g.ended;
     if (!result.hidden) {
-      const title = g.paused ? 'Pausa' : g.mode==='time' ? '¡Tiempo!' : g.lives ? '¡Llegaste a Los Dominicos!' : 'Fin del viaje';
+      const title = g.paused ? 'Pausa' : g.mode==='time' ? '¡Tiempo!' : 'Sin vidas';
       result.querySelector('strong').textContent = title;
       result.querySelector('span').textContent = g.score+' pts · '+g.made+' de '+g.attempts+' tiros';
       again.textContent = g.paused ? 'Seguir jugando' : 'Volver a jugar';
@@ -89,29 +78,26 @@ export function initCourtDemo() {
   }
 
   function cancelAim() {
-    if (!pointer) return;
-    const {id:pid,startPower,startAngle} = pointer;
-    pointer = null;
-    if (canvas.hasPointerCapture(pid)) canvas.releasePointerCapture(pid);
-    g.aiming=false;
-    g.power=startPower;
-    g.angle=startAngle;
-    syncAim();
+    const pid=pointer?.id;
+    pointer=null;
+    if(pid!==undefined && canvas.hasPointerCapture(pid)) canvas.releasePointerCapture(pid);
+    if(!g)return;
+    g.aiming=false; g.power=null; g.angle=null;
+    selector.disabled=!!g.ball;
     refresh();
   }
   function reset(mode) {
     cancelAim();
     stop();
     g = {
-      mode,stage:mode==='line' ? stops[0] : {...stops[0],x:positions[0]},level:0,
-      power:mode==='line' ? 45 : 60,angle:52,aiming:false,ball:null,
+      mode,stage:stageFor(mode,0),scene:g?.scene??0,
+      power:null,angle:null,aiming:false,ball:null,
       score:0,streak:0,lives:3,made:0,attempts:0,best:loadBest(mode),
       hit:-10,feedback:'',clock:45,time:0,ambient:g?.ambient || 0,
       paused:false,ended:false,night:id('night').getAttribute('aria-pressed')==='true',quiet:quiet()
     };
     modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-    id('note').textContent=mode==='line' ? 'Primera estación, '+g.stage.name : '';
-    syncAim();
+    id('note').textContent='';
     hud();
     refresh();
   }
@@ -127,7 +113,6 @@ export function initCourtDemo() {
   function finish() {
     stop();
     g.ended = true;
-    if (g.mode==='line' && g.lives) sound('win');
     hud();
   }
   function flash(text, success) {
@@ -152,20 +137,16 @@ export function initCourtDemo() {
     hud();
   }
   function resolveShot() {
-    const made = g.ball.scored;
-    g.ball=null;
-    if (g.mode==='line') {
-      if (!g.lives || g.made===stops.length) return finish();
-      if (made) {
-        g.hit=-10;
-        g.stage=stops[++g.level];
-        id('note').textContent+=' Siguiente estación, '+g.stage.name;
+    const made=g.ball.scored;
+    g.ball=null; g.aiming=false; g.power=null; g.angle=null;
+    if(made){
+      g.stage=stageFor(g.mode,g.made);
+      if(g.made%3===0){
+        g.scene=(g.scene+1)%scenes.length;
+        id('note').textContent+=' · '+scenes[g.scene];
       }
     }
-    if (g.mode==='time') {
-      if (!g.clock) return finish();
-      if (made) g.stage.x=positions[g.made%positions.length];
-    }
+    if((g.mode==='extreme' && !g.lives)||(g.mode==='time' && !g.clock))return finish();
     hud();
   }
   function update() {
@@ -184,9 +165,9 @@ export function initCourtDemo() {
     if (event==='score') basket();
     if (event==='miss') {
       g.streak=0;
-      if(g.mode==='line') g.lives--;
-      const hint = g.ball.rim || g.ball.board ? '¡Casi!' :
-        g.ball.long ? '¡Se pasó!' : g.angle<40 ? 'Sube el ángulo' : 'Faltó fuerza';
+      if(g.mode==='extreme') g.lives--;
+      const hint = g.mode==='extreme' && (g.ball.rim || g.ball.board) ? '¡Solo limpio!' : g.ball.rim || g.ball.board ? '¡Casi!' :
+        g.ball.long ? '¡Se pasó!' : '¡Inténtalo otra vez!';
       flash(hint,false);
       hud();
     }
@@ -223,73 +204,57 @@ export function initCourtDemo() {
     return !g.ball && !g.paused && !g.ended;
   }
   function fire() {
-    if (!ready() || pointer) return;
-    g.releaseAt=g.time+(g.quiet ? 0 : .105);
+    if(!ready() || pointer || !g.aiming || g.power===null)return;
+    g.releaseAt=g.time+(g.quiet?0:.105);
     g.ball=launch(g.stage,g.power,g.angle);
-    g.attempts++;
-    g.feedback='';
-    g.aiming=false;
-    sound('throw');
-    hud();
+    g.attempts++; g.feedback=''; g.aiming=false;
+    g.power=null; g.angle=null;
+    sound('throw'); hud(); refresh();
+  }
+  function setAim(a) {
+    g.aiming=!!a; g.power=a?.power??null; g.angle=a?.angle??null;
+    if(a)g.feedback='';
     refresh();
   }
-  function move(x) {
-    if (!ready() || g.mode!=='free') return;
-    g.stage.x=clamp(Math.round(x),42,265);
-    flash('Tiro de '+pointValue(g.stage.x)+' pts',false);
-    refresh();
-  }
-  function aim(p,a) {
-    if (!ready()) return;
-    g.power=clamp(Math.round(p),0,100);
-    g.angle=clamp(Math.round(a),28,72);
-    g.feedback='';
-    syncAim();
-    refresh();
-  }
-
   canvas.addEventListener('pointerdown',e=>{
-    if (!e.isPrimary || e.button!==0 || !ready() || pointer) return;
+    if(!e.isPrimary || e.button!==0 || !ready() || pointer)return;
     canvas.focus({preventScroll:true});
-    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,startPower:g.power,startAngle:g.angle,box:canvas.getBoundingClientRect()};
+    pointer={id:e.pointerId,x:e.clientX,y:e.clientY,box:canvas.getBoundingClientRect()};
+    g.aiming=false; g.power=null; g.angle=null;
+    selector.disabled=true;
     canvas.setPointerCapture(e.pointerId);
   });
-  function drag(e) {
-    if (pointer?.id!==e.pointerId) return;
-    const {x,y,startPower,startAngle,box}=pointer;
-    const dx=e.clientX-x,dy=e.clientY-y;
-    if (Math.hypot(dx,dy)>6) g.aiming=true;
-    if (g.aiming) aim(startPower+dx*105/box.width,startAngle-dy*52/box.height);
+  function drag(e){
+    if(pointer?.id!==e.pointerId)return;
+    const {x,y,box}=pointer;
+    setAim(swipe((e.clientX-x)*480/box.width,(y-e.clientY)*280/box.height));
   }
   canvas.addEventListener('pointermove',drag);
   canvas.addEventListener('pointerup',e=>{
-    if (pointer?.id!==e.pointerId) return;
-    drag(e);
-    const {box}=pointer;
-    pointer=null;
-    if (g.aiming) fire();
-    else move((e.clientX-box.left)*480/box.width);
+    if(pointer?.id!==e.pointerId)return;
+    drag(e); pointer=null; selector.disabled=false;
+    if(g.aiming)fire(); else cancelAim();
   });
-  for (const event of ['pointercancel','lostpointercapture']) {
-    canvas.addEventListener(event,e=>{if (pointer?.id===e.pointerId) cancelAim();});
-  }
+  for(const event of ['pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
+    if(pointer?.id===e.pointerId)cancelAim();
+  });
+  // Accessible alternative: a fresh keyboard aim must be explicitly made for each shot.
   canvas.addEventListener('keydown',e=>{
-    if (e.altKey || e.metaKey || e.ctrlKey || pointer) return;
-    const keys = {
-      ArrowRight:()=>aim(g.power+1,g.angle), ArrowLeft:()=>aim(g.power-1,g.angle),
-      ArrowUp:()=>aim(g.power,g.angle+1), ArrowDown:()=>aim(g.power,g.angle-1),
-      a:()=>move(g.stage.x-12), d:()=>move(g.stage.x+12),
-      Enter:fire,' ':fire
-    };
-    if (!Object.hasOwn(keys,e.key)) return;
+    if(e.altKey||e.ctrlKey||e.metaKey||pointer||!ready())return;
+    if(e.key==='Escape'){cancelAim();return;}
+    if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return;
     e.preventDefault();
-    if (!e.repeat || keys[e.key]!==fire) keys[e.key]();
+    if(e.key==='Enter'||e.key===' '){if(!e.repeat)fire();return;}
+    const p=g.power??50,a=g.angle??52;
+    setAim({power:clamp(p+(e.key==='ArrowRight'?2:e.key==='ArrowLeft'?-2:0),0,100),
+      angle:clamp(a+(e.key==='ArrowUp'?2:e.key==='ArrowDown'?-2:0),25,78)});
   });
-  for (const slider of [power,angle]) {
-    slider.oninput=()=>aim(Number(power.value),Number(angle.value));
-    slider.onkeydown=e=>{if(e.key==='Enter') fire();};
-  }
-  shoot.onclick=fire;
+  selector.addEventListener('change',()=>{
+    if(!ready()||pointer){selector.value=String(g.scene);return;}
+    g.scene=Number(selector.value);
+    id('note').textContent=scenes[g.scene];
+    refresh();
+  });
   pause.onclick=()=>pauseGame(!g.paused);
   again.onclick=()=>{
     if(g.ended) reset(g.mode);
