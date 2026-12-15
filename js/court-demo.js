@@ -1,5 +1,5 @@
-import { clamp, launch, hoop, step, stageFor, swipe, STEP } from './court/physics.js?v=4f95babf1c51';
-import { createCourtArt } from './court/art.js?v=24838c50ca53';
+import { clamp, launch, hoop, step, stageFor, swipe, STEP } from './court/physics.js?v=0bdf1561f6a8';
+import { createCourtArt } from './court/art.js?v=d49cc90b3583';
 import { courtSound } from './court/sound.js?v=c20c3c768295';
 
 const scenes = ['Santiago','La laguna','El estadio','La playa'];
@@ -223,6 +223,7 @@ export function initCourtDemo() {
     g.aiming=false; g.power=null; g.angle=null;
     selector.disabled=true;
     canvas.setPointerCapture(e.pointerId);
+    refresh();
   });
   function drag(e){
     if(pointer?.id!==e.pointerId)return;
