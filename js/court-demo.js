@@ -1,4 +1,4 @@
-import { clamp, launch, hoop, step, stageFor, swipe, STEP } from './court/physics.js?v=0bdf1561f6a8';
+import { clamp, launch, hoop, step, stageFor, nextStage, swipe, STEP } from './court/physics.js?v=0bdf1561f6a8';
 import { createCourtArt } from './court/art.js?v=d49cc90b3583';
 import { courtSound } from './court/sound.js?v=c20c3c768295';
 
@@ -137,10 +137,10 @@ export function initCourtDemo() {
     hud();
   }
   function resolveShot() {
-    const made=g.ball.scored;
+    const made=g.ball.scored, aim=g.ball.aim;
     g.ball=null; g.aiming=false; g.power=null; g.angle=null;
     if(made){
-      g.stage=stageFor(g.mode,g.made);
+      g.stage=nextStage(g.mode,g.stage,aim);
       if(g.made%3===0){
         g.scene=(g.scene+1)%scenes.length;
         id('note').textContent+=' · '+scenes[g.scene];
@@ -207,6 +207,7 @@ export function initCourtDemo() {
     if(!ready() || pointer || !g.aiming || g.power===null)return;
     g.releaseAt=g.time+(g.quiet?0:.105);
     g.ball=launch(g.stage,g.power,g.angle);
+    g.ball.aim={power:g.power,angle:g.angle};
     g.attempts++; g.feedback=''; g.aiming=false;
     g.power=null; g.angle=null;
     sound('throw'); hud(); refresh();
@@ -251,7 +252,7 @@ export function initCourtDemo() {
       angle:clamp(a+(e.key==='ArrowUp'?2:e.key==='ArrowDown'?-2:0),25,78)});
   });
   selector.addEventListener('change',()=>{
-    if(!ready()||pointer){selector.value=String(g.scene);return;}
+    if(g.ball||pointer){selector.value=String(g.scene);return;}
     g.scene=Number(selector.value);
     id('note').textContent=scenes[g.scene];
     refresh();
