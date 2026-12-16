@@ -13,7 +13,6 @@ export function initShowcase({ profiles, screens }) {
   const hints = $('.model-hint');
   const scoreboard = [...profiles].sort((a,b)=>b.trust-a.trust);
   const positions = [0,0,0];
-  const years = $('.year-picker');
   const views = Object.values(screens);
   let active = -1, studio, keysTimer, ready = false;
   let inView = false;
@@ -132,14 +131,4 @@ export function initShowcase({ profiles, screens }) {
     }
   },{rootMargin:'320px'});
   load.observe(surface);
-
-  years.hidden=false;
-  for (const button of years.querySelectorAll('button')) {
-    button.addEventListener('click',()=>{
-      for (const option of years.children) option.setAttribute('aria-pressed',String(option===button));
-      for (const row of document.querySelectorAll('.history-list li')) {
-        row.hidden=button.textContent!=='Todos' && !$('time',row).dateTime.startsWith(button.textContent);
-      }
-    });
-  }
 }
