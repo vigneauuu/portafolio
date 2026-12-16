@@ -9,7 +9,7 @@ import {
   ORSAY_VIEWS
 } from './data.js?v=e17aa8c551b9';
 import { $, bindCopy } from './js/dom.js?v=eda65346e763';
-import { initCity } from './js/city.js?v=d6e92fd3c3af';
+import { initCity } from './js/city.js?v=a923e786f96c';
 import { initShowcase } from './js/showcase.js?v=dda9b1b3038f';
 import { initTypingDemo } from './js/typing-demo.js?v=0285ef3f0574';
 import { initDnsExplorer } from './js/dns-explorer.js?v=f5afb0e0257d';
