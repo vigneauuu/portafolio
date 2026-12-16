@@ -2,54 +2,25 @@ import { $ } from './dom.js?v=eda65346e763';
 
 const github = 'https://github.com/vigneauuu/';
 const projects = {
-  dns: ['Ver investigación', '#proyecto-dns'],
   teclea: ['Probar Teclea.io', '#proyecto-teclea'],
+  dns: ['Ver investigación', '#proyecto-dns'],
   tv: ['Ver MatiFlix', '#proyecto-orsay'],
-  store: ['Ver API de la tienda', github + 'Entrega3WEB'],
-  code: ['Ver ejercicios', github + 'ProgramacionUdp'],
-  queue: ['Ver laboratorio', github + 'RabbitMQ'],
-  ssh: ['Ver laboratorio', github + 'lab4-criptografia-ssh-aesgcm'],
-  http: ['Ver laboratorio HTTP', github + 'Lab2-Criptografia']
+  ssh: ['Ver laboratorio', github + 'lab4-criptografia-ssh-aesgcm']
 };
 
 const examples = {
-  htmlcss: ["La interfaz de Teclea y el portafolio usan HTML y CSS adaptable.","teclea"],
-  bootstrap: ["La tienda utiliza Bootstrap 5 para organizar formularios y catálogo.","store"],
-  fetch: ["El frontend consulta la API REST y transforma las respuestas JSON en elementos del DOM.","store"],
-  swagger: ["La API documenta rutas, operaciones y contratos en api.yaml y Swagger UI.","store"],
-  typescript: ["Teclea contiene el esquema de datos y la entrada Worker en TypeScript.","teclea"],
-  drizzle: ["Teclea define usuarios, sesiones, intentos y duelos con tablas y migraciones versionadas.","teclea"],
-  sqlite: ["La práctica guarda mediciones en SQLite; Teclea utiliza bases de datos compatibles con SQLite.","dns"],
-  handlb: ["En las entregas web iniciales utilicé plantillas Handlebars con Express.","code"],
-  workers: ["Teclea incluye una arquitectura de ejecución Worker y base D1 compatible.","teclea"],
-  turso: ["La versión pública de Teclea en Vercel utiliza almacenamiento persistente libSQL.","teclea"],
-  compose: ["El laboratorio AMQP orquesta broker, emisor y receptor en una red Docker.","queue"],
-  amqp: ["El laboratorio usa clientes Python Pika para publicar y consumir mensajes AMQP.","queue"],
-  jellyfin: ["Configuré un servidor de medios Linux para reproducir contenido en mi TV.","tv"],
-  dnstools: ["pdns-lab declara estas dependencias para las consultas DNS y HTTP.","dns"],
-  dohdot: ["Mi práctica compara transportes DNS y documenta validación DNSSEC.","dns"],
-  scapy: ["El laboratorio AMQP incluye un sniffer básico para observar tráfico en el entorno de pruebas.","queue"],
-  jwt: ["La API de tienda incluye bibliotecas de autenticación y gestión de credenciales.","store"],
-  ssh: ["Configuré un servidor SSH en Docker para analizar la negociación del protocolo.","ssh"],
-  crypto: ["El laboratorio de criptografía combina estas técnicas y comprueba autenticidad en Python.","ssh"],
-  burp: ["En el laboratorio académico analicé respuestas HTTP de autenticación en un entorno local.","http"],
-  latex: ["El informe de mi práctica y los laboratorios se documentaron con LaTeX.","dns"],
   javascript: ['Programé la guía de dedos y las lecciones interactivas de Teclea.io.', 'teclea'],
-  nodejs: ['Trabajé en el servidor de la tienda, desde las rutas hasta la autenticación.', 'store'],
-  express: ['Usé Express para conectar las rutas de la API con sus controladores.', 'store'],
   python: ['Desarrollé pdns-lab en Python para medir y comparar filtros parentales.', 'dns'],
-  postgresql: ['En la tienda usamos PostgreSQL para guardar los datos del catálogo.', 'store'],
-  cplusplus: ['Practiqué programación y estructuras de datos con C++ en la UDP.', 'code'],
-  java: ['Resolví ejercicios de programación en Java durante la carrera.', 'code'],
+  htmlcss: ['La interfaz de Teclea.io, Notas UDP y este portafolio usan HTML y CSS adaptable.', 'teclea'],
+  sqlite: ['La práctica guarda mediciones en SQLite; Teclea.io utiliza bases de datos compatibles con SQLite.', 'dns'],
   linux: ['Monté un servidor de medios en mi PC con Linux para ver películas en la tele.', 'tv'],
   bash: ['Uso Bash para automatizar tareas en mi servidor de casa.', 'tv'],
-  docker: ['Monté un servidor SSH en un contenedor para estudiar cómo se establece la conexión.', 'ssh'],
-  rabbitmq: ['Probamos el envío y la recepción de mensajes en una cola con RabbitMQ.', 'queue'],
+  jellyfin: ['Configuré un servidor de medios Linux para reproducir contenido en mi TV.', 'tv'],
   ffmpeg: ['Preparé los archivos de video y audio para reproducirlos directamente en mi TV.', 'tv'],
-  systemd: ['Configuré Jellyfin como servicio de usuario en Linux con systemd.', 'tv'],
+  dns: ['Comparé 20 perfiles DNS de nueve proveedores desde una red residencial chilena.', 'dns'],
   wireshark: ['Analicé la negociación de una conexión SSH en Wireshark.', 'ssh'],
   pytest: ['Escribí 36 pruebas unitarias para mi herramienta de medición de DNS.', 'dns'],
-  dns: ['Comparé 20 perfiles DNS de nueve proveedores desde una red residencial chilena.', 'dns']
+  docker: ['Monté un servidor SSH en un contenedor para estudiar cómo se establece la conexión.', 'ssh']
 };
 
 function initTools() {
@@ -75,7 +46,7 @@ function initTools() {
       }
     });
   }
-  select('python');
+  select('javascript');
 }
 
 export function initNavigation() {
