@@ -8,13 +8,13 @@ function loadBest(mode) {
   try {return Number(localStorage.getItem(recordKey(mode))) || 0;} catch {return 0;}
 }
 
-export function initCourtDemo() {
+export function initCourtDemo({ onClose } = {}) {
   const id = name => document.getElementById('court-'+name);
   const canvas = id('canvas'), figure = document.getElementById('cancha');
   const panel = figure.querySelector('.arcade');
   const modes = [...panel.querySelectorAll('[data-mode]')];
   const scenes = [...panel.querySelectorAll('[data-scene]')];
-  const dialog = id('dialog'), expand = id('expand'), pause = id('pause');
+  const dialog = id('dialog'), expand = id('expand'), pause = id('pause'), closeBtn = id('close');
   const result = id('result'), again = id('again'), tip = id('tip');
   const menus = {options:id('modes'),places:id('scenes'),result:pause};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -345,12 +345,32 @@ export function initCourtDemo() {
     stop();
     refresh();
   }
+  function closeCourt() {
+    if (dialog.open) dialog.close();
+    cancelAim();
+    stop();
+    visible = false;
+    if (g.mode === 'time' && g.attempts && !g.menu && !g.ended) menu('result');
+    if (onClose) onClose();
+  }
+  if (closeBtn) closeBtn.onclick = closeCourt;
+
   reset('free');
   new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
+    visible=!panel.hidden && entry.isIntersecting;
     visibility();
   }).observe(canvas);
   document.addEventListener('visibilitychange',visibility);
   document.addEventListener('mv-motion',syncMotion);
   motion.addEventListener('change',syncMotion);
+  canvas.focus({preventScroll:true});
+
+  return {
+    open() {
+      visible = true;
+      refresh();
+      canvas.focus({preventScroll:true});
+    },
+    close: closeCourt
+  };
 }

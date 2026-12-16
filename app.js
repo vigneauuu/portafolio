@@ -15,7 +15,6 @@ import { initTypingDemo } from './js/typing-demo.js?v=0285ef3f0574';
 import { initDnsExplorer } from './js/dns-explorer.js?v=f5afb0e0257d';
 import { initStudyResults } from './js/study-results.js?v=978fadf02b89';
 import { initOrsayViewer } from './js/orsay-viewer.js?v=9cb4b08da72a';
-import { initCourtDemo } from './js/court-demo.js?v=54dbc6b0c263';
 import { initNavigation } from "./js/navigation.js?v=9d0cf49c4e41";
 
 initStudyResults();
@@ -28,10 +27,51 @@ initTypingDemo({
   fingerSlots: FINGER_SLOTS
 });
 initOrsayViewer(ORSAY_VIEWS);
-initCourtDemo();
 initCity();
 initShowcase({ profiles: DNS_PROFILES, screens: ORSAY_VIEWS });
 initNavigation();
+
+const openCourtBtn = $('#open-court');
+if (openCourtBtn) {
+  let courtController = null;
+  let courtPromise = null;
+  openCourtBtn.addEventListener('click', async () => {
+    const teaser = $('#court-teaser');
+    const arcade = $('#court-arcade');
+    if (!arcade) return;
+    openCourtBtn.disabled = true;
+    try {
+      if (!courtController) {
+        courtPromise ??= import('./js/court-demo.js?v=8a4051ed4eb2');
+        const { initCourtDemo } = await courtPromise;
+        if (teaser) teaser.hidden = true;
+        arcade.hidden = false;
+        openCourtBtn.setAttribute('aria-expanded', 'true');
+        courtController = initCourtDemo({
+          onClose() {
+            arcade.hidden = true;
+            if (teaser) teaser.hidden = false;
+            openCourtBtn.setAttribute('aria-expanded', 'false');
+            openCourtBtn.focus({ preventScroll: true });
+          }
+        });
+      } else {
+        if (teaser) teaser.hidden = true;
+        arcade.hidden = false;
+        openCourtBtn.setAttribute('aria-expanded', 'true');
+        courtController.open();
+      }
+    } catch (err) {
+      courtPromise = null;
+      if (teaser) teaser.hidden = false;
+      arcade.hidden = true;
+      openCourtBtn.setAttribute('aria-expanded', 'false');
+      throw err;
+    } finally {
+      openCourtBtn.disabled = false;
+    }
+  });
+}
 
 bindCopy($('#copy-email'), $('#contact-email'), $('#copy-status'), 'Correo copiado', 'Correo seleccionado');
 bindCopy($('#copy-discord'), $('#discord-user'), $('#discord-status'), 'Usuario copiado', 'Usuario seleccionado');

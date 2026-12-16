@@ -34,9 +34,9 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=d46c4c4437b1">
-  <script type="module" src="./app.js?v=1fb005698cee"></script>
+  <script type="module" src="./app.js?v=c1b2ec98f776"></script>
   <link rel="stylesheet" href="./world.css?v=94b10cca23f1">
-  <link rel="stylesheet" href="./court.css?v=33eb447b811a">
+  <link rel="stylesheet" href="./court.css?v=20b9b3117066">
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -280,12 +280,20 @@
         </div>
         <figure id="cancha" class="court-figure" aria-labelledby="court-caption">
           <figcaption id="court-caption" class="sr-only">Tiros al aro</figcaption>
-          <div class="arcade">
+          <div class="court-teaser" id="court-teaser">
+            <div class="court-teaser-copy">
+              <span class="court-lead" aria-hidden="true"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#281630" d="M3 3h2v1h1v1h1v2h2V5h1V4h1V3h2v1h-1v1h-1v1h-1v1h5v1h-5v2h1v1h1v1h1v2h-2v-1h-1v-1H9v-2H8v5H7v-5H6v2H5v1H4v1H3v-2h1v-1h1v-1h1V8H1V7h5V6H5V5H4V4H3zM7 1h1v6H7z"/></svg>Tiros al aro</span>
+              <p>Cuatro canchas en pixel art: Libre, contrarreloj y extremo.</p>
+            </div>
+            <button type="button" id="open-court" class="court-launch" aria-expanded="false" aria-controls="court-arcade">Tirar al aro</button>
+          </div>
+          <div class="arcade" id="court-arcade" hidden>
             <div class="court-top">
               <span class="court-lead" aria-hidden="true"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#281630" d="M3 3h2v1h1v1h1v2h2V5h1V4h1V3h2v1h-1v1h-1v1h-1v1h5v1h-5v2h1v1h1v1h1v2h-2v-1h-1v-1H9v-2H8v5H7v-5H6v2H5v1H4v1H3v-2h1v-1h1v-1h1V8H1V7h5V6H5V5H4V4H3zM7 1h1v6H7z"/></svg>Tiros al aro</span>
               <button type="button" id="court-audio" aria-label="Sonido de la cancha" title="Sonido de la cancha" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
               <button type="button" id="court-pause" aria-label="Pausar partida" title="Pausar partida" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="off" d="M7 5h3v14H7zm7 0h3v14h-3z"/><path class="on" d="M7 4v16l12-8Z"/></svg></button>
               <button type="button" id="court-expand" aria-label="Ampliar cancha" title="Ampliar cancha" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
+              <button type="button" id="court-close" aria-label="Cerrar cancha" title="Cerrar cancha"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
             </div>
             <div class="court-screen">
               <canvas id="court-canvas" width="480" height="280" tabindex="0" role="application"
