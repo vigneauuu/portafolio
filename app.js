@@ -15,7 +15,7 @@ import { initTypingDemo } from './js/typing-demo.js?v=0285ef3f0574';
 import { initDnsExplorer } from './js/dns-explorer.js?v=f5afb0e0257d';
 import { initStudyResults } from './js/study-results.js?v=978fadf02b89';
 import { initOrsayViewer } from './js/orsay-viewer.js?v=9cb4b08da72a';
-import { initNavigation } from "./js/navigation.js?v=9d0cf49c4e41";
+import { initNavigation } from "./js/navigation.js?v=31f46910b3e2";
 
 initStudyResults();
 initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
