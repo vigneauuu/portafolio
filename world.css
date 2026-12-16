@@ -106,6 +106,8 @@ body { background:var(--obs); }
 .specialties { font:600 clamp(20px,1.82vw,27px)/1.22 var(--display);letter-spacing:-.04em;margin:31px 0 12px;display:flex;align-items:center;gap:.52em; }
 .specialties i {font:normal .63em var(--sans);color:var(--sunset);}
 .intro-text{font:400 clamp(16px,1.21vw,18px)/1.5 var(--sans);max-width:44ch;color:#ece1ed;text-wrap:pretty;text-shadow:0 1px 4px #110a27;}
+.intro-availability{margin:10px 0 0;font:500 14px/1.45 var(--sans);color:#ffd1b3;text-shadow:0 1px 4px #110a27;display:flex;align-items:center;gap:8px;max-width:44ch}
+.intro-availability::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sunset);flex:none}
 .intro-actions {display:flex;align-items:center;gap:14px;margin-top:26px}
 .action,.social { display:inline-flex;justify-content:center;align-items:center;height:48px;gap:19px;transition:transform .17s,color .17s,background .17s; }
 .action { padding:0 21px;color:#1f1429;background:#ff9e71;font:700 17px var(--display);letter-spacing:-.03em;
@@ -249,7 +251,8 @@ body { background:var(--obs); }
   .location svg{width:12px}
   .specialties {font-size:21px;margin:21px 0 10px;gap:.44em}
   .intro-text {font-size:16px;line-height:1.44;max-width:42ch;}
-  .intro-actions {margin-top:18px;gap:8px}
+  .intro-availability {margin-top:8px;font-size:14px}
+  .intro-actions {margin-top:16px;gap:8px}
   .intro-actions a {height:43px}
   .action {font-size:16px}
   .social .icon {width:23px;height:23px}
