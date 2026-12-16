@@ -60,7 +60,7 @@
 #court-best {color:#fff2d1}
 #court-status {position:absolute;left:50%;transform:translateX(-50%);color:#fff4e6;white-space:nowrap}
 #court-status.hot {color:#ff8975}
-#court-tip {pointer-events:none;gap:6px;position:absolute;bottom:2%;left:50%;transform:translateX(-50%);border-radius:3px;background:#0c0a20d9;font:500 clamp(11px,3.3cqw,16px)/1.15 var(--sans);white-space:nowrap;padding:.75cqw 2.4cqw}
+#court-tip {pointer-events:none;gap:6px;position:absolute;bottom:2%;left:50%;transform:translateX(-50%);border-radius:3px;background:#0c0a20e6;font:500 clamp(13px,3.3cqw,16px)/1.15 var(--sans);white-space:nowrap;padding:.75cqw 2.4cqw}
 #court-tip svg {color:var(--accent);stroke-width:2.75}
 .court-select {margin-top:5px;font:400 clamp(20px,5.6cqw,25px)/1 var(--pixel)}
 .court-select button {width:50%;gap:8px;min-height:44px}
@@ -74,7 +74,7 @@
 .court-layer button[aria-pressed=true] {color:var(--accent);border-color:currentColor}
 #court-options {grid-template-rows:repeat(3,25%)}
 #court-options button {justify-content:space-between;padding-inline:3cqw}
-#court-options small,.court-layer>span {font:400 clamp(11px,3.1cqw,16px)/1.25 var(--sans);color:#eee9f9}
+#court-options small,.court-layer>span {font:400 clamp(13px,3.1cqw,16px)/1.25 var(--sans);color:#eee9f9}
 #court-options small {text-align:right;max-width:55%}
 #court-options [data-mode=extreme] {color:#ff977b}
 #court-places {grid-template-columns:1fr 1fr;grid-template-rows:33% 33% auto;padding-inline:5cqw;gap:2cqw}
@@ -112,7 +112,7 @@ html:has(#court-dialog[open]) {overflow:hidden}
 }
 @container (max-width:325px) {
  .court-select svg:first-child {display:none}
- #court-options small {font-size:10px}
+ #court-options small {font-size:13px}
 }
 @media (orientation:landscape) and (max-height:570px) {
  #court-dialog {width:min(100vw,calc((100dvh - 18px)*1.714 + 168px));max-height:100dvh}
