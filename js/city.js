@@ -27,6 +27,19 @@ export function initCity() {
     star.style.animationDelay = (-Math.random() * 8) + 's';
     stars.append(star);
   }
+  let introTimeout;
+  const close = () => root.classList.remove('entering');
+  const finish = () => {
+    clearTimeout(introTimeout);
+    introTimeout = setTimeout(close, 2300);
+  };
+  finish();
+  const welcome = $('.welcome');
+  if (welcome) welcome.onclick = close;
+  window.addEventListener('keydown', event => {
+    if (['Escape', 'Tab', 'Enter'].includes(event.key)) close();
+  });
+  window.addEventListener('hashchange', close);
   night.addEventListener('click', () => {
     const enabled = hero.classList.toggle('night');
     night.setAttribute('aria-pressed', String(enabled));

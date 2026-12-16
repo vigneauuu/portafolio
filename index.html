@@ -19,6 +19,13 @@
   <meta name="twitter:image" content="https://vigneauuu.github.io/portafolio/vistas/portada.jpg">
   <link rel="preload" href="./assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/scene/santiago.png" as="image">
+  <script>
+    try {
+      if (!location.hash.startsWith('#proyecto-') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('entering');
+      }
+    } catch {}
+  </script>
   <link rel="canonical" href="https://vigneauuu.github.io/portafolio/">
   <title>Matías Vigneau · Portafolio</title>
   <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml">
@@ -26,8 +33,8 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=a7c135c03871">
-  <script type="module" src="./app.js?v=02e59f5641b6"></script>
-  <link rel="stylesheet" href="./world.css?v=758c41b095e7">
+  <script type="module" src="./app.js?v=ebc70f3307aa"></script>
+  <link rel="stylesheet" href="./world.css?v=a3522f6438c6">
   <link rel="stylesheet" href="./court.css?v=e54dcb7045f9">
 </head>
 <body>
@@ -54,6 +61,12 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <div id="inicio" aria-hidden="true"></div>
+  <div class="welcome" aria-hidden="true">
+    <div><svg viewBox="0 0 60 24" width="68" height="28" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="currentColor" d="M0 24V0h6v4h4v5h4V4h4V0h6v24h-6V12h-3v5H9v-5H6v12zM28 0h6v12h4v5h3v-5h4V0h6v14h-4v6h-4v4h-7v-4h-4v-6h-4z"/>
+            <path fill="#ff895e" d="M53 17h7v7h-7z"/>
+          </svg><div class="departure"><i></i></div></div>
+  </div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="wordmark" href="#inicio" aria-label="Matías Vigneau, inicio">

@@ -39,6 +39,21 @@ body { background:var(--obs); }
 .bars i:nth-child(4){height:11px;animation-delay:-.6s!important}
 .audio-switch[aria-pressed=true] .bars i{animation:equalize .46s steps(4) alternate infinite;}
 @keyframes equalize{to{transform:scaleY(.3)}}
+.welcome{display:none}
+.entering .welcome{
+  position:fixed;inset:0;display:grid;place-items:center;background:#100c24;z-index:65;
+  animation:depart .58s .83s cubic-bezier(.72,.01,.26,1) both;cursor:pointer;
+}
+.welcome svg{width:125px;height:auto;}
+.departure { margin-top:21px;background:#39324c;height:5px; }
+.departure i { display:block;width:100%;height:100%;background:var(--sunset);transform-origin:left;animation:load .8s steps(14) both; }
+@keyframes load{from{transform:scaleX(0)}}
+@keyframes depart{0%{clip-path:inset(0)}100%{clip-path:inset(50.2% 0);visibility:hidden}}
+.entering .landscape { animation:pull-back 1.65s .55s cubic-bezier(.2,.8,.25,1) both; }
+@keyframes pull-back{from{transform:scale(1.22);filter:brightness(.65)}}
+.entering .intro-copy>* { animation:reveal .52s 1.16s cubic-bezier(.2,.6,.2,1) both; }
+.entering .intro-copy h1{animation-delay:1.05s}
+.entering .intro-actions{animation-delay:1.26s}
 @keyframes reveal{from{transform:translateY(22px);opacity:0}}
 
 /* Santiago. The skyline, moving train and information occupy separate layers. */
@@ -253,7 +268,7 @@ body { background:var(--obs); }
   .world-no,.world-tech,.project-date{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
-  #pause{display:none}
+  .entering .welcome,#pause{display:none}
 }
 .city::before{content:"";position:absolute;inset:0;background:url(./assets/scene/noche.png) center / 100% 100%;opacity:0;transition:opacity .9s;}
 .night .city::before{opacity:1}
