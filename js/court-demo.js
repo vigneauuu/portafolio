@@ -1,6 +1,6 @@
 import { clamp, launch, hoop, stageFor, step, swipe, STEP } from './court/physics.js?v=9de52a4e60f3';
 import { createCourtArt } from './court/art.js?v=759a569a2288';
-import { courtSound } from './court/sound.js?v=c20c3c768295';
+import { courtSound } from './court/sound.js?v=6d5462213f2a';
 
 // Keep the records for gesture-based play separate from the older control scheme.
 const recordKey = mode => 'mv-cancha-v2-' + mode;
@@ -76,10 +76,16 @@ export function initCourtDemo({ onClose } = {}) {
       again.textContent=g.ended ? 'Volver a jugar' : 'Seguir';
       id('reset').hidden=g.ended;
     }
-    id('modes').querySelector('span').textContent=modes.find(b=>b.dataset.mode===g.mode).firstChild.textContent;
+    const modeLabel = modes.find(b=>b.dataset.mode===g.mode).firstChild.textContent;
+    const modesBtn = id('modes');
+    modesBtn.querySelector('span').textContent = modeLabel;
+    modesBtn.setAttribute('aria-label', 'Modo de juego: ' + modeLabel);
     for (const b of modes) b.setAttribute('aria-pressed',String(b.dataset.mode===g.mode));
     panel.dataset.place=g.place;
-    id('scenes').querySelector('span').textContent=scenes.find(b=>b.dataset.scene===g.place).textContent;
+    const sceneLabel = scenes.find(b=>b.dataset.scene===g.place).textContent;
+    const scenesBtn = id('scenes');
+    scenesBtn.querySelector('span').textContent = sceneLabel;
+    scenesBtn.setAttribute('aria-label', 'Cancha: ' + sceneLabel);
     for (const b of scenes) b.setAttribute('aria-pressed',String(b.dataset.scene===g.place));
   }
   function cancelAim() {

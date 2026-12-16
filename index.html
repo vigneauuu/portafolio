@@ -26,7 +26,7 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=a7c135c03871">
-  <script type="module" src="./app.js?v=6dd48e11e97f"></script>
+  <script type="module" src="./app.js?v=02e59f5641b6"></script>
   <link rel="stylesheet" href="./world.css?v=758c41b095e7">
   <link rel="stylesheet" href="./court.css?v=e54dcb7045f9">
 </head>
@@ -69,7 +69,7 @@
         <a href="#sobre-mi">Sobre mí</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="audio-switch" aria-pressed="false" aria-label="Música" title="Activar música" hidden>
+        <button type="button" class="audio-switch" aria-pressed="false" aria-label="Activar música" title="Activar música" hidden>
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span>Sonido</span>
         </button>
@@ -104,7 +104,7 @@
           </div>
         </div>
         <div class="scene-settings wrap" hidden>
-          <button type="button" id="night" title="Ver Santiago de noche" aria-label="Modo noche" aria-pressed="false">
+          <button type="button" id="night" title="Ver Santiago de noche" aria-label="Ver Santiago de noche" aria-pressed="false">
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
               <path class="moon" d="M6 1h5v2H8v2H6v6h2v2h2v1h5v-2h2v-2h2v5h-2v2h-3v2H6v-2H3v-2H1V6h2V3h3zM15 1h2v2h2v2h-2v2h-2V5h-2V3h2z"/>
               <path class="sun" d="M6 6h8v8H6zM9 0h2v4H9zM9 16h2v4H9zM0 9h4v2H0zM16 9h4v2h-4zM2 2h3v3H2zM15 15h3v3h-3zM2 15h3v3H2zM15 2h3v3h-3z"/>
@@ -275,7 +275,7 @@
           <div class="arcade" id="court-arcade" hidden>
             <div class="court-top">
               <span class="court-lead" aria-hidden="true"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#281630" d="M3 3h2v1h1v1h1v2h2V5h1V4h1V3h2v1h-1v1h-1v1h-1v1h5v1h-5v2h1v1h1v1h1v2h-2v-1h-1v-1H9v-2H8v5H7v-5H6v2H5v1H4v1H3v-2h1v-1h1v-1h1V8H1V7h5V6H5V5H4V4H3zM7 1h1v6H7z"/></svg>Tiros al aro</span>
-              <button type="button" id="court-audio" aria-label="Sonido de la cancha" title="Sonido de la cancha" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+              <button type="button" id="court-audio" aria-label="Activar sonido de la cancha" title="Activar sonido de la cancha" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
               <button type="button" id="court-pause" aria-label="Pausar partida" title="Pausar partida" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="off" d="M7 5h3v14H7zm7 0h3v14h-3z"/><path class="on" d="M7 4v16l12-8Z"/></svg></button>
               <button type="button" id="court-expand" aria-label="Ampliar cancha" title="Ampliar cancha" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
               <button type="button" id="court-close" aria-label="Cerrar cancha" title="Cerrar cancha"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -312,11 +312,11 @@
               </div>
             </div>
             <div class="court-select">
-              <button type="button" id="court-modes" aria-expanded="false" aria-controls="court-options">
+              <button type="button" id="court-modes" aria-label="Modo de juego: Libre" aria-expanded="false" aria-controls="court-options">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14l3 11-2 2-5-4H9l-5 4-2-2zM8 9v4m-2-2h4m5 1h.4m2-2h.4"/></svg>
                 <span>Libre</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
               </button>
-              <button type="button" id="court-scenes" aria-expanded="false" aria-controls="court-places">
+              <button type="button" id="court-scenes" aria-label="Cancha: Santiago" aria-expanded="false" aria-controls="court-places">
                 <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
                 <span>Santiago</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
               </button>

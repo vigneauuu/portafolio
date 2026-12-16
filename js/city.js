@@ -31,11 +31,13 @@ export function initCity() {
     const enabled = hero.classList.toggle('night');
     night.setAttribute('aria-pressed', String(enabled));
     night.title = enabled ? 'Volver al atardecer' : 'Ver Santiago de noche';
+    night.setAttribute('aria-label', night.title);
   });
   pause.addEventListener('click', () => {
     const stopped = root.classList.toggle('paused');
     pause.setAttribute('aria-pressed', String(stopped));
     pause.title = stopped ? 'Reanudar movimiento' : 'Pausar movimiento';
+    pause.setAttribute('aria-label', pause.title);
     document.dispatchEvent(new Event('mv-motion'));
   });
   hero.addEventListener('pointermove', event => {
@@ -104,6 +106,7 @@ function initMusic() {
     }
     enabled = !enabled;
     button.title = enabled ? 'Silenciar música' : 'Activar música';
+    button.setAttribute('aria-label', button.title);
     button.setAttribute('aria-pressed', String(enabled));
     sync();
   });

@@ -9,7 +9,7 @@ import {
   ORSAY_VIEWS
 } from './data.js?v=e17aa8c551b9';
 import { $, bindCopy } from './js/dom.js?v=eda65346e763';
-import { initCity } from './js/city.js?v=a923e786f96c';
+import { initCity } from './js/city.js?v=956a3ed424d6';
 import { initShowcase } from './js/showcase.js?v=dda9b1b3038f';
 import { initTypingDemo } from './js/typing-demo.js?v=0285ef3f0574';
 import { initDnsExplorer } from './js/dns-explorer.js?v=f5afb0e0257d';
@@ -42,7 +42,7 @@ if (openCourtBtn) {
     openCourtBtn.disabled = true;
     try {
       if (!courtController) {
-        courtPromise ??= import('./js/court-demo.js?v=8a4051ed4eb2');
+        courtPromise ??= import('./js/court-demo.js?v=d3fb21332438');
         const { initCourtDemo } = await courtPromise;
         if (teaser) teaser.hidden = true;
         arcade.hidden = false;
