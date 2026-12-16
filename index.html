@@ -34,8 +34,8 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=d46c4c4437b1">
-  <script type="module" src="./app.js?v=9bdcf39af540"></script>
-  <link rel="stylesheet" href="./world.css?v=991b2e2c7624">
+  <script type="module" src="./app.js?v=d156c3ca8965"></script>
+  <link rel="stylesheet" href="./world.css?v=9c23649d4a24">
   <link rel="stylesheet" href="./court.css?v=33eb447b811a">
 </head>
 <body>
@@ -149,18 +149,12 @@
         </header>
         <div class="world-scene">
           <div class="stage" hidden>
-            <div class="turn-guide" aria-hidden="true">
-              <svg width="23" height="15" viewBox="0 0 23 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12C-4 10 0 3 11.5 3S27 10 15 12m3-4-4 4 5 2"/></svg>
-              Arrastra para girar
-            </div>
             <div class="object-view">
               <img class="model-poster" width="1080" height="756" src="./assets/scene/teclea.webp" alt="">
               <canvas aria-label="Modelo 3D interactivo" width="720" height="504" id="model" role="img"></canvas>
             </div>
             <div class="object-controls">
-              <button class="turn-left" type="button" aria-label="Girar modelo a la izquierda"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
               <button class="act" type="button">Probar teclado</button>
-              <button class="turn-right" type="button" aria-label="Girar modelo a la derecha"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
             </div>
             <p class="model-hint mono" aria-live="polite"></p>
           </div>

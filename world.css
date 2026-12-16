@@ -172,10 +172,10 @@ body { background:var(--obs); }
 .webgl #model {opacity:1;cursor:grab;pointer-events:auto}
 .webgl #model:active{cursor:grabbing}
 .webgl .model-poster,.ready .plain-model { display:none; }
-.object-controls {display:flex;justify-content:center;align-items:center;gap:10px;margin-top:-9px;position:relative;}
+.object-controls {display:flex;justify-content:center;align-items:center;gap:10px;margin-top:0;position:relative;}
 .object-controls button {background:#241d39;box-shadow:0 3px #0a081c;padding:0 10px;}
-.object-controls .act {font:500 15px var(--display);padding:0 19px;}
-.model-hint {font-size:12px;color:#c8bad9;text-align:center;margin-top:15px;min-height:1.55em; }
+.object-controls .act {font:500 15px var(--display);padding:0 20px;}
+.model-hint {font-size:12px;color:#c8bad9;text-align:center;margin-top:10px;min-height:1.5em; }
 .world-label {padding-block:14px;}
 .world-no,.world-tech {font:400 13px/1.5 var(--mono);color:#ffaf89;}
 .world-label h3,.other-heading,.academic-history h3 {font:650 clamp(32px,3.5vw,50px)/1.05 var(--display);letter-spacing:-.05em;margin:14px 0 17px;}
@@ -262,20 +262,22 @@ body { background:var(--obs); }
   .train{left:30%;--duration:20s}
   .scene-settings {bottom:calc(var(--bed) + var(--car) + 9px);gap:5px}
   .scene-settings button{min-width:36px;min-height:36px}
-  .projects {padding-top:32px;}
-  .section-block h2,.contact-copy h2 {font-size:clamp(48px,13.5vw,65px)}
+  .projects {padding-top:24px;}
+  .section-block h2,.contact-copy h2 {font-size:clamp(44px,12.5vw,60px)}
   .platform{justify-content:space-between;width:100%;gap:9px}
-  .platform button {font-size:16px;padding-block:8px 12px}
+  .platform button {font-size:16px;padding-block:6px 10px}
   .platform button span {font-size:11px;margin-right:1px}
   .world-scene.ready {display:block}
-  .projects .block-head{margin-bottom:0}
-  .object-view {max-width:445px;margin:auto}
-  .object-controls {margin-top:0}
-  .model-hint {margin-top:10px}
-  .world-label {padding-top:27px;}
+  .projects .block-head{margin-bottom:0;gap:10px}
+  .object-view {max-width:300px;aspect-ratio:10/6.4;margin:auto}
+  .object-controls {margin-top:2px}
+  .object-controls button {min-height:38px}
+  .model-hint {margin-top:6px}
+  .world-label {padding-top:14px;}
   .world-no,.world-tech,.project-date{font-size:12px;}
-  .world-label h3{font-size:35px;margin-block:10px 13px}
-  .world-links{gap:6px 17px;margin-top:15px}
+  .world-label h3{font-size:32px;margin-block:6px 10px}
+  .world-label p{margin-bottom:10px}
+  .world-links{gap:6px 17px;margin-top:12px}
   .world-links a:first-child{font-size:16px}
   .other-heading{margin-top:42px}
   .history-list li{grid-template-columns:1fr;gap:7px}
@@ -305,14 +307,11 @@ body { background:var(--obs); }
 }
 
 .object-view{overflow:clip}
-.turn-guide {display:flex;align-items:center;justify-content:center;gap:7px;font:400 12px var(--mono);color:#c5b5d8}
-.turn-guide svg {color:var(--sunset)}
-.stage {padding-top:6px}
+.stage {padding-top:4px}
 .object-controls {margin-top:0}
 body:has(.intro-hero.night) .contact-section{background-image:linear-gradient(90deg,#100d23 10%,#100d23e0 33%,#23163754),url(./assets/scene/noche.png)}
 @media(max-width:700px){
- .turn-guide{margin-top:10px;font-size:11px}
- .stage{padding-top:7px}
+ .stage{padding-top:4px}
  .object-view{width:100%}
  .night .city{mask-image:linear-gradient(0deg,black 75%,transparent 99%);}
  .night .twilight{background:linear-gradient(0deg,transparent 32%,#13112a44 38%,transparent 50%);}

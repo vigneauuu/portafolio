@@ -88,8 +88,6 @@ export function initShowcase({ profiles, screens }) {
     });
   }
   $('.act',controls).onclick=interact;
-  $('.turn-left',controls).onclick=()=>turn(-1);
-  $('.turn-right',controls).onclick=()=>turn(1);
   canvas.addEventListener('modeltap',interact);
   document.addEventListener('keydown',e=>{
     if (!inView || !world.offsetWidth || active!==0 || e.ctrlKey || e.altKey || e.metaKey || !/^[a-zñ0-9]$/i.test(e.key) ||
