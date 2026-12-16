@@ -17,8 +17,8 @@ export function createStudio(canvas, gl, cases, screens) {
     stage.add(light);
   }
   const configs = [
-    {build:makeRouter,center:1.47,angle:-.45,tilt:.35,distance:10.65},
     {build:makeKeyboard,center:.15,angle:-.3,tilt:.94,distance:7.88},
+    {build:makeRouter,center:1.47,angle:-.45,tilt:.35,distance:10.65},
     {build:makeTV,center:1.04,angle:-.38,tilt:.26,distance:9.63}
   ];
   const cache = [];
@@ -45,7 +45,7 @@ export function createStudio(canvas, gl, cases, screens) {
     const {distance} = configs[index];
     // Pull back as the long edge of the keyboard or television turns upright.
     const wide = Math.abs(Math.sin(yaw));
-    const padding = index===1 ? .28*wide**4 : index===0 ? .1*wide**4 : .06*wide**4;
+    const padding = index===0 ? .28*wide**4 : index===1 ? .1*wide**4 : .06*wide**4;
     const tiltPadding = Math.max(0,Math.abs(pitch-configs[index].tilt)-.1) * .3;
     camera.position.set(0,0,distance*(1+padding+tiltPadding));
     rig.rotation.order='YXZ';
@@ -105,8 +105,8 @@ export function createStudio(canvas, gl, cases, screens) {
     request();
   }
   function change(value) {
-    if (index===0) object.userData.score(value);
-    if (index===1 && (quiet || !object.userData.press(value))) return;
+    if (index===0 && (quiet || !object.userData.press(value))) return;
+    if (index===1) object.userData.score(value);
     if (index===2) {
       object.userData.setScreen(textures[value]);
       pressed=quiet ? 0 : time+.23;

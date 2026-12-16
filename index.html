@@ -34,7 +34,7 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=d46c4c4437b1">
-  <script type="module" src="./app.js?v=a450ac38d4fb"></script>
+  <script type="module" src="./app.js?v=9bdcf39af540"></script>
   <link rel="stylesheet" href="./world.css?v=991b2e2c7624">
   <link rel="stylesheet" href="./court.css?v=33eb447b811a">
 </head>
@@ -142,8 +142,8 @@
         <header class="block-head">
           <h2 id="projects-title">Proyectos<span>.</span></h2>
           <div class="platform" role="group" aria-label="Elegir proyecto" hidden>
-            <button type="button" aria-pressed="true" data-stop="0"><span>01</span> DNS y VPN</button>
-            <button type="button" aria-pressed="false" data-stop="1"><span>02</span> Teclea.io</button>
+            <button type="button" aria-pressed="true" data-stop="0"><span>01</span> Teclea.io</button>
+            <button type="button" aria-pressed="false" data-stop="1"><span>02</span> DNS y VPN</button>
             <button type="button" aria-pressed="false" data-stop="2"><span>03</span> MatiFlix</button>
           </div>
         </header>
@@ -154,24 +154,24 @@
               Arrastra para girar
             </div>
             <div class="object-view">
-              <img class="model-poster" width="1080" height="756" src="./assets/scene/dns.webp" alt="">
+              <img class="model-poster" width="1080" height="756" src="./assets/scene/teclea.webp" alt="">
               <canvas aria-label="Modelo 3D interactivo" width="720" height="504" id="model" role="img"></canvas>
             </div>
             <div class="object-controls">
               <button class="turn-left" type="button" aria-label="Girar modelo a la izquierda"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
-              <button class="act" type="button">Cambiar filtro</button>
+              <button class="act" type="button">Probar teclado</button>
               <button class="turn-right" type="button" aria-label="Girar modelo a la derecha"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
             </div>
             <p class="model-hint mono" aria-live="polite"></p>
           </div>
           <div class="chapters">
-            <article class="world-project" data-case="dns">
-              <img class="plain-model" src="./assets/scene/dns.webp" alt="" width="1080" height="756" loading="lazy">
-              <div class="world-label"><span class="world-no">Investigación · Práctica I, UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span><h3>Filtros DNS y VPN</h3><p>¿El filtro bloqueó el sitio o la página estaba caída? Para distinguirlo, programé una herramienta en Python e hice 43.840 consultas DNS.</p><p class="world-proof">Con esos datos diseñé un índice de confiabilidad parental de cinco factores. DNS4EU Infantil lideró la comparación global de DNS con <strong>97,8 de 100 puntos.</strong></p><div class="world-tech">Python · SQLite · pytest · Wireshark</div><div class="world-links"><a href="#proyecto-dns">Explorar investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a><a href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
-            </article>
             <article class="world-project" data-case="teclea">
               <img class="plain-model" src="./assets/scene/teclea.webp" alt="" width="1080" height="756" loading="lazy">
               <div class="world-label"><span class="world-no">Aplicación web · Proyecto personal <time class="project-date" datetime="2026-11">nov. 2026</time></span><h3>Teclea.io</h3><p>Creé una escuela de mecanografía en español. Al escribir, dos manos en pantalla muestran qué dedo usar en tu teclado.</p><p class="world-proof">Organicé 18 clases en 7 unidades. También puedes medir tu velocidad y precisión o retar a alguien a un duelo en vivo.</p><div class="world-tech">JavaScript · Node.js · SVG</div><div class="world-links"><a href="#proyecto-teclea">Probar lección <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir aplicación <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
+            </article>
+            <article class="world-project" data-case="dns">
+              <img class="plain-model" src="./assets/scene/dns.webp" alt="" width="1080" height="756" loading="lazy">
+              <div class="world-label"><span class="world-no">Investigación · Práctica I, UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span><h3>Filtros DNS y VPN</h3><p>¿El filtro bloqueó el sitio o la página estaba caída? Para distinguirlo, programé una herramienta en Python e hice 43.840 consultas DNS.</p><p class="world-proof">Con esos datos diseñé un índice de confiabilidad parental de cinco factores. DNS4EU Infantil lideró la comparación global de DNS con <strong>97,8 de 100 puntos.</strong></p><div class="world-tech">Python · SQLite · pytest · Wireshark</div><div class="world-links"><a href="#proyecto-dns">Explorar investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a><a href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
             </article>
             <article class="world-project" data-case="orsay">
               <img class="plain-model" src="./assets/scene/orsay.webp" alt="" width="1080" height="756" loading="lazy">
@@ -408,7 +408,7 @@
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
           <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-teclea">Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a href="#proyecto-orsay">MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </div>
       </nav>
       <div class="wrap station-inner">
@@ -587,7 +587,7 @@
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
           <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-orsay">MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a href="#proyecto-dns">DNS y VPN <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </div>
       </nav>
       <div class="wrap station-inner">
@@ -674,7 +674,7 @@
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
           <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-dns">Investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a href="#proyecto-teclea">Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </div>
       </nav>
       <div class="wrap station-inner">
