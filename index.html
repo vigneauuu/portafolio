@@ -50,9 +50,9 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=d46c4c4437b1">
-  <link rel="stylesheet" href="./world.css?v=6fff971c2705">
+  <link rel="stylesheet" href="./world.css?v=5be352bcfa75">
   <link rel="stylesheet" href="./court.css?v=33eb447b811a">
-  <script type="module" src="./js/intro.js?v=5d89e2e318f4"></script>
+  <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
   <script type="module" src="./app.js?v=b31faa98bc3d"></script>
 </head>
 <body>
@@ -80,10 +80,7 @@
 
   <div id="inicio" aria-hidden="true"></div>
   <div class="welcome" aria-hidden="true">
-    <svg viewBox="0 0 60 24" width="68" height="28" aria-hidden="true" shape-rendering="crispEdges">
-      <path fill="currentColor" d="M0 24V0h6v4h4v5h4V4h4V0h6v24h-6V12h-3v5H9v-5H6v12zM28 0h6v12h4v5h3v-5h4V0h6v14h-4v6h-4v4h-7v-4h-4v-6h-4z"/>
-      <path fill="#ff895e" d="M53 17h7v7h-7z"/>
-    </svg>
+    <div class="monogram"><span>M</span><span>V</span><span>.</span></div>
   </div>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -123,7 +120,7 @@
         <div class="wrap intro-grid">
           <div class="intro-copy">
             <p class="location"><svg viewBox="0 0 15 18" width="15" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h7v2h2v2h2v6h-2v2h-2v2H9v3H6v-3H4v-2H2v-2H0V4h2V2h2zm1 4v5h5V4z"/></svg>Santiago, Chile <time id="local-time"></time></p>
-            <h1 id="hero-name">Matías<br>Vigneau<span>.</span></h1>
+            <h1 id="hero-name" aria-label="Matías Vigneau"><span class="initial">M</span><span class="name-end">atías</span><br><span class="initial surname">V</span><span class="name-end">igneau</span><span class="initial period">.</span></h1>
             <p class="specialties">Software <i>✦</i> Redes <i>✦</i> Sistemas</p>
             <p class="intro-text">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la UDP. Investigo redes, desarrollo aplicaciones y le doy otra vida a equipos antiguos.</p>
             <div class="intro-actions">

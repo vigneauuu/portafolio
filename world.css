@@ -49,27 +49,83 @@ body { background:var(--obs); }
 .bars i:nth-child(4){height:11px;animation-delay:-.6s!important}
 .audio-switch[aria-pressed=true] .bars i{animation:equalize .46s steps(4) alternate infinite;}
 @keyframes equalize{to{transform:scaleY(.3)}}
-/* A static MV is visible from first paint, even while the module loads. */
+/* The opening mark gives the title its starting coordinates, even before JS loads. */
 .welcome{display:none}
 .entering .welcome{
-  position:fixed;inset:0;z-index:65;display:grid;place-items:center;cursor:pointer;
-  background:linear-gradient(#0c0a20,#211538 65%,#48204a 88%,#110f28);
-  animation:intro-end .28s 1.78s both;
+  position:fixed;inset:0;z-index:65;cursor:pointer;display:grid;place-items:center;
+  animation:intro-end .28s 1.82s both;
 }
-.welcome svg{
-  width:min(63vw,72vh,456px);height:auto;color:#fff1d9;transform:translateY(-5vh);
-  filter:drop-shadow(0 min(1vw,8px) #a95162) drop-shadow(0 min(1vw,8px) #421e42);
+.monogram{
+  display:flex;position:relative;top:-7%;color:#fff1d9;
+  font:400 min(52vw,51vh,360px)/.735 var(--pixel);letter-spacing:-.004em;
+  text-shadow:0 .034em #a95162,0 .065em #421e42,.028em .065em #421e42;
 }
-.welcome canvas{position:absolute;width:100%;height:100%;image-rendering:pixelated;transform:translateZ(0);}
-.entering .welcome.playing{background:none}
-.welcome.playing svg{display:none}
+.monogram span:last-child{color:var(--sunset)}
+.welcome.playing .monogram{visibility:hidden}
 @keyframes intro-end{to{opacity:0;visibility:hidden}}
-/* Avoid animating two skies at once while the pixels uncover the city. */
+
+/* Keep the same skyline underneath the name throughout the shot. */
+.entering .landscape::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 46%,#54224c4d,transparent 58%),
+    linear-gradient(#0c0a20 0%,#16102dfc 36%,#1e1236e8 59%,#170f32a8 88%,#0c0b1c);
+  animation:daybreak 1.04s .52s ease-in-out both;
+}
+.entering .intro-hero:not(.night) .city::before{
+  mask-image:linear-gradient(transparent 36%,black 50%);
+  animation:daybreak 1.18s .49s ease-in-out both;
+}
+@keyframes daybreak{from{opacity:1}to{opacity:0}}
 .entering .stars i,.entering .meteor{animation:none}
-.entering .intro-copy>* { animation:reveal .42s 1.51s cubic-bezier(.2,.6,.2,1) both; }
-.entering .intro-copy h1{animation-delay:1.4s}
-.entering .intro-actions{animation-delay:1.61s}
-@keyframes reveal{from{transform:translateY(18px);opacity:0}}
+.entering .stars::before{
+  content:"";position:absolute;top:26%;width:2px;height:2px;animation:daybreak .82s .56s both;
+  box-shadow:12vw 2vh #ffcca8,32vw 4vh #f58c8980,71vw 1vh #c8adee75,84vw 5vh #ffe6c6,
+    6vw 15vh #eddcff70,18vw 29vh #ffd3978a,96vw 18vh #fff4d9,74vw 33vh #ff97685e,
+    48vw 30vh #ffd39799,55vw 6vh #fdecd080,89vw 25vh #ffbd9470,28vw 35vh #eebaff78;
+}
+.entering .viaduct{animation:appear .52s .89s both}
+.entering .site-header,.entering .scene-settings,.entering .home>:not(.intro-hero){animation:appear .52s 1.45s both}
+@keyframes appear{from{opacity:0}}
+.entering .intro-copy>:not(h1){animation:reveal .43s 1.43s cubic-bezier(.2,.6,.2,1) both}
+.entering .intro-copy .location{animation-delay:1.2s}
+.entering .intro-copy .intro-text{animation-delay:1.5s}
+.entering .intro-copy .intro-actions{animation-delay:1.59s}
+@keyframes reveal{from{transform:translateY(15px);opacity:0}}
+
+#hero-name span{display:inline-block}
+#hero-name{white-space:nowrap}
+.entering #hero-name{animation:appear .3s 1.77s both}
+.entering .playing~main #hero-name{animation:none}
+.entering .initial{
+  transform-origin:center;animation:assemble 1.2s linear both;
+  --lift:-.42em;
+}
+.entering .initial.surname,.entering .initial.period{--lift:.68em;animation-delay:.06s}
+@keyframes assemble{
+  0%,33%{transform:translate(var(--x),var(--y)) scale(var(--zoom));animation-timing-function:cubic-bezier(.36,0,.68,.34)}
+  58%{transform:translate(calc(var(--x)*.67),calc(var(--y)*.58 + var(--lift))) scale(calc(.5 + var(--zoom)*.5));animation-timing-function:cubic-bezier(.22,.46,.22,1)}
+  100%{transform:none}
+}
+.entering .initial.period{
+  position:relative;
+  animation:assemble 1.2s .06s linear both,write .46s 1.15s cubic-bezier(.38,0,.2,1) both;
+}
+@keyframes write{from{translate:calc(-1 * var(--run)) 0}to{translate:0 0}}
+.entering .name-end{animation:unfold .46s 1.065s cubic-bezier(.38,0,.2,1) both}
+.entering .surname+.name-end{animation-delay:1.15s}
+@keyframes unfold{
+  from{clip-path:inset(-.2em 100% -.2em 0)}
+  to{clip-path:inset(-.2em -.045em -.2em 0)}
+}
+.entering .period::after{
+  content:"";position:absolute;width:.37em;height:.37em;bottom:-.02em;left:50%;
+  background:#fff2be;clip-path:polygon(45% 0,55% 0,60% 40%,100% 45%,100% 55%,60% 60%,55% 100%,45% 100%,40% 60%,0 55%,0 45%,40% 40%);
+  animation:glint .35s 1.51s both;
+}
+@keyframes glint{
+  0%,100%{transform:translateX(-50%) scale(0);opacity:0}
+  38%{transform:translateX(-50%) scale(1);opacity:1}
+}
 
 /* Santiago. The skyline, moving train and information occupy separate layers. */
 .intro-hero {
@@ -107,7 +163,7 @@ body { background:var(--obs); }
   font:400 clamp(112px,min(12vw,18svh),176px)/.735 var(--pixel);letter-spacing:-.004em;
   margin:24px 0 0 -.018em;color:#fff1d9;text-shadow:0 .034em 0 #a95162,0 .065em #421e42, .028em .065em #421e42;
 }
-.intro-copy h1 span,.section-block h2 span,.history-list time,.academic-history h3 span { color:var(--sunset); }
+.intro-copy h1 .period,.section-block h2 span,.history-list time,.academic-history h3 span { color:var(--sunset); }
 .specialties { font:600 clamp(20px,1.82vw,27px)/1.22 var(--display);letter-spacing:-.04em;margin:31px 0 12px;display:flex;align-items:center;gap:.52em; }
 .specialties i {font:normal .63em var(--sans);color:var(--sunset);}
 .intro-text{font:400 clamp(16px,1.21vw,18px)/1.5 var(--sans);max-width:44ch;color:#ece1ed;text-wrap:pretty;text-shadow:0 1px 4px #110a27;}

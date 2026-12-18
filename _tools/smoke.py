@@ -57,12 +57,12 @@ class Portfolio:
             expect(self.find('#replay')).to_be_hidden()
         else:
             self.activate('#replay')
-            expect(self.find('.welcome canvas')).to_be_visible()
+            expect(self.find('.welcome.playing')).to_be_visible()
             if self.phone:
                 self.p.touchscreen.tap(120, 200)
             else:
                 self.p.keyboard.press('Enter')
-            expect(self.find('.welcome canvas')).to_have_count(0)
+            expect(self.find('.welcome.playing')).to_have_count(0)
             expect(self.find('.welcome')).to_be_hidden()
         expect(self.find('.train')).to_have_attribute('href','#experiencia')
         for selector in ('#night','#pause'):
@@ -206,11 +206,11 @@ class Portfolio:
     def reload_home(self):
         # Record even an intro that finishes before slow assets have loaded.
         self.p.add_init_script('''new MutationObserver((_, observer) => {
-          if (document.querySelector('.welcome.playing canvas')) {
+          if (document.querySelector('.welcome.playing')) {
             window.sawIntro = true;
             observer.disconnect();
           }
-        }).observe(document, {childList: true, subtree: true});''')
+        }).observe(document, {attributes: true, attributeFilter: ['class'], subtree: true});''')
         self.choose('dns')
         self.case('dns')
         for attempt in range(2):
