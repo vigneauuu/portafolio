@@ -14,7 +14,7 @@ Al entrar, una estrella toca el punto de mi logo y el MV se desarma en píxeles 
 - [Teclea.io](https://vigneauuu.github.io/portafolio/#proyecto-teclea). Escribe con el teclado físico o pulsa «Probar teclado». En la lección puedes seguir la guía de dedos.
 - [MatiFlix](https://vigneauuu.github.io/portafolio/#proyecto-orsay). Cambia de pantalla en la TV para ver el catálogo, las series y los controles de audio y subtítulos.
 
-Los objetos se pueden girar con el mouse, el dedo o las flechas del visor. Mientras el visor está en pantalla, se actualiza al ritmo del navegador. Sin WebGL 2, se muestran vistas calculadas previamente a partir de los mismos modelos. La entrada se reproduce una vez por sesión, respeta la preferencia de movimiento reducido y se omite al llegar por un enlace directo.
+Los objetos se pueden girar con el mouse, el dedo o las flechas del visor. Mientras el visor está en pantalla, se actualiza al ritmo del navegador. Sin WebGL 2, se muestran vistas calculadas previamente a partir de los mismos modelos. Al recargar desde cualquier sección, vuelves al inicio y se repite la intro. Si abres un enlace directo a una sección o usas movimiento reducido, la intro se omite.
 
 El portafolio también incluye Notas UDP, la tienda, los laboratorios de criptografía y mensajería, un archivo académico que se puede consultar por año y 37 herramientas vinculadas a ejemplos de uso. Se indica el alcance de cada proyecto y mi participación en los trabajos en equipo.
 

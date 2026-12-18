@@ -201,9 +201,28 @@ class Portfolio:
         self.back('dns')
         for name in cases:
             self.p.goto(base+'#proyecto-'+name,wait_until='domcontentloaded')
-            self.p.reload(wait_until='domcontentloaded')
             self.case(name)
             self.back(name)
+    def reload_home(self):
+        # Record even an intro that finishes before slow assets have loaded.
+        self.p.add_init_script('''new MutationObserver((_, observer) => {
+          if (document.querySelector('.welcome.playing canvas')) {
+            window.sawIntro = true;
+            observer.disconnect();
+          }
+        }).observe(document, {childList: true, subtree: true});''')
+        self.choose('dns')
+        self.case('dns')
+        for attempt in range(2):
+            if attempt:
+                self.p.evaluate("window.scrollTo({top: document.body.scrollHeight, behavior: 'instant'})")
+                assert self.p.evaluate('scrollY > 0 && !location.hash')
+            self.p.reload(wait_until='load')
+            expect(self.find('.welcome')).to_be_hidden()
+            self.home()
+            assert self.p.url == base, self.p.url
+            self.p.wait_for_function('scrollY === 0')
+            assert self.p.evaluate('!!window.sawIntro') == (opt.motion != 'reduce')
     def detail(self,key):
         info=self.find('.tool-detail')
         expect(info).to_be_visible()
@@ -289,6 +308,8 @@ class Portfolio:
         step('6 registros académicos y selección por año')
         self.projects()
         step('3 casos, teclado, controles de TV, hashes directos, atrás y adelante')
+        self.reload_home()
+        step('Recarga desde una ficha y desde el pie de la portada')
         for s in sections: self.menu(s)
         self.court()
         self.activate('.nav-contact')

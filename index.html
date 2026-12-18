@@ -20,12 +20,28 @@
   <link rel="preload" href="./assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/scene/santiago.png" as="image">
   <script>
-    try {
-      if (!location.hash && !sessionStorage.getItem('mv-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('entering');
-        sessionStorage.setItem('mv-intro','1');
-      }
-    } catch {}
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type
+      ?? ['navigate', 'reload', 'back_forward'][performance.navigation?.type];
+    if (navigationType === 'reload') {
+      // Clear the previous section before the browser resolves :target or restores scroll.
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      const restoration = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+      const showTop = () => {
+        if (!location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+      };
+      requestAnimationFrame(showTop);
+      // Chromium may reapply the old position after pageshow, even with a warm cache.
+      window.addEventListener('pageshow', () => {
+        requestAnimationFrame(() => {
+          showTop();
+          history.scrollRestoration = restoration;
+        });
+      }, {once: true});
+    }
+    if (!location.hash && navigationType !== 'back_forward' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('entering');
+    }
   </script>
   <link rel="canonical" href="https://vigneauuu.github.io/portafolio/">
   <title>Matías Vigneau · Portafolio</title>
