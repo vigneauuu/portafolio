@@ -198,6 +198,11 @@ function play() {
   window.addEventListener('touchmove', closeIntro, { passive: true });
   // Use the CSS clock so slow module loads never prolong the intro.
   const clock = welcome.getAnimations?.()[0];
+  // WebKit can run modules before applying the last pending stylesheet.
+  if (!clock && welcome.getAnimations && document.readyState !== 'complete') {
+    frame = requestAnimationFrame(play);
+    return;
+  }
   if (!clock || clock.playState === 'finished') return closeIntro();
   const fadeAt = clock.effect.getTiming().delay;
   const ctx = surface(1, 1);
