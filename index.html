@@ -21,8 +21,9 @@
   <link rel="preload" href="./assets/scene/santiago.png" as="image">
   <script>
     try {
-      if (!location.hash.startsWith('#proyecto-') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!location.hash && !sessionStorage.getItem('mv-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('entering');
+        sessionStorage.setItem('mv-intro','1');
       }
     } catch {}
   </script>
@@ -32,10 +33,10 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=a7c135c03871">
-  <script type="module" src="./app.js?v=e0861f1b040c"></script>
-  <link rel="stylesheet" href="./world.css?v=a3522f6438c6">
-  <link rel="stylesheet" href="./court.css?v=e54dcb7045f9">
+  <link rel="stylesheet" href="./styles.css?v=d46c4c4437b1">
+  <script type="module" src="./app.js?v=a450ac38d4fb"></script>
+  <link rel="stylesheet" href="./world.css?v=1566a7e5e0ce">
+  <link rel="stylesheet" href="./court.css?v=33eb447b811a">
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -82,7 +83,7 @@
         <a href="#sobre-mi">Sobre mí</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="audio-switch" aria-pressed="false" aria-label="Activar música" title="Activar música" hidden>
+        <button type="button" class="audio-switch" aria-pressed="false" aria-label="Música" title="Activar música" hidden>
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <span>Sonido</span>
         </button>
@@ -108,7 +109,6 @@
             <h1 id="hero-name">Matías<br>Vigneau<span>.</span></h1>
             <p class="specialties">Software <i>✦</i> Redes <i>✦</i> Sistemas</p>
             <p class="intro-text">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la UDP. Investigo redes, desarrollo aplicaciones y le doy otra vida a equipos antiguos.</p>
-            <p class="intro-availability">Abierto a práctica profesional y oportunidades de trabajo</p>
             <div class="intro-actions">
               <a href="#proyectos" class="action">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
               <a href="https://github.com/vigneauuu" class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Matías Vigneau"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
@@ -117,7 +117,7 @@
           </div>
         </div>
         <div class="scene-settings wrap" hidden>
-          <button type="button" id="night" title="Ver Santiago de noche" aria-label="Ver Santiago de noche" aria-pressed="false">
+          <button type="button" id="night" title="Ver Santiago de noche" aria-label="Modo noche" aria-pressed="false">
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
               <path class="moon" d="M6 1h5v2H8v2H6v6h2v2h2v1h5v-2h2v-2h2v5h-2v2h-3v2H6v-2H3v-2H1V6h2V3h3zM15 1h2v2h2v2h-2v2h-2V5h-2V3h2z"/>
               <path class="sun" d="M6 6h8v8H6zM9 0h2v4H9zM9 16h2v4H9zM0 9h4v2H0zM16 9h4v2h-4zM2 2h3v3H2zM15 15h3v3h-3zM2 15h3v3H2zM15 2h3v3h-3z"/>
@@ -126,6 +126,7 @@
           <button type="button" id="pause" title="Pausar movimiento" aria-label="Pausar movimiento" aria-pressed="false">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="pause" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="play" d="M4 1h3v2h3v2h3v2h3v4h-3v2h-3v2H7v2H4z"/></svg>
           </button>
+          <button id="replay" type="button" aria-label="Repetir introducción" title="Repetir introducción"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
         </div>
         <div class="viaduct">
           <div class="tracks"></div>
@@ -140,30 +141,36 @@
         <header class="block-head">
           <h2 id="projects-title">Proyectos<span>.</span></h2>
           <div class="platform" role="group" aria-label="Elegir proyecto" hidden>
-            <button type="button" aria-pressed="true" data-stop="0"><span>01</span> Teclea.io</button>
-            <button type="button" aria-pressed="false" data-stop="1"><span>02</span> DNS y VPN</button>
+            <button type="button" aria-pressed="true" data-stop="0"><span>01</span> DNS y VPN</button>
+            <button type="button" aria-pressed="false" data-stop="1"><span>02</span> Teclea.io</button>
             <button type="button" aria-pressed="false" data-stop="2"><span>03</span> MatiFlix</button>
           </div>
         </header>
         <div class="world-scene">
           <div class="stage" hidden>
+            <div class="turn-guide" aria-hidden="true">
+              <svg width="23" height="15" viewBox="0 0 23 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12C-4 10 0 3 11.5 3S27 10 15 12m3-4-4 4 5 2"/></svg>
+              Arrastra para girar
+            </div>
             <div class="object-view">
-              <img class="model-poster" width="1080" height="756" src="./assets/scene/teclea.webp" alt="">
+              <img class="model-poster" width="1080" height="756" src="./assets/scene/dns.webp" alt="">
               <canvas aria-label="Modelo 3D interactivo" width="720" height="504" id="model" role="img"></canvas>
             </div>
             <div class="object-controls">
-              <button class="act" type="button">Probar teclado</button>
+              <button class="turn-left" type="button" aria-label="Girar modelo a la izquierda"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+              <button class="act" type="button">Cambiar filtro</button>
+              <button class="turn-right" type="button" aria-label="Girar modelo a la derecha"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
             </div>
             <p class="model-hint mono" aria-live="polite"></p>
           </div>
           <div class="chapters">
+            <article class="world-project" data-case="dns">
+              <img class="plain-model" src="./assets/scene/dns.webp" alt="" width="1080" height="756" loading="lazy">
+              <div class="world-label"><span class="world-no">Investigación · Práctica I, UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span><h3>Filtros DNS y VPN</h3><p>¿El filtro bloqueó el sitio o la página estaba caída? Para distinguirlo, programé una herramienta en Python e hice 43.840 consultas DNS.</p><p class="world-proof">Con esos datos diseñé un índice de confiabilidad parental de cinco factores. DNS4EU Infantil lideró la comparación global de DNS con <strong>97,8 de 100 puntos.</strong></p><div class="world-tech">Python · SQLite · pytest · Wireshark</div><div class="world-links"><a href="#proyecto-dns">Explorar investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a><a href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
+            </article>
             <article class="world-project" data-case="teclea">
               <img class="plain-model" src="./assets/scene/teclea.webp" alt="" width="1080" height="756" loading="lazy">
               <div class="world-label"><span class="world-no">Aplicación web · Proyecto personal <time class="project-date" datetime="2026-11">nov. 2026</time></span><h3>Teclea.io</h3><p>Creé una escuela de mecanografía en español. Al escribir, dos manos en pantalla muestran qué dedo usar en tu teclado.</p><p class="world-proof">Organicé 18 clases en 7 unidades. También puedes medir tu velocidad y precisión o retar a alguien a un duelo en vivo.</p><div class="world-tech">JavaScript · Node.js · SVG</div><div class="world-links"><a href="#proyecto-teclea">Probar lección <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir aplicación <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
-            </article>
-            <article class="world-project" data-case="dns">
-              <img class="plain-model" src="./assets/scene/dns.webp" alt="" width="1080" height="756" loading="lazy">
-              <div class="world-label"><span class="world-no">Investigación · Práctica I, UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span><h3>Filtros DNS y VPN</h3><p>¿El filtro bloqueó el sitio o la página estaba caída? Al evaluar filtros parentales DNS gratuitos, VPN y proxies desde una red chilena, solo DNS4EU Infantil alcanzó la banda alta global con <strong>97,8 de 100 puntos.</strong></p><p class="world-proof">Programé pdns-lab en Python para separar bloqueos DNS de errores web y diseñé un índice de confiabilidad parental de cinco factores, sin falsos positivos en portales universitarios.</p><div class="world-tech">Python · SQLite · pytest · Wireshark</div><div class="world-links"><a href="#proyecto-dns">Explorar investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a><a href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
             </article>
             <article class="world-project" data-case="orsay">
               <img class="plain-model" src="./assets/scene/orsay.webp" alt="" width="1080" height="756" loading="lazy">
@@ -210,6 +217,23 @@
             </div>
           </article>
         </div>
+        <section class="academic-history" aria-labelledby="history-title">
+          <header><p class="history-kicker mono">Archivo académico / UDP</p><h3 id="history-title">En la universidad<span>.</span></h3><p>Estos son algunos de los problemas que he trabajado en clases, desde estructuras de datos hasta el diseño de una plataforma financiera.</p></header>
+          <div class="year-picker" role="group" aria-label="Año académico" hidden>
+            <button type="button" aria-pressed="true">Todos</button>
+            <button type="button" aria-pressed="false">2026</button>
+            <button type="button" aria-pressed="false">2025</button>
+            <button type="button" aria-pressed="false">2024</button>
+          </div>
+          <ol class="history-list">
+            <li><time datetime="2026">2026</time><div><h4>Arquitectura de software · Plataforma Fintech</h4><p>Proyecto grupal de diseño de un exchange: casos de uso, dominios, diagramas de secuencia y recuperación ante fallos. Las métricas de rendimiento eran objetivos de diseño, no resultados de una implementación.</p><span class="history-kind">Diseño arquitectónico · informe y presentación</span></div></li>
+            <li><time datetime="2025-10">oct. 2025</time><div><h4>Señales y sistemas · Sistemas LTI y convolución</h4><p>Trabajo de laboratorio con Python, NumPy, SciPy y Matplotlib: convolución, respuesta al impulso y comprobación de linealidad.</p><span class="history-kind">Experiencia académica · sin código publicado</span></div></li>
+            <li><time datetime="2025-09">sept. 2025</time><div><h4>Señales y sistemas · Procesamiento de señales</h4><p>Laboratorio con GNU Radio sobre muestreo, decimación, expansión y señales de audio.</p><span class="history-kind">Experiencia académica · sin código publicado</span></div></li>
+            <li><time datetime="2025-06">jun. 2025</time><div><h4>Bases de datos avanzadas · Neo4j</h4><p>Trabajo grupal de modelamiento de clientes, productos y ventas como grafo, con consultas Cypher y comparación de enfoques de modelamiento.</p><span class="history-kind">Trabajo académico · sin código publicado</span></div></li>
+            <li><time datetime="2025-04">abr. 2025</time><div><h4>Taller de redes y servicios · Red doméstica</h4><p>Levantamiento de una topología de nueve dispositivos y preparación del análisis de tráfico con Wireshark y Ubuntu en VirtualBox.</p><span class="history-kind">Trabajo académico · sin código publicado</span></div></li>
+            <li><time datetime="2024">2024</time><div><h4>Programación y estructuras de datos</h4><p>Ejercicios de C++ y Java, ordenamiento, árboles AVL, heaps y colas de prioridad.</p><a class="history-kind" href="https://github.com/vigneauuu/ProgramacionUdp" target="_blank" rel="noopener noreferrer">Ver ejercicios ↗</a></div></li>
+          </ol>
+        </section>
       </section>
 
       <section class="section-block work" id="experiencia" aria-labelledby="work-title">
@@ -324,20 +348,12 @@
         </div>
         <figure id="cancha" class="court-figure" aria-labelledby="court-caption">
           <figcaption id="court-caption" class="sr-only">Tiros al aro</figcaption>
-          <div class="court-teaser" id="court-teaser">
-            <div class="court-teaser-copy">
-              <span class="court-lead" aria-hidden="true"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#281630" d="M3 3h2v1h1v1h1v2h2V5h1V4h1V3h2v1h-1v1h-1v1h-1v1h5v1h-5v2h1v1h1v1h1v2h-2v-1h-1v-1H9v-2H8v5H7v-5H6v2H5v1H4v1H3v-2h1v-1h1v-1h1V8H1V7h5V6H5V5H4V4H3zM7 1h1v6H7z"/></svg>Tiros al aro</span>
-              <p>Cuatro canchas en pixel art: Libre, contrarreloj y extremo.</p>
-            </div>
-            <button type="button" id="open-court" class="court-launch" aria-expanded="false" aria-controls="court-arcade">Tirar al aro</button>
-          </div>
-          <div class="arcade" id="court-arcade" hidden>
+          <div class="arcade">
             <div class="court-top">
               <span class="court-lead" aria-hidden="true"><svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor"><path d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v1H5v-1H3v-1H2v-2H1V5h1V3h1V2h2z"/><path fill="#281630" d="M3 3h2v1h1v1h1v2h2V5h1V4h1V3h2v1h-1v1h-1v1h-1v1h5v1h-5v2h1v1h1v1h1v2h-2v-1h-1v-1H9v-2H8v5H7v-5H6v2H5v1H4v1H3v-2h1v-1h1v-1h1V8H1V7h5V6H5V5H4V4H3zM7 1h1v6H7z"/></svg>Tiros al aro</span>
-              <button type="button" id="court-audio" aria-label="Activar sonido de la cancha" title="Activar sonido de la cancha" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+              <button type="button" id="court-audio" aria-label="Sonido de la cancha" title="Sonido de la cancha" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
               <button type="button" id="court-pause" aria-label="Pausar partida" title="Pausar partida" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="off" d="M7 5h3v14H7zm7 0h3v14h-3z"/><path class="on" d="M7 4v16l12-8Z"/></svg></button>
               <button type="button" id="court-expand" aria-label="Ampliar cancha" title="Ampliar cancha" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/><path class="on" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button>
-              <button type="button" id="court-close" aria-label="Cerrar cancha" title="Cerrar cancha"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
             </div>
             <div class="court-screen">
               <canvas id="court-canvas" width="480" height="280" tabindex="0" role="application"
@@ -371,11 +387,11 @@
               </div>
             </div>
             <div class="court-select">
-              <button type="button" id="court-modes" aria-label="Modo de juego: Libre" aria-expanded="false" aria-controls="court-options">
+              <button type="button" id="court-modes" aria-expanded="false" aria-controls="court-options">
                 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6h14l3 11-2 2-5-4H9l-5 4-2-2zM8 9v4m-2-2h4m5 1h.4m2-2h.4"/></svg>
                 <span>Libre</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
               </button>
-              <button type="button" id="court-scenes" aria-label="Cancha: Santiago" aria-expanded="false" aria-controls="court-places">
+              <button type="button" id="court-scenes" aria-expanded="false" aria-controls="court-places">
                 <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
                 <span>Santiago</span><svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg>
               </button>
@@ -391,7 +407,7 @@
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
           <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-orsay">MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a href="#proyecto-teclea">Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </div>
       </nav>
       <div class="wrap station-inner">
@@ -570,7 +586,7 @@
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
           <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-dns">DNS y VPN <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a href="#proyecto-orsay">MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </div>
       </nav>
       <div class="wrap station-inner">
@@ -657,7 +673,7 @@
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
           <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-teclea">Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a href="#proyecto-dns">Investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
         </div>
       </nav>
       <div class="wrap station-inner">

@@ -2,31 +2,6 @@
   .bio {grid-template-columns:minmax(0,1fr) minmax(0,62%);gap:5%}
   #cancha {margin:0;padding:0;min-width:0;scroll-margin-top:14px}
 }
-.court-teaser[hidden],.arcade[hidden] {display:none}
-.court-teaser {
-  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  padding:20px 22px;color:var(--obs-ink);
-  background:linear-gradient(135deg,#251e3b,#15132a);
-  border:1px solid #514061;box-shadow:inset 0 2px #372c4e,0 4px #080618;border-radius:10px;
-}
-.court-teaser-copy {display:grid;gap:8px;min-width:0}
-.court-teaser-copy .court-lead {font:400 clamp(24px,3vw,30px)/1 var(--pixel)}
-.court-teaser-copy p {margin:0;color:var(--soft);font-size:15px;line-height:1.45;text-wrap:pretty}
-.court-launch {
-  flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;
-  padding:10px 22px;border-radius:6px;border:1px solid #ffb581;
-  background:#ffb581;color:#14142e;font:700 15px/1 var(--sans);
-  box-shadow:0 3px #09091c;cursor:pointer;transition:transform .14s ease,filter .14s ease;
-}
-.court-launch:active {transform:translateY(1px)}
-.court-launch:disabled {opacity:.65;cursor:wait}
-@media (hover:hover) {
-  .court-launch:enabled:hover {filter:brightness(1.07)}
-}
-@media (max-width:520px) {
-  .court-teaser {padding:16px 14px;gap:14px}
-  .court-launch {width:100%}
-}
 .arcade {
   --accent:#ffb581; --edge:#514061;
   color:var(--obs-ink);padding:0 11px 4px;background:linear-gradient(135deg,#251e3b,#15132a);
@@ -60,7 +35,7 @@
 #court-best {color:#fff2d1}
 #court-status {position:absolute;left:50%;transform:translateX(-50%);color:#fff4e6;white-space:nowrap}
 #court-status.hot {color:#ff8975}
-#court-tip {pointer-events:none;gap:6px;position:absolute;bottom:2%;left:50%;transform:translateX(-50%);border-radius:3px;background:#0c0a20e6;font:500 clamp(13px,3.3cqw,16px)/1.15 var(--sans);white-space:nowrap;padding:.75cqw 2.4cqw}
+#court-tip {pointer-events:none;gap:6px;position:absolute;bottom:2%;left:50%;transform:translateX(-50%);border-radius:3px;background:#0c0a20d9;font:500 clamp(11px,3.3cqw,16px)/1.15 var(--sans);white-space:nowrap;padding:.75cqw 2.4cqw}
 #court-tip svg {color:var(--accent);stroke-width:2.75}
 .court-select {margin-top:5px;font:400 clamp(20px,5.6cqw,25px)/1 var(--pixel)}
 .court-select button {width:50%;gap:8px;min-height:44px}
@@ -74,7 +49,7 @@
 .court-layer button[aria-pressed=true] {color:var(--accent);border-color:currentColor}
 #court-options {grid-template-rows:repeat(3,25%)}
 #court-options button {justify-content:space-between;padding-inline:3cqw}
-#court-options small,.court-layer>span {font:400 clamp(13px,3.1cqw,16px)/1.25 var(--sans);color:#eee9f9}
+#court-options small,.court-layer>span {font:400 clamp(11px,3.1cqw,16px)/1.25 var(--sans);color:#eee9f9}
 #court-options small {text-align:right;max-width:55%}
 #court-options [data-mode=extreme] {color:#ff977b}
 #court-places {grid-template-columns:1fr 1fr;grid-template-rows:33% 33% auto;padding-inline:5cqw;gap:2cqw}
@@ -104,7 +79,6 @@ html:has(#court-dialog[open]) {overflow:hidden}
 }
 @container (max-width:440px) {
  .court-top {padding:4px 1px 5px}
- .court-top button {width:36px}
  .court-lead {gap:6px}
  .court-lead svg {width:22px}
  .court-select button {gap:5px}
@@ -112,7 +86,7 @@ html:has(#court-dialog[open]) {overflow:hidden}
 }
 @container (max-width:325px) {
  .court-select svg:first-child {display:none}
- #court-options small {font-size:13px}
+ #court-options small {font-size:10px}
 }
 @media (orientation:landscape) and (max-height:570px) {
  #court-dialog {width:min(100vw,calc((100dvh - 18px)*1.714 + 168px));max-height:100dvh}

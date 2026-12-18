@@ -8,26 +8,27 @@ export function initShowcase({ profiles, screens }) {
   const stops = [...document.querySelectorAll('[data-stop]')];
   const chapters = [...document.querySelectorAll('.world-project')];
   const cases = chapters.map(item=>item.dataset.case);
-  const categories = ['Probar teclado', 'Cambiar filtro', 'Cambiar pantalla'];
+  const categories = ['Cambiar filtro', 'Probar teclado', 'Cambiar pantalla'];
   const tvTitles = ['Catálogo', 'Series', 'Audio y subtítulos'];
   const hints = $('.model-hint');
   const scoreboard = [...profiles].sort((a,b)=>b.trust-a.trust);
   const positions = [0,0,0];
+  const years = $('.year-picker');
   const views = Object.values(screens);
   let active = -1, studio, keysTimer, ready = false;
   let inView = false;
   let frame=0;
   function setLabel() {
     const item = positions[active];
-    const profile = scoreboard[positions[1]];
+    const profile = scoreboard[positions[0]];
     const labels = [
-      'Escribe en tu teclado o toca «Probar teclado»',
       profile.name + ' · ' + profile.trust.toFixed(1).replace('.',',') + ' / 100',
+      'Escribe en tu teclado o toca «Probar teclado»',
       'MatiFlix · ' + tvTitles[positions[2]]
     ];
     hints.textContent=labels[active];
     if (studio) {
-      if (active===1) studio.change(profile);
+      if (active===0) studio.change(profile);
       if (active===2) studio.change(item);
     } else {
       poster.src='./assets/scene/'+cases[active]+(item || '')+'.webp';
@@ -45,7 +46,7 @@ export function initShowcase({ profiles, screens }) {
       chapters[i].classList.toggle('arrive', i===active && animate);
     }
     poster.src='./assets/scene/'+cases[index]+'.webp';
-    canvas.setAttribute('aria-label',['Teclado mecánico de Teclea.io','Router con el índice global de DNS','Televisor con MatiFlix'][index]);
+    canvas.setAttribute('aria-label',['Router con el índice global de DNS','Teclado mecánico de Teclea.io','Televisor con MatiFlix'][index]);
     $('.act',controls).textContent=categories[index];
     studio?.show(index);
     setLabel();
@@ -53,7 +54,7 @@ export function initShowcase({ profiles, screens }) {
   function interact() {
     frame=0;
     studio?.face();
-    if (active===0) {
+    if (active===1) {
       poster.src='./assets/scene/teclea.webp';
       const word='TECLEA.IO';
       clearInterval(keysTimer);
@@ -66,7 +67,7 @@ export function initShowcase({ profiles, screens }) {
       },160);
       return;
     }
-    positions[active]=(positions[active]+1) % (active===1?scoreboard.length:views.length);
+    positions[active]=(positions[active]+1) % (active===0?scoreboard.length:views.length);
     setLabel();
   }
   function turn(direction) {
@@ -87,9 +88,11 @@ export function initShowcase({ profiles, screens }) {
     });
   }
   $('.act',controls).onclick=interact;
+  $('.turn-left',controls).onclick=()=>turn(-1);
+  $('.turn-right',controls).onclick=()=>turn(1);
   canvas.addEventListener('modeltap',interact);
   document.addEventListener('keydown',e=>{
-    if (!inView || !world.offsetWidth || active!==0 || e.ctrlKey || e.altKey || e.metaKey || !/^[a-zñ0-9]$/i.test(e.key) ||
+    if (!inView || !world.offsetWidth || active!==1 || e.ctrlKey || e.altKey || e.metaKey || !/^[a-zñ0-9]$/i.test(e.key) ||
       e.target.closest('input,textarea,select,[contenteditable]')) return;
     clearInterval(keysTimer);
     studio?.change(e.key);
@@ -121,7 +124,7 @@ export function initShowcase({ profiles, screens }) {
     try {
       const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
       if (!gl) return;
-      const {createStudio}=await import('./scene/studio.js?v=43263ef8ff5b');
+      const {createStudio}=await import('./scene/studio.js?v=7af66fccc117');
       studio=createStudio(canvas,gl,cases,views);
       studio.show(active);
       setLabel();
@@ -131,4 +134,14 @@ export function initShowcase({ profiles, screens }) {
     }
   },{rootMargin:'320px'});
   load.observe(surface);
+
+  years.hidden=false;
+  for (const button of years.querySelectorAll('button')) {
+    button.addEventListener('click',()=>{
+      for (const option of years.children) option.setAttribute('aria-pressed',String(option===button));
+      for (const row of document.querySelectorAll('.history-list li')) {
+        row.hidden=button.textContent!=='Todos' && !$('time',row).dateTime.startsWith(button.textContent);
+      }
+    });
+  }
 }

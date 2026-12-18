@@ -5,6 +5,7 @@ export function initCity() {
   const stars = $('.stars');
   const night = $('#night');
   const pause = $('#pause');
+  const replay = $('#replay');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   $('.scene-settings').hidden = false;
@@ -34,23 +35,26 @@ export function initCity() {
     introTimeout = setTimeout(close, 2300);
   };
   finish();
-  const welcome = $('.welcome');
-  if (welcome) welcome.onclick = close;
+  $('.welcome').onclick = close;
   window.addEventListener('keydown', event => {
     if (['Escape', 'Tab', 'Enter'].includes(event.key)) close();
   });
   window.addEventListener('hashchange', close);
+  replay.addEventListener('click', () => {
+    close();
+    if (root.classList.contains('paused')) pause.click();
+    window.scrollTo({top:0, behavior:'instant'});
+    requestAnimationFrame(() => { root.classList.add('entering'); finish(); });
+  });
   night.addEventListener('click', () => {
     const enabled = hero.classList.toggle('night');
     night.setAttribute('aria-pressed', String(enabled));
     night.title = enabled ? 'Volver al atardecer' : 'Ver Santiago de noche';
-    night.setAttribute('aria-label', night.title);
   });
   pause.addEventListener('click', () => {
     const stopped = root.classList.toggle('paused');
     pause.setAttribute('aria-pressed', String(stopped));
     pause.title = stopped ? 'Reanudar movimiento' : 'Pausar movimiento';
-    pause.setAttribute('aria-label', pause.title);
     document.dispatchEvent(new Event('mv-motion'));
   });
   hero.addEventListener('pointermove', event => {
@@ -119,7 +123,6 @@ function initMusic() {
     }
     enabled = !enabled;
     button.title = enabled ? 'Silenciar música' : 'Activar música';
-    button.setAttribute('aria-label', button.title);
     button.setAttribute('aria-pressed', String(enabled));
     sync();
   });

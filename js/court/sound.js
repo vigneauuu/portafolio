@@ -30,9 +30,6 @@ export function courtSound(button) {
   button.onclick=()=>{
     audio ??= new Audio();
     enabled=!enabled;
-    const label=enabled ? 'Silenciar sonido de la cancha' : 'Activar sonido de la cancha';
-    button.title=label;
-    button.setAttribute('aria-label',label);
     button.setAttribute('aria-pressed',String(enabled));
     if(enabled) {
       audio.resume();

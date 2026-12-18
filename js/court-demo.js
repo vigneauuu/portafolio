@@ -1,6 +1,6 @@
 import { clamp, launch, hoop, stageFor, step, swipe, STEP } from './court/physics.js?v=9de52a4e60f3';
 import { createCourtArt } from './court/art.js?v=759a569a2288';
-import { courtSound } from './court/sound.js?v=6d5462213f2a';
+import { courtSound } from './court/sound.js?v=c20c3c768295';
 
 // Keep the records for gesture-based play separate from the older control scheme.
 const recordKey = mode => 'mv-cancha-v2-' + mode;
@@ -8,13 +8,13 @@ function loadBest(mode) {
   try {return Number(localStorage.getItem(recordKey(mode))) || 0;} catch {return 0;}
 }
 
-export function initCourtDemo({ onClose } = {}) {
+export function initCourtDemo() {
   const id = name => document.getElementById('court-'+name);
   const canvas = id('canvas'), figure = document.getElementById('cancha');
   const panel = figure.querySelector('.arcade');
   const modes = [...panel.querySelectorAll('[data-mode]')];
   const scenes = [...panel.querySelectorAll('[data-scene]')];
-  const dialog = id('dialog'), expand = id('expand'), pause = id('pause'), closeBtn = id('close');
+  const dialog = id('dialog'), expand = id('expand'), pause = id('pause');
   const result = id('result'), again = id('again'), tip = id('tip');
   const menus = {options:id('modes'),places:id('scenes'),result:pause};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,16 +76,10 @@ export function initCourtDemo({ onClose } = {}) {
       again.textContent=g.ended ? 'Volver a jugar' : 'Seguir';
       id('reset').hidden=g.ended;
     }
-    const modeLabel = modes.find(b=>b.dataset.mode===g.mode).firstChild.textContent;
-    const modesBtn = id('modes');
-    modesBtn.querySelector('span').textContent = modeLabel;
-    modesBtn.setAttribute('aria-label', 'Modo de juego: ' + modeLabel);
+    id('modes').querySelector('span').textContent=modes.find(b=>b.dataset.mode===g.mode).firstChild.textContent;
     for (const b of modes) b.setAttribute('aria-pressed',String(b.dataset.mode===g.mode));
     panel.dataset.place=g.place;
-    const sceneLabel = scenes.find(b=>b.dataset.scene===g.place).textContent;
-    const scenesBtn = id('scenes');
-    scenesBtn.querySelector('span').textContent = sceneLabel;
-    scenesBtn.setAttribute('aria-label', 'Cancha: ' + sceneLabel);
+    id('scenes').querySelector('span').textContent=scenes.find(b=>b.dataset.scene===g.place).textContent;
     for (const b of scenes) b.setAttribute('aria-pressed',String(b.dataset.scene===g.place));
   }
   function cancelAim() {
@@ -351,32 +345,12 @@ export function initCourtDemo({ onClose } = {}) {
     stop();
     refresh();
   }
-  function closeCourt() {
-    if (dialog.open) dialog.close();
-    cancelAim();
-    stop();
-    visible = false;
-    if (g.mode === 'time' && g.attempts && !g.menu && !g.ended) menu('result');
-    if (onClose) onClose();
-  }
-  if (closeBtn) closeBtn.onclick = closeCourt;
-
   reset('free');
   new IntersectionObserver(([entry])=>{
-    visible=!panel.hidden && entry.isIntersecting;
+    visible=entry.isIntersecting;
     visibility();
   }).observe(canvas);
   document.addEventListener('visibilitychange',visibility);
   document.addEventListener('mv-motion',syncMotion);
   motion.addEventListener('change',syncMotion);
-  canvas.focus({preventScroll:true});
-
-  return {
-    open() {
-      visible = true;
-      refresh();
-      canvas.focus({preventScroll:true});
-    },
-    close: closeCourt
-  };
 }
