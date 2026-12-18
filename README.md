@@ -6,7 +6,7 @@
 
 [Vista completa de escritorio](vistas/escritorio.webp) · [Vista completa de celular](vistas/celular.webp)
 
-La portada es una ilustración de Santiago en pixel art. El tren lleva a mi experiencia en Metro. Puedes cambiar entre el atardecer y la noche, activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
+Al entrar, una estrella toca el punto de mi logo y el MV se desarma en píxeles para revelar Santiago. Puedes tocar la pantalla para saltar la intro. El tren lleva a mi experiencia en Metro. Puedes cambiar entre el atardecer y la noche, activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
 
 ## Tres proyectos para explorar
 

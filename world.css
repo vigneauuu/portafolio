@@ -49,22 +49,27 @@ body { background:var(--obs); }
 .bars i:nth-child(4){height:11px;animation-delay:-.6s!important}
 .audio-switch[aria-pressed=true] .bars i{animation:equalize .46s steps(4) alternate infinite;}
 @keyframes equalize{to{transform:scaleY(.3)}}
+/* A static MV is visible from first paint, even while the module loads. */
 .welcome{display:none}
 .entering .welcome{
-  position:fixed;inset:0;display:grid;place-items:center;background:#100c24;z-index:65;
-  animation:depart .58s .83s cubic-bezier(.72,.01,.26,1) both;cursor:pointer;
+  position:fixed;inset:0;z-index:65;display:grid;place-items:center;cursor:pointer;
+  background:linear-gradient(#0c0a20,#211538 65%,#48204a 88%,#110f28);
+  animation:intro-end .28s 1.78s both;
 }
-.welcome svg{width:125px;height:auto;}
-.departure { margin-top:21px;background:#39324c;height:5px; }
-.departure i { display:block;width:100%;height:100%;background:var(--sunset);transform-origin:left;animation:load .8s steps(14) both; }
-@keyframes load{from{transform:scaleX(0)}}
-@keyframes depart{0%{clip-path:inset(0)}100%{clip-path:inset(50.2% 0);visibility:hidden}}
-.entering .landscape { animation:pull-back 1.65s .55s cubic-bezier(.2,.8,.25,1) both; }
-@keyframes pull-back{from{transform:scale(1.22);filter:brightness(.65)}}
-.entering .intro-copy>* { animation:reveal .52s 1.16s cubic-bezier(.2,.6,.2,1) both; }
-.entering .intro-copy h1{animation-delay:1.05s}
-.entering .intro-actions{animation-delay:1.26s}
-@keyframes reveal{from{transform:translateY(22px);opacity:0}}
+.welcome svg{
+  width:min(63vw,72vh,456px);height:auto;color:#fff1d9;transform:translateY(-5vh);
+  filter:drop-shadow(0 min(1vw,8px) #a95162) drop-shadow(0 min(1vw,8px) #421e42);
+}
+.welcome canvas{position:absolute;width:100%;height:100%;image-rendering:pixelated;transform:translateZ(0);}
+.entering .welcome.playing{background:none}
+.welcome.playing svg{display:none}
+@keyframes intro-end{to{opacity:0;visibility:hidden}}
+/* Avoid animating two skies at once while the pixels uncover the city. */
+.entering .stars i,.entering .meteor{animation:none}
+.entering .intro-copy>* { animation:reveal .42s 1.51s cubic-bezier(.2,.6,.2,1) both; }
+.entering .intro-copy h1{animation-delay:1.4s}
+.entering .intro-actions{animation-delay:1.61s}
+@keyframes reveal{from{transform:translateY(18px);opacity:0}}
 
 /* Santiago. The skyline, moving train and information occupy separate layers. */
 .intro-hero {

@@ -121,6 +121,9 @@ export function initShowcase({ profiles, screens }) {
     if (!entry.isIntersecting || ready) return;
     load.disconnect();
     ready=true;
+    // Leave the first frames to the intro. Skipping it cancels its CSS animation.
+    const intro = $('.welcome').getAnimations?.()[0];
+    if (intro) await intro.finished.catch(() => {});
     try {
       const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
       if (!gl) return;

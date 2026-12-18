@@ -5,7 +5,6 @@ export function initCity() {
   const stars = $('.stars');
   const night = $('#night');
   const pause = $('#pause');
-  const replay = $('#replay');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   $('.scene-settings').hidden = false;
@@ -28,24 +27,6 @@ export function initCity() {
     star.style.animationDelay = (-Math.random() * 8) + 's';
     stars.append(star);
   }
-  let introTimeout;
-  const close = () => root.classList.remove('entering');
-  const finish = () => {
-    clearTimeout(introTimeout);
-    introTimeout = setTimeout(close, 2300);
-  };
-  finish();
-  $('.welcome').onclick = close;
-  window.addEventListener('keydown', event => {
-    if (['Escape', 'Tab', 'Enter'].includes(event.key)) close();
-  });
-  window.addEventListener('hashchange', close);
-  replay.addEventListener('click', () => {
-    close();
-    if (root.classList.contains('paused')) pause.click();
-    window.scrollTo({top:0, behavior:'instant'});
-    requestAnimationFrame(() => { root.classList.add('entering'); finish(); });
-  });
   night.addEventListener('click', () => {
     const enabled = hero.classList.toggle('night');
     night.setAttribute('aria-pressed', String(enabled));

@@ -53,6 +53,17 @@ class Portfolio:
         self.home()
         self.p.wait_for_function("() => !document.documentElement.classList.contains('entering') || getComputedStyle(document.querySelector('.welcome')).pointerEvents === 'none'")
         expect(self.find('#hero-name')).to_be_visible()
+        if opt.motion == 'reduce':
+            expect(self.find('#replay')).to_be_hidden()
+        else:
+            self.activate('#replay')
+            expect(self.find('.welcome canvas')).to_be_visible()
+            if self.phone:
+                self.p.touchscreen.tap(120, 200)
+            else:
+                self.p.keyboard.press('Enter')
+            expect(self.find('.welcome canvas')).to_have_count(0)
+            expect(self.find('.welcome')).to_be_hidden()
         expect(self.find('.train')).to_have_attribute('href','#experiencia')
         for selector in ('#night','#pause'):
             button=self.find(selector)
@@ -271,7 +282,7 @@ class Portfolio:
         self.fits()
     def run(self):
         self.visit()
-        step('Portada, modo noche y pausa')
+        step('Portada, introducción MV, modo noche y pausa')
         self.overview()
         step('7 proyectos con enlaces')
         self.academic()
