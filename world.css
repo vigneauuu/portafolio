@@ -1,14 +1,4 @@
-/* Un mismo ambiente de trabajo, con contraste propio para los gráficos. */
 .stack-context{max-width:74ch;color:var(--obs-muted);margin:0 0 18px;font-size:.94rem}
-.station-teclea{background-color:#14151d;background-image:radial-gradient(ellipse at 30% 18%,#bfa9ff12,transparent 65%),radial-gradient(#ffffff09 1px,transparent 1px);background-size:100% 100%,24px 24px}
-.station-orsay{background-color:#101119;background-image:radial-gradient(ellipse at 50% 32%,#ffbc9010,transparent 65%),linear-gradient(#101119,#0d0f16)}
-.station-dns{background-color:#e8e4df;background-image:linear-gradient(#15141308 1px,transparent 1px),linear-gradient(90deg,#15141308 1px,transparent 1px);background-size:32px 32px}
-.station-dns .station-head{background:#171720;color:#f8f7fb;padding:clamp(18px,3vw,36px);border-radius:10px;border:1px solid #35313d}
-.station-dns .station-head h2{color:#f8f7fb}
-.station-dns .station-head .station-summary{color:#c5c0ca}
-.station-dns .station-head .station-index,.station-dns .station-head .text-link,.station-dns .station-head #study-source{color:#ffad9f}
-
-
 
 /* Fechas de proyectos y archivo de formación. */
 .project-date{display:inline-block;margin-left:.6em;padding-left:.65em;border-left:1px solid #ffffff30;color:#a6aab5;font:400 .72rem/1.5 var(--mono);letter-spacing:0;text-transform:none;white-space:nowrap}
@@ -245,7 +235,7 @@ body { background:var(--obs); }
 .world-links a{display:inline-flex;align-items:center;gap:5px;color:#f7d1bf;font-size:15px;font-weight:500;padding:6px 0;}
 .world-links a:first-child{color:var(--obs-ink);border-bottom:2px solid var(--sunset);font-size:17px}
 .world-links a:hover{color:var(--sunset);}
-.world-scene .arrive{animation:reveal .38s ease-out both;}
+html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
 .other-heading {font-size:clamp(24px,2.8vw,34px);margin:72px 0 24px}
 .project-small,.stack-group {border-radius:7px;background-color:#171429;border-color:#342c49;}
 .academic-history{display:grid;grid-template-columns:34% 60%;grid-template-rows:auto 1fr;gap:22px 6%;}

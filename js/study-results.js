@@ -27,39 +27,50 @@ const bandFor = score => score >= 80 ? 'A' : score >= 60 ? 'B' : score >= 40 ? '
 const formatScore = score => score.toFixed(1).replace('.', ',');
 const percent = new Intl.NumberFormat('es-CL', { style: 'percent', maximumFractionDigits: 2 });
 
-// A 240° arc centered at (160,150), with one tick per point.
+const metricNames = { trust: 'Global', adultTrust: 'Solo contenido adulto' };
+const alternate = metric => metric === 'trust' ? 'adultTrust' : 'trust';
+const angle = n => n * 2.24 - 112;
+
+// Each segment spans two points. The diamond marks the exact score.
 function drawScale() {
   const ticks = [];
-  for (let n = 0; n <= 100; n++) {
-    const angle = n * 2.4 - 120;
-    const length = n % 10 === 0 ? 11 : n % 5 === 0 ? 7 : 4;
-    ticks.push(`<path transform="rotate(${angle} 160 150)" d="M160 6v${length}" stroke="${n % 5 === 0 ? '#dcdbe1' : '#656877'}"/>`);
-    if (n % 20 === 0) {
-      const radians = angle * Math.PI / 180;
-      const endpoint = n === 0 || n === 100;
-      const x = 160 + (endpoint ? 123 : 99) * Math.sin(radians);
-      const y = endpoint ? 230 : 150 - 99 * Math.cos(radians);
-      ticks.push(`<text x="${x}" y="${y}">${n}</text>`);
-    }
+  for (let n = 1; n < 100; n += 2) {
+    ticks.push(`<rect x="156.5" y="25" width="7" height="18" data-band="${bandFor(n)}"
+      transform="rotate(${angle(n)} 160 156)"/>`);
+  }
+  for (let n = 0; n <= 100; n += 20) {
+    const radians = angle(n) * Math.PI / 180;
+    const x = 160 + 145 * Math.sin(radians);
+    const y = 156 - 145 * Math.cos(radians);
+    ticks.push(`<text x="${x}" y="${y}">${n}</text>`);
   }
   $('#dial-scale').innerHTML = ticks.join('');
 }
 
 function scoreRow(profile, metric, index) {
   const score = profile[metric];
-  return `<li><button type="button" data-rank="${index}" aria-pressed="false">
+  const other = profile[alternate(metric)];
+  const band = bandFor(score);
+  return `<li><button type="button" data-rank="${index}" data-band="${band}" aria-pressed="false">
     <span class="rank-number mono">${String(index + 1).padStart(2, '0')}</span>
     <span>${escapeHTML(profile.name)}</span>
-    <span class="study-track" aria-hidden="true"><i style="width:${score}%"></i></span>
+    <span class="study-track" aria-hidden="true" style="--score:${score}%;--other:${other}%">
+      <i></i><i></i>
+    </span>
     <strong class="mono">${formatScore(score)}</strong>
-    <span class="study-band mono"><span class="sr-only">Banda </span>${bandFor(score)}</span>
+    <span class="study-band mono"><span class="sr-only">Banda </span>${band}</span>
+    <span class="sr-only">${metricNames[alternate(metric)]} · ${formatScore(other)}</span>
   </button></li>`;
 }
 
 export function initStudyResults() {
   const study = $('.study');
   // Keep the static results if the dial stylesheet failed to load.
-  if (!getComputedStyle(study).getPropertyValue('--dial-styled').trim()) return;
+  if (!getComputedStyle(study).getPropertyValue('--dial-styled').trim()) {
+    if (document.readyState !== 'complete') window.addEventListener('load', initStudyResults, { once: true });
+    return;
+  }
+  const station = study.closest('.station');
   const source = $('#study-source');
   const chart = $('#study-chart');
   const metricGroup = $('#study-metric');
@@ -68,6 +79,7 @@ export function initStudyResults() {
   let ranking = [];
   let selected = 0;
   drawScale();
+  const ticks = study.querySelectorAll('#dial-scale rect');
 
   function selectProfile(index) {
     selected = (index + ranking.length) % ranking.length;
@@ -79,9 +91,15 @@ export function initStudyResults() {
     $('#dial-name').textContent = profile.name;
     $('#dial-score').textContent = formatScore(score);
     $('#dial-band').textContent = label;
-    $('#dial-announcement').textContent = `${profile.name}, ${formatScore(score)} de 100. ${label}.`;
-    $('#dial-progress').style.strokeDashoffset = 100 - score;
-    $('#dial-pin').style.transform = `rotate(${score * 2.4 - 120}deg)`;
+    const otherScore = formatScore(profile[alternate(metric)]);
+    const otherLabel = metricNames[alternate(metric)];
+    $('#dial-announcement').textContent = `${profile.name}, ${formatScore(score)} de 100. ${label}. ${otherLabel}, ${otherScore}.`;
+    $('#index-dial').dataset.band = band;
+    $('#dial-metric').textContent = metric === 'trust' ? 'Global / 100' : 'Adultos / 100';
+    $('#dial-other-name').textContent = otherLabel;
+    $('#dial-other-score').textContent = otherScore;
+    ticks.forEach((tick, i) => tick.classList.toggle('lit', score >= 2 * i + 1));
+    $('#dial-pin').style.transform = `rotate(${angle(score)}deg)`;
     $('#dial-factors').innerHTML = INDEX_FACTORS.map(({ key, label, weight }) => {
       const field = key === 'efficacy' && metric === 'adultTrust' ? 'adultEfficacy' : key;
       const value = profile.components[field];
@@ -93,7 +111,7 @@ export function initStudyResults() {
     }).join('');
   }
 
-  function render() {
+  function render(index = 0) {
     const scenario = scenarios[environment];
     const isProxy = environment === 'proxy';
     for (const button of study.querySelectorAll('[data-study]')) {
@@ -104,6 +122,7 @@ export function initStudyResults() {
     }
     metricGroup.hidden = isProxy;
     $('#study-bands').hidden = isProxy;
+    $('.study-key').hidden = isProxy;
     $('#index-dial').hidden = isProxy;
     $('#proxy-info').hidden = !isProxy;
     $('#study-sample').textContent = scenario.sample;
@@ -121,12 +140,21 @@ export function initStudyResults() {
     }
 
     $('#study-unit').textContent = 'Selecciona un perfil';
+    $('#bar-label').textContent = metricNames[metric];
+    $('#diamond-label').textContent = metricNames[alternate(metric)];
     $('#study-explanation').textContent = scenario[metric];
     ranking = [...scenario.profiles].sort((a, b) => b[metric] - a[metric]);
     chart.innerHTML = ranking.map((profile, i) => scoreRow(profile, metric, i)).join('');
-    selectProfile(0);
+    selectProfile(index);
   }
 
+  const globalDNS = () => environment === 'dns' && metric === 'trust';
+  station.addEventListener('mv-preview', ({detail}) => {
+    if (globalDNS() && selected === detail) return;
+    environment = 'dns';
+    metric = 'trust';
+    render(detail);
+  });
   study.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -137,12 +165,14 @@ export function initStudyResults() {
       if (matchMedia('(max-width: 850px)').matches && event.detail > 0) {
         study.scrollIntoView({ block: 'start' });
       }
-      return;
+    } else if (step) {
+      selectProfile(selected + Number(step));
+    } else {
+      if (mode) environment = mode;
+      if (score) metric = score;
+      render();
     }
-    if (step) return selectProfile(selected + Number(step));
-    if (mode) environment = mode;
-    if (score) metric = score;
-    render();
+    if (globalDNS()) station.dispatchEvent(new CustomEvent('mv-preview', { detail: selected }));
   });
 
   render();

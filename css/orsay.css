@@ -1,0 +1,255 @@
+/* TV and physical remote. */
+.tv-frame {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(255px,24%,300px);
+  gap:clamp(18px,3vw,38px);
+  align-items:center;
+  background:radial-gradient(ellipse at 34% 55%,#a152932b,transparent 64%);
+}
+.tv-set {
+  position:relative;
+  min-width:0;
+  margin-bottom:4%;
+  padding:clamp(5px,.85vw,11px) clamp(5px,.85vw,11px) 0;
+  background:linear-gradient(#413452,#211e36 10%,#121020 91%,#29213f);
+  border:2px solid #5d4f73;
+  border-radius:7px;
+  box-shadow:inset 0 1px #a58baf,0 3px #030516,0 14px 28px #0605156b;
+}
+.tv-set::before,.tv-set::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+.tv-set::before {
+  top:calc(100% + 2px);
+  width:12%;
+  height:5%;
+  background:linear-gradient(#050411,#493a5b);
+}
+.tv-set::after {
+  top:105%;
+  width:36%;
+  height:2%;
+  background:#625476;
+  border-bottom:3px solid #322642;
+  box-shadow:0 5px 15px #060413ae;
+  border-radius:50% 50% 0 0;
+}
+.tv-viewport {
+  position:relative;
+  width:100%;
+  display:block;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border:0;
+  background:#060516;
+  cursor:zoom-in;
+}
+.tv-viewport img{width:100%;height:100%}
+.tv-bezel {
+  position:relative;
+  display:grid;
+  place-items:center;
+  font:700 clamp(7px,.8vw,11px)/2 var(--display);
+  letter-spacing:.18em;
+  color:#b5acc9;
+}
+.tv-bezel::after {
+  content:"";
+  width:5px;
+  height:4px;
+  position:absolute;
+  right:1%;
+  background:var(--aqua);
+  box-shadow:0 0 7px #71e3d0ab;
+}
+.tv-control {
+  display:grid;
+  gap:17px;
+  background:linear-gradient(145deg,#25203c,var(--panel));
+  padding:clamp(15px,2vw,21px);
+  border:1px solid var(--stroke);
+  border-top-color:#6b5b7e;
+  border-radius:8px;
+  box-shadow:0 5px #0b0817,inset 0 -3px #141126;
+}
+.tv-indicator {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:var(--text);
+  font:400 13px/1.25 var(--small-pixel);
+  letter-spacing:-.06em;
+}
+#tv-count {font:500 14px/1 var(--mono);color:var(--aqua)}
+.remote-switch {display:grid;gap:10px}
+.remote-switch button,.tv-open,.tv-toolbar button{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:43px;
+  background:#322948;
+  color:var(--text);
+  border:1px solid #53476a;
+  border-radius:5px;
+  box-shadow:0 3px #100c22;
+  font:600 15px/1.15 var(--display);
+}
+.remote-switch button{padding:9px 13px;text-align:left}
+.remote-switch svg,.tv-open svg {width:18px;height:18px;flex:none;fill:currentColor;fill-rule:evenodd}
+.remote-switch button[aria-pressed=true] {
+  background:var(--accent);
+  border-color:#ffc092;
+  box-shadow:0 3px #a54b60;
+  color:#1a1226;
+}
+.tv-control button:active,.tv-toolbar button:active {transform:translateY(2px);box-shadow:none}
+.tv-control button:hover,.tv-toolbar button:hover{border-color:#ffd6bc}
+.tv-open{background:none;justify-content:center;color:var(--accent);box-shadow:none}
+.tv-open svg{width:16px}
+.tv-hint,.tv-control small {color:var(--muted);font-size:15px;line-height:1.45}
+.tv-control small{font-size:13px}
+.tv-hint{min-height:4.35em}
+
+/* The enlarged view can be panned horizontally on portrait phones. */
+html:has(.tv-dialog[open]){overflow:hidden}
+.tv-dialog {
+  padding:0;
+  margin:auto;
+  border:1px solid var(--stroke);
+  border-radius:6px;
+  background:var(--panel-deep);
+  color:var(--text);
+  max-width:none;
+  max-height:none;
+  width:min(98vw,calc((96dvh - 67px)*16/9),1600px);
+}
+.tv-dialog::backdrop {background:#060514ed}
+.tv-toolbar {display:flex;align-items:center;gap:7px;padding:9px}
+.tv-toolbar span {margin:auto;text-align:center;font:600 16px/1 var(--display)}
+.tv-toolbar button {min-width:44px;justify-content:center}
+.tv-toolbar button[aria-pressed=true] {background:var(--accent);color:#130d25}
+.tv-toolbar .icon {width:21px;height:21px}
+.tv-toolbar button[aria-pressed=true] .tv-plus {display:none}
+.tv-enlarged {overflow:auto;overscroll-behavior:contain;aspect-ratio:16/9}
+.tv-enlarged img{width:100%;max-width:none;cursor:zoom-in}
+.tv-dialog:has(.tv-zoom[aria-pressed=true]) .tv-enlarged{
+  height:min(78dvh,calc(96dvh - 67px));
+  touch-action:auto;
+}
+.tv-dialog:has(.tv-zoom[aria-pressed=true]) img{width:max(1152px,170%);cursor:zoom-out}
+
+/* The same sprites and links work in a single row from 320px up. */
+.orsay-arch{margin-top:clamp(42px,5vw,68px)}
+.signal-route {
+  --sprite:clamp(60px,11vw,124px);
+  --inset:clamp(18px,3vw,36px);
+  overflow:hidden;
+  border:1px solid var(--stroke);
+  border-radius:8px;
+  background:var(--panel);
+}
+.signal-stops{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  list-style:none;
+  padding:clamp(22px,4vw,42px) 0 0;
+  background:radial-gradient(#ebc0ff19 1px,transparent 1px) center/16px 16px,
+    linear-gradient(#100d20,#1d1635);
+  border-bottom:1px solid var(--stroke);
+}
+.signal-stops li {position:relative}
+.signal-stops button {
+  position:relative;
+  display:grid;
+  place-items:center;
+  gap:10px;
+  width:100%;
+  border:0;
+  padding:0 0 19px;
+  color:var(--muted);
+  background:none;
+  font:500 clamp(14px,1.6vw,19px)/1.2 var(--display);
+}
+.signal-stops button:focus-visible{outline-offset:-3px}
+.signal-stops svg {
+  width:var(--sprite);
+  height:calc(var(--sprite) * 32/44);
+  shape-rendering:crispEdges;
+  transition:transform .18s;
+}
+.signal-stops button[aria-pressed=true] {color:var(--accent)}
+.signal-stops button[aria-pressed=true]::after {
+  content:"";
+  position:absolute;
+  inset:auto 17% -1px;
+  height:3px;
+  background:var(--accent);
+}
+.signal-stops button[aria-pressed=true] svg{filter:drop-shadow(0 0 14px #f99b665c)}
+.signal-stops button:hover svg,.signal-stops button[aria-pressed=true] svg {transform:translateY(-4px)}
+.signal-stops li:not(:last-child)::before,.signal-stops li:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  top:calc(var(--sprite) * .39);
+  left:calc(50% + var(--sprite)*.44);
+  width:calc(100% - var(--sprite)*.88);
+  height:2px;
+  background:repeating-linear-gradient(90deg,#877d9c 0 5px,transparent 5px 8px);
+}
+.signal-stops li:not(:last-child)::after{
+  width:6px;
+  height:6px;
+  margin-top:-2px;
+  background:var(--aqua);
+  box-shadow:0 0 9px #71e3d09e;
+  animation:signal-packet 3s linear infinite both;
+}
+.signal-stops li:nth-child(2)::after{animation-delay:1s}
+.signal-stops li:nth-child(3)::after{animation-delay:2s}
+@keyframes signal-packet {
+  0%,32%,100%{opacity:0}
+  3%,29%{opacity:1}
+  32%,100%{left:calc(150% - var(--sprite)*.44 - 6px)}
+}
+.signal-detail{padding:22px var(--inset)}
+.signal-detail h4{margin:0 0 8px;font:600 clamp(18px,2vw,23px)/1.15 var(--display);color:var(--text)}
+.signal-detail p,.signal-setup {color:var(--muted);line-height:1.55}
+.signal-detail code {color:var(--aqua);font:500 .92em var(--mono)}
+.signal-setup {border-top:1px solid var(--stroke);padding:16px var(--inset);font-size:15px;background:var(--panel-deep)}
+.signal-setup strong {color:var(--lilac);margin-right:.45em}
+
+@media(max-width:900px) and (orientation:portrait), (max-width:700px) {
+  .tv-frame {grid-template-columns:minmax(0,1fr);gap:24px}
+  .tv-control{gap:13px}
+  .remote-switch{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .remote-switch button {justify-content:center;text-align:center;padding:8px 4px}
+  .tv-hint{min-height:auto}
+  .tv-open{width:100%}
+}
+@media(min-width:701px) and (max-height:500px) {
+  .tv-control{gap:9px;padding:12px}
+  .remote-switch{gap:7px}
+  .tv-hint{font-size:14px}
+}
+@media(max-width:600px) {
+  .remote-switch button{flex-direction:column;gap:7px;font-size:14px}
+  .tv-more {display:none}
+  .tv-toolbar {gap:4px;padding:6px}
+  .tv-toolbar span {font-size:14px}
+  .signal-stops button {font-size:13px}
+  .signal-route {--sprite:clamp(53px,16vw,86px)}
+  .tv-dialog {width:98vw}
+}
+@media(max-width:360px) {
+  .signal-stops button,.remote-switch button{font-size:12px}
+  .tv-toolbar button{min-width:39px}
+}
+@media(max-height:460px) and (orientation:landscape) {
+  .tv-dialog {width:min(98vw,calc((96dvh - 67px)*16/9))}
+}
+@media(prefers-reduced-motion:reduce) {
+  .signal-stops li:not(:last-child)::after{display:none}
+}

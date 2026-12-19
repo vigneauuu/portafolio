@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -120 360 300" shape-rendering="crispEdges">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ff9c49" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff635d" stop-opacity="0"/>
+    </radialGradient>
+    <g id="bulb">
+      <circle fill="url(#glow)" r="13"/>
+      <path fill="#231632" d="M-1-6h2v6h-2z"/>
+      <path fill="#ff9767" d="M-2-1h4v5h-4z"/><path fill="#fff7c7" d="M-1-1h2v4h-2z"/>
+    </g>
+  </defs>
+  <!-- Luz de la sala -->
+  <path fill="#110f25" d="M0-120h19v244H0zM341-120h19v244h-19zM0 116h360v7H0z"/>
+  <path fill="#241939" d="M2-120h5v236H2zm8 0h4v236h-4zm334 0h6v236h-6zm10 0h3v236h-3z"/>
+  <path fill="#87516a" d="M19-120h2v236h-2zm321 0h1v236h-1zM0 121h360v2H0z"/>
+  <path fill="none" stroke="#17112c" stroke-width="1.5" d="M0 25Q66 68 143 17Q237 68 360 24"/>
+  <use href="#bulb" x="28" y="44"/><use href="#bulb" x="55" y="49"/><use href="#bulb" x="84" y="47"/>
+  <use href="#bulb" x="110" y="40"/><use href="#bulb" x="232" y="48"/><use href="#bulb" x="265" y="49"/>
+  <use href="#bulb" x="297" y="46"/><use href="#bulb" x="331" y="38"/>
+  <path fill="#21122e" d="M0 145h360v1H0zm0 19h360v3H0zm10-36h29v1H10zm304 10h46v2h-46z"/>
+  <path fill="#794960" d="M14 146h97v1H14zm223-12h40v2h-40zm9 14h88v1h-88zM76 158h33v1H76z"/>
+  <path fill="#140f27" d="M20 138h76v4H20zm225 0h78v5h-78zm-127 5h111v6H118z"/>
+  <!-- Lámpara -->
+  <circle fill="url(#glow)" cx="66" cy="100" r="66"/>
+  <path fill="#ffb671" opacity=".16" d="M40 102h52l20 45H19z"/>
+  <path fill="#261530" d="M64 67h4v60h5v5h8v6H51v-6h8v-5h5z"/>
+  <path fill="#ac5d5b" d="M65 101h2v27h-2zm-6 30h14v2H59zm-6 3h22v1H53z"/>
+  <path fill="#482038" d="M49 71h34v7h3v9h3v8h3v9H40v-9h3v-8h3v-9h3z"/>
+  <path fill="#ee855c" d="M51 73h30v6h3v9h3v8h3v6H42v-6h3v-8h3v-9h3z"/>
+  <path fill="#ffb468" d="M57 74h18v8h3v10h3v10H51V92h3V82h3z"/>
+  <path fill="#ffdc8d" d="M63 74h6v15h3v13H60V89h3z"/>
+  <path fill="#fff3b2" d="M42 100h48v2H42zm18 4h12v3H60z"/>
+  <!-- Parlante y películas -->
+  <path fill="#100d20" d="M275 77h43v63h-43z"/>
+  <path fill="#6e3b54" d="M276 78h39v58h-39z"/>
+  <path fill="#2a1e39" d="M277 80h36v56h-36z"/>
+  <path fill="#bc6d66" d="M276 78h38v1h-38zm0 2h1v52h-1z"/>
+  <circle fill="#120d22" cx="295" cy="95" r="10"/>
+  <circle fill="#674463" cx="295" cy="95" r="7"/>
+  <circle fill="#2b1c38" cx="295" cy="95" r="5"/>
+  <circle fill="#150d23" cx="295" cy="120" r="15"/>
+  <circle fill="#423051" cx="295" cy="120" r="12"/>
+  <circle fill="#21132e" cx="295" cy="120" r="8"/>
+  <rect fill="#b37983" x="291" y="90" width="4" height="2"/>
+  <path fill="#160f28" d="M253 133h44v6h5v6h-4v8h-44z"/>
+  <path fill="#b95258" d="M254 134h42v4h-42z"/><path fill="#694875" d="M258 140h42v4h-42z"/>
+  <path fill="#3c6974" d="M255 146h42v5h-42z"/>
+  <path fill="#ffc180" d="M257 135h2v2h-2zm6 0h16v1h-16zm1 6h5v2h-5zm26 0h4v1h-4zm-29 6h7v2h-7zm10 0h14v1h-14z"/>
+</svg>

@@ -10,11 +10,13 @@ Al entrar, la M y la V de mi firma se separan para formar mi nombre mientras se 
 
 ## Tres proyectos para explorar
 
-- [Filtros DNS y VPN](https://vigneauuu.github.io/portafolio/#proyecto-dns). El router muestra las puntuaciones de mi práctica. Cambia de perfil para comparar los resultados y abre la investigación para ver cómo calculé el índice.
-- [Teclea.io](https://vigneauuu.github.io/portafolio/#proyecto-teclea). Escribe con el teclado físico o pulsa «Probar teclado». En la lección puedes seguir la guía de dedos.
-- [MatiFlix](https://vigneauuu.github.io/portafolio/#proyecto-orsay). Cambia de pantalla en la TV para ver el catálogo, las series y los controles de audio y subtítulos.
+Cada proyecto se abre en una escena de Santiago. Toca el objeto ilustrado para saltar a la parte interactiva. Desde la barra superior puedes pasar de un proyecto a otro o volver a la galería.
 
-Los objetos se pueden girar con el mouse, el dedo o las flechas del visor. Mientras el visor está en pantalla, se actualiza al ritmo del navegador. Sin WebGL 2, se muestran vistas calculadas previamente a partir de los mismos modelos. Al recargar desde cualquier sección, vuelves al inicio y se repite la intro. Si abres un enlace directo a una sección o usas movimiento reducido, la intro se omite.
+- [Filtros DNS y VPN](https://vigneauuu.github.io/portafolio/#proyecto-dns). Cambia el perfil en el router o en el ranking global de DNS. El medidor desglosa el resultado en cinco factores. En el [mapa de calor](https://vigneauuu.github.io/portafolio/#comparar-dns), elige una celda para comparar los recuentos de una categoría.
+- [Teclea.io](https://vigneauuu.github.io/portafolio/#proyecto-teclea). Toca las teclas en pantalla o selecciona la frase para escribir con tu teclado. Las manos señalan qué dedo usar. La lección mide precisión y palabras por minuto.
+- [MatiFlix](https://vigneauuu.github.io/portafolio/#proyecto-orsay). Usa el mando para recorrer películas, series y opciones de audio y subtítulos. Puedes ampliar cada vista y seguir el [recorrido del archivo](https://vigneauuu.github.io/portafolio/#recorrido) desde mi PC a la tele.
+
+La galería y las fichas comparten el filtro DNS global y la pantalla de la tele que hayas seleccionado. Los objetos se pueden girar con el mouse, el dedo o las flechas del visor. Mientras el visor está en pantalla, se actualiza al ritmo del navegador. Sin WebGL 2, se muestran vistas calculadas previamente a partir de los mismos modelos. Al recargar desde cualquier sección, vuelves al inicio y se repite la intro. Si abres un enlace directo a una sección o usas movimiento reducido, la intro se omite.
 
 El portafolio también incluye Notas UDP, la tienda, los laboratorios de criptografía y mensajería, un archivo académico que se puede consultar por año y 37 herramientas vinculadas a ejemplos de uso. Se indica el alcance de cada proyecto y mi participación en los trabajos en equipo.
 
@@ -36,6 +38,7 @@ Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abr
 
 - `index.html` contiene el perfil, los proyectos, la experiencia laboral, las tecnologías y el contacto. Cada proyecto destacado tiene un enlace permanente.
 - `styles.css` contiene la composición adaptable. `world.css` define el paisaje, la navegación por proyectos y los ajustes de movimiento.
+- `css/projects.css` define las tres fichas. Los archivos `dns.css`, `teclea.css` y `orsay.css` contienen los estilos de cada demo. Las escenas combinan los modelos originales con dibujos SVG de la azotea, el escritorio y la sala en `assets/scene/`.
 - `app.js` conecta los módulos. `js/navigation.js` controla el menú, las vistas de casos de estudio y los ejemplos de uso de las herramientas.
 - `data.js` contiene los resultados del estudio, el teclado y las frases de la lección y las vistas del televisor.
 - `js/study-results.js` y `js/dns-explorer.js` presentan los resultados y la comparación por categoría.
@@ -53,7 +56,7 @@ La sección [Índice Compuesto de Confiabilidad Parental](https://vigneauuu.gith
 
 - La figura 4 (pág. 17) compara los registros A de ocho perfiles parentales, Quad9 Seguro y el DNS del proveedor residencial chileno. Los denominadores corresponden a los dominios evaluables en cada medición.
 - Las tablas 12 y 15 (págs. 24 y 26) separan los 543 dominios de la evaluación DNS, los 15 dominios comunes de los túneles VPN y los cuatro controles HTTPS de los proxies SOCKS5. Solo los dos primeros grupos tienen puntajes, cada uno en su propia escala.
-- La tabla 5 (pág. 13) documenta los pesos y bandas del índice. El medidor muestra el puntaje publicado, la banda y los valores de los cinco factores para cada perfil. El selector alterna entre la evaluación global de tres categorías y la de solo contenido adulto. El peso de cada factor se mantiene y cambia la eficacia medida.
+- La tabla 5 (pág. 13) documenta los pesos y bandas del índice. El medidor muestra el puntaje publicado, la banda y los valores de los cinco factores para cada perfil. El selector alterna entre la evaluación global de tres categorías y la de solo contenido adulto. El peso de cada factor se mantiene y cambia la eficacia medida. Como en la figura 12 (pág. 27), una barra muestra el puntaje elegido y un rombo marca el del otro alcance.
 
 [Repositorio de la práctica y datos agregados](https://github.com/vigneauuu/Practica_DNS_VPN)
 

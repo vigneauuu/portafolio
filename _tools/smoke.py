@@ -105,11 +105,13 @@ class Portfolio:
             links = row.locator('a').evaluate_all('els=>els.map(a=>a.href)')
             assert links and all(s.startswith('https://') for s in links), links
         self.fits()
-    def choose(self, name):
+    def choose(self, name, preview=False):
         control=self.find(f'[data-stop="{cases.index(name)}"]')
         self.activate(control)
         expect(control).to_have_attribute('aria-pressed','true')
         expect(self.find('[data-stop][aria-pressed=true]')).to_have_count(1)
+        if preview:
+            self.activate('.object-controls .act')
         visible=self.find('#proyectos article.world-project:visible')
         expect(visible).to_have_count(1)
         expect(visible).to_have_attribute('data-case',name)
@@ -144,11 +146,30 @@ class Portfolio:
         self.hash('proyectos')
         self.home()
         expect(self.find('#proyectos')).to_be_in_viewport()
+    def research(self):
+        expect(self.find('#dial-name')).to_have_text('Mullvad Familiar')
+        expect(self.find('.station-dns .case-item')).to_have_attribute('src',re.compile('dns1[.]webp$'))
+        self.activate('[data-score="adultTrust"]')
+        expect(self.find('#dial-score')).to_have_text('98,9')
+        self.activate('[data-score="trust"]')
+        expect(self.find('#dial-score')).to_have_text('97,8')
+        expect(self.find('#dial-factors li')).to_have_count(5)
+        self.activate('#indice-dns a[href="#comparar-dns"]')
+        self.hash('comparar-dns')
+        expect(self.find('#dns-matrix')).to_be_visible()
+        expect(self.find('#dns-matrix-body tr')).to_have_count(10)
+        self.fits()
     def typing(self):
         line=self.find('#typing-line')
         box=self.find('#typing-input')
         target=line.text_content()
         assert len(target)>6,target
+        self.activate('#mini-keyboard .active')
+        expect(box).to_have_value(target[:1])
+        if self.phone: expect(box).not_to_be_focused()
+        self.activate('#mini-keyboard [data-key="Backspace"]')
+        expect(box).to_have_value('')
+        self.activate('#typing-reset')
         self.activate('.typing-surface')
         expect(box).to_be_focused()
         self.p.keyboard.type(target[:3])
@@ -169,6 +190,7 @@ class Portfolio:
         expect(box).to_have_value('')
     def tv(self):
         img=self.find('#orsay-image')
+        expect(self.find('[data-orsay="series"]')).to_have_attribute('aria-pressed','true')
         seen=set()
         for mode in ['series','idioma','catalogo']:
             b=self.find(f'[data-orsay="{mode}"]')
@@ -182,13 +204,27 @@ class Portfolio:
             src=img.get_attribute('src')
             assert mode in src and src not in seen and img.get_attribute('alt'), src
             seen.add(src)
+        self.activate('.tv-viewport')
+        expect(self.find('.tv-dialog')).to_be_visible()
+        self.activate('.tv-zoom')
+        expect(self.find('.tv-zoom')).to_have_attribute('aria-pressed','true')
+        self.activate('[data-channel="-1"]')
+        expect(self.find('.tv-enlarged img')).to_have_attribute('src',re.compile('idioma'))
+        self.activate('.tv-close')
+        expect(self.find('.tv-dialog')).to_be_hidden()
+        for stage in self.find('.signal-stops button').all():
+            self.activate(stage)
+            expect(self.find('#'+stage.get_attribute('aria-controls'))).to_be_visible()
     def projects(self):
         for name in cases:
-            self.choose(name)
+            self.choose(name, preview=name in ('dns','orsay'))
             self.case(name)
+            if name=='dns': self.research()
             if name=='teclea': self.typing()
             if name=='orsay': self.tv()
             self.back(name)
+            if name=='dns': expect(self.find('.model-hint')).to_contain_text('DNS4EU Infantil')
+            if name=='orsay': expect(self.find('.model-hint')).to_contain_text('Audio y subtítulos')
         self.choose('dns')
         self.case('dns')
         for prev,nxt in zip(cases,cases[1:]+cases[:1]):
