@@ -48,6 +48,9 @@ export function initCity() {
     hero.style.removeProperty('--pan');
     hero.style.removeProperty('--rise');
   });
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle('offscreen', !entry.isIntersecting);
+  }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
   initMusic();
 }
 

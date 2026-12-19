@@ -1,5 +1,5 @@
 import { $, escapeHTML } from './dom.js?v=eda65346e763';
-import { DNS_PROFILES, VPN_RESULTS, INDEX_FACTORS } from '../data.js?v=e17aa8c551b9';
+import { DNS_PROFILES, VPN_RESULTS, INDEX_FACTORS } from '../data.js?v=330f8310926f';
 
 const scenarios = {
   dns: {

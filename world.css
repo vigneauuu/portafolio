@@ -179,7 +179,7 @@ body { background:var(--obs); }
 .train {position:absolute;left:50%;bottom:var(--bed);animation:crossing var(--duration,26s) linear infinite;will-change:transform;}
 .train img{max-width:none;height:var(--car);width:auto;image-rendering:pixelated;pointer-events:none}
 .train::after {content:"";position:absolute;left:-47px;bottom:24%;width:50px;height:27%;background:linear-gradient(90deg,transparent,#ffd7ad99);clip-path:polygon(0 0,100% 38%,100% 65%,0 100%);}
-.train:is(:hover,:focus-visible),.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.train:is(:hover,:focus-visible),.paused *,.paused *::before,.paused *::after,.intro-hero.offscreen *,.intro-hero.offscreen *::before,.intro-hero.offscreen *::after{animation-play-state:paused!important}
 .train:is(:hover,:focus-visible){filter:brightness(1.18)}
 @keyframes crossing{
   0%{transform:translateX(0)}

@@ -1,4 +1,4 @@
-import { DNS_DEFAULTS } from '../data.js?v=e17aa8c551b9';
+import { DNS_DEFAULTS } from '../data.js?v=330f8310926f';
 import { $, escapeHTML } from './dom.js?v=eda65346e763';
 
 function formatPct(num) {
@@ -134,7 +134,12 @@ export function initDnsExplorer({ categories, profiles }) {
   const comparison = $('#comparar-dns');
   if (location.hash === '#comparar-dns') comparison.open = true;
   // A second click on the same fragment doesn't trigger hashchange.
-  $('#indice-dns a').addEventListener('click', () => { comparison.open = true; });
+  $('#indice-dns a').addEventListener('click', () => {
+    comparison.open = true;
+    if (location.hash === '#comparar-dns') {
+      requestAnimationFrame(() => comparison.scrollIntoView({ block: 'start' }));
+    }
+  });
 
   catTabs?.addEventListener('click', event => {
     const btn = event.target.closest('.dns-cat-btn');

@@ -152,6 +152,7 @@ html:has(.tv-dialog[open]){overflow:hidden}
   background:var(--panel);
 }
 .signal-stops{
+  container-type:inline-size;
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   list-style:none;
@@ -211,8 +212,9 @@ html:has(.tv-dialog[open]){overflow:hidden}
 .signal-stops li:nth-child(3)::after{animation-delay:2s}
 @keyframes signal-packet {
   0%,32%,100%{opacity:0}
+  0%{transform:translateX(0)}
   3%,29%{opacity:1}
-  32%,100%{left:calc(150% - var(--sprite)*.44 - 6px)}
+  32%,100%{transform:translateX(calc(25cqi - var(--sprite)*.88 - 6px))}
 }
 .signal-detail{padding:22px var(--inset)}
 .signal-detail h4{margin:0 0 8px;font:600 clamp(18px,2vw,23px)/1.15 var(--display);color:var(--text)}

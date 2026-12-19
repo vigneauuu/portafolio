@@ -66,8 +66,6 @@ export function makeTV(T) {
       geo.computeVertexNormals();
       const mat = new T.MeshPhongMaterial({ vertexColors:true, specular, shininess:shine });
       const block = new T.Mesh(geo, mat);
-      block.castShadow = true;
-      block.receiveShadow = true;
       group.add(block);
     }
     return { shape, pad, finish };
@@ -82,15 +80,19 @@ export function makeTV(T) {
     return mesh;
   }
   function print(group,x,y,z,w,h,width,height,paint,axis) {
+    const scale = Math.max(width, height) > 1024 ? 0.5 : 1;
     const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
     const g = canvas.getContext('2d');
+    if (scale !== 1) g.scale(scale, scale);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     paint(g);
     const map = new T.CanvasTexture(canvas);
     map.colorSpace = T.SRGBColorSpace;
+    map.generateMipmaps = false;
+    map.minFilter = T.LinearFilter;
     const ink = new T.MeshBasicMaterial({ map, transparent:true, depthWrite:false, toneMapped:false });
     return panel(group,x,y,z,w,h,ink,axis);
   }

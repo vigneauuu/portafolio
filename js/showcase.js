@@ -138,9 +138,9 @@ export function initShowcase({ profiles, screens }) {
     const intro = $('.welcome').getAnimations?.()[0];
     if (intro) await intro.finished.catch(() => {});
     try {
-      const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
+      const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,stencil:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
       if (!gl) return;
-      const {createStudio}=await import('./scene/studio.js?v=7af66fccc117');
+      const {createStudio}=await import('./scene/studio.js?v=8cefd89e5940');
       studio=createStudio(canvas,gl,cases,views);
       studio.show(active);
       setLabel();

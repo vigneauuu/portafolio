@@ -119,8 +119,10 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSl
     if (!cap) return;
     const key = cap.dataset.key;
     if (key === 'Backspace') input.value = input.value.slice(0, -1);
-    else if (input.value.length < input.maxLength) input.value += key;
-    else return;
+    else if (input.value.length < input.maxLength) {
+      const expected = lines[index][input.value.length];
+      input.value += stripAccent[expected] === key ? expected : key;
+    } else return;
     update();
   });
 

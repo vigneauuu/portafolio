@@ -90,14 +90,14 @@ export function makeRouter(T) {
   shell.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
   shell.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
   shell.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-  group.add(new T.Mesh(shell,new T.MeshStandardMaterial({vertexColors:true,roughness:.59})));
+  group.add(new T.Mesh(shell,new T.MeshPhongMaterial({vertexColors:true,specular:0x2b2438,shininess:22})));
 
   function screen(w,h,width,height,x,y,z) {
     const canvas=document.createElement('canvas');
     canvas.width=w; canvas.height=h;
     const texture=new T.CanvasTexture(canvas);
     texture.colorSpace=T.SRGBColorSpace;
-    texture.anisotropy=4;
+    texture.anisotropy=2;
     const plane=place(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:texture}),x,y,z);
     return {ctx:canvas.getContext('2d'),texture,plane};
   }

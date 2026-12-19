@@ -17,12 +17,14 @@ export function makeKeyboard(THREE) {
     ArrowLeft:'←', ArrowRight:'→', ArrowUp:'↑', ArrowDown:'↓', Space:' ', Spacebar:' ',
     Comma:',', Minus:'-', Period:'.', Semicolon:'Ñ', AltGraph:'AltGr'
   };
+  const atlasW = 2048, atlasH = 1024;
   const atlas = document.createElement('canvas');
-  atlas.width = 2048;
-  atlas.height = 1024;
+  atlas.width = atlasW / 2;
+  atlas.height = atlasH / 2;
   const ctx = atlas.getContext('2d');
+  ctx.scale(0.5, 0.5);
   ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, atlas.width, atlas.height);
+  ctx.fillRect(0, 0, atlasW, atlasH);
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
 
@@ -46,7 +48,7 @@ export function makeKeyboard(THREE) {
           rgb.push(c.r * light, c.g * light, c.b * light);
           if (texture) {
             const [u,v,tw,td] = texture;
-            uv.push((u + tw * dx / w) / atlas.width, 1 - (v + td * dz / d) / atlas.height);
+            uv.push((u + tw * dx / w) / atlasW, 1 - (v + td * dz / d) / atlasH);
           } else uv.push(.99,.01);
         }
       }
@@ -80,8 +82,6 @@ export function makeKeyboard(THREE) {
       geometry.computeVertexNormals();
       const object = new THREE.Mesh(geometry, material);
       object.name = name;
-      object.castShadow = true;
-      object.receiveShadow = true;
       group.add(object);
       return object;
     }
@@ -169,8 +169,8 @@ export function makeKeyboard(THREE) {
 
   const map = new THREE.CanvasTexture(atlas);
   map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 4;
-  const plastic = new THREE.MeshStandardMaterial({vertexColors:true,map,roughness:.71});
+  map.anisotropy = 2;
+  const plastic = new THREE.MeshPhongMaterial({vertexColors:true,map,specular:0x241d30,shininess:16});
   base.mesh(plastic,'Chasis');
   const movable = caps.mesh(plastic,'Teclas');
   lamps.mesh(new THREE.MeshBasicMaterial({vertexColors:true}),'Indicadores');

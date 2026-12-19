@@ -46,6 +46,7 @@
   letter-spacing:0;text-shadow:0 .033em #a95162,0 .064em #421e42,.028em .064em #421e42;
 }
 .station h2::after{content:".";color:var(--accent)}
+.station-teclea h2::after{content:none}
 .station-dns h2{font-size:clamp(53px,5.7vw,80px)}
 .station-summary{font-size:clamp(16px,1.32vw,18px);line-height:1.5;color:#e7dff0;max-width:51ch;text-wrap:pretty}
 .station-summary strong{color:var(--text);font-weight:600}

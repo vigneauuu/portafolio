@@ -1,7 +1,7 @@
 import * as T from '../vendor/three.170.min.js?v=08fd7545d13d';
-import { makeKeyboard } from './keyboard.js?v=8a8e6d4fa039';
-import { makeRouter } from './router.js?v=6fba624a24f7';
-import { makeTV } from './tv.js?v=2407c94ca2fa';
+import { makeKeyboard } from './keyboard.js?v=109360fef23e';
+import { makeRouter } from './router.js?v=6a13e735cbf6';
+import { makeTV } from './tv.js?v=df7edeb5a07b';
 
 export function createStudio(canvas, gl, cases, screens) {
   const renderer = new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
@@ -24,16 +24,27 @@ export function createStudio(canvas, gl, cases, screens) {
   const cache = [];
   let textures,object,index,frame=null,visible=false,drag=null;
   let yaw=0, pitch=0, aim=0, elevation=0, last=null, time=0, drift=0, intro=0, pressed=0;
+  let shownCase=null, hasSize=false, quality=1, slowFrames=0;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const still=()=>motion.matches || document.documentElement.classList.contains('paused');
   let quiet=still();
 
   function render(now) {
     frame=null;
-    if (!visible || document.hidden || !object || !canvas.width || gl.isContextLost()) return;
+    if (!visible || document.hidden || !object || !hasSize || gl.isContextLost()) return;
     // One pose per display refresh. Run the clocks only while on screen.
-    const dt=quiet || last===null ? 0 : Math.min(.1,(now-last)/1000);
+    const raw=quiet || last===null ? 0 : now-last;
+    const dt=Math.min(.1,raw/1000);
     last=now;
+    if (!quiet && raw>0) {
+      if (raw>42 && quality>.72) {
+        if (++slowFrames>=6) {
+          quality=.72;
+          slowFrames=0;
+          resize();
+        }
+      } else slowFrames=0;
+    }
     time+=dt;
     // Hold the current sway under the pointer, then resume at the same phase.
     if (!drag) drift+=dt;
@@ -56,8 +67,9 @@ export function createStudio(canvas, gl, cases, screens) {
     if (index===2) object.userData.remote.rotation.x=Math.max(0,pressed-time);
     else object.userData.tick(time);
     renderer.render(stage,camera);
-    if (canvas.dataset.case !== cases[index]) {
-      canvas.dataset.case=cases[index];
+    if (shownCase !== cases[index]) {
+      shownCase=cases[index];
+      canvas.dataset.case=shownCase;
       canvas.parentElement.classList.add('webgl');
     }
     if (!quiet) request();
@@ -72,12 +84,15 @@ export function createStudio(canvas, gl, cases, screens) {
   function resize() {
     const {clientWidth:w,clientHeight:h}=canvas;
     if (w && h) {
-      const ratio=Math.min(devicePixelRatio,2,1280/w);
+      const ratio=Math.min(devicePixelRatio,1.5,960/w)*quality;
       const width=Math.round(w*ratio),height=Math.round(h*ratio);
       if (canvas.width!==width || canvas.height!==height) renderer.setSize(width,height,false);
+      hasSize=width>0 && height>0;
       camera.aspect=w/h;
       camera.updateProjectionMatrix();
       request();
+    } else {
+      hasSize=false;
     }
   }
   function show(next) {
@@ -97,7 +112,7 @@ export function createStudio(canvas, gl, cases, screens) {
       const loader = new T.TextureLoader();
       textures=screens.map(view=>loader.load(view.src,tex=>{
         tex.colorSpace=T.SRGBColorSpace;
-        tex.anisotropy=Math.min(4, renderer.capabilities.getMaxAnisotropy());
+        tex.anisotropy=Math.min(2, renderer.capabilities.getMaxAnisotropy());
         tex.needsUpdate=true;
         if (index===2) request();
       }));
@@ -143,6 +158,7 @@ export function createStudio(canvas, gl, cases, screens) {
   canvas.addEventListener('webglcontextlost',e=>{
     e.preventDefault();
     stop();
+    shownCase=null;
     delete canvas.dataset.case;
     canvas.parentElement.classList.remove('webgl');
   });
