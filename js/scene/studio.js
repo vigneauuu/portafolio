@@ -1,21 +1,14 @@
 import * as T from '../vendor/three.170.min.js?v=08fd7545d13d';
-import { makeKeyboard } from './keyboard.js?v=109360fef23e';
-import { makeRouter } from './router.js?v=6a13e735cbf6';
-import { makeTV } from './tv.js?v=df7edeb5a07b';
+import { makeKeyboard } from './keyboard.js?v=b6e53cecd23b';
+import { makeRouter } from './router.js?v=a6c9c22cf020';
+import { makeTV } from './tv.js?v=3d9372006537';
 
 export function createStudio(canvas, gl, cases, screens) {
-  const renderer = new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
+  const renderer = new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:gl.getContextAttributes().antialias,precision:'mediump'});
   const camera = new T.PerspectiveCamera(27,10/7,.1,60);
   const stage = new T.Scene();
   const rig = new T.Group();
-  stage.add(rig, new T.HemisphereLight(0xffedff,0xa678ac,1.35));
-  for (const [color,brightness,x,y,z] of [
-    [0xffdbb4,2.12,-4,5,4], [0xba9fff,1.2,4,3,2], [0xff6475,2.2,1,3,-4]
-  ]) {
-    const light = new T.DirectionalLight(color,brightness);
-    light.position.set(x,y,z);
-    stage.add(light);
-  }
+  stage.add(rig);
   const configs = [
     {build:makeRouter,center:1.47,angle:-.45,tilt:.35,distance:10.65},
     {build:makeKeyboard,center:.15,angle:-.3,tilt:.94,distance:7.88},
@@ -32,14 +25,15 @@ export function createStudio(canvas, gl, cases, screens) {
   function render(now) {
     frame=null;
     if (!visible || document.hidden || !object || !hasSize || gl.isContextLost()) return;
+    if (!quiet) request();
     // One pose per display refresh. Run the clocks only while on screen.
     const raw=quiet || last===null ? 0 : now-last;
     const dt=Math.min(.1,raw/1000);
     last=now;
     if (!quiet && raw>0) {
-      if (raw>42 && quality>.72) {
-        if (++slowFrames>=6) {
-          quality=.72;
+      if (raw>42 && quality>.75) {
+        if (++slowFrames>=10) {
+          quality=.75;
           slowFrames=0;
           resize();
         }
@@ -72,7 +66,6 @@ export function createStudio(canvas, gl, cases, screens) {
       canvas.dataset.case=shownCase;
       canvas.parentElement.classList.add('webgl');
     }
-    if (!quiet) request();
   }
   function request() {
     if (frame===null && visible && !document.hidden && object) frame=requestAnimationFrame(render);

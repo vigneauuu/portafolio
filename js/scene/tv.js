@@ -1,3 +1,5 @@
+import { sunsetMaterial } from './shade.js?v=2c94ef45c208';
+
 // Orsay. Profile sweeps form the bezel, pedestal and buttons. Each set of
 // rigid parts shares one vertex-coloured mesh to keep the draw count small.
 export function makeTV(T) {
@@ -25,7 +27,7 @@ export function makeTV(T) {
       colors.push(...col, ...col, ...col);
     }
     // Each ring is [width, height, corner radius, depth, edge colour].
-    function shape(cx, cy, cz, rings, axis = 'z', caps = true, resolution = 4) {
+    function shape(cx, cy, cz, rings, axis = 'z', caps = true, resolution = 3) {
       function orient(x, y, z) {
         if (axis === 'y') return [cx + x, cy + z, cz - y];
         if (axis === 'x') return [cx + z, cy + y, cz - x];
@@ -56,7 +58,7 @@ export function makeTV(T) {
         last = pts;
       });
     }
-    function pad(x, y, z, w, h, d, c, axis = 'z', radius = 0.02, segments = 2) {
+    function pad(x, y, z, w, h, d, c, axis = 'z', radius = 0.02, segments = 1) {
       shape(x,y,z,[[w,h,radius,0,c],[w,h,radius,d,c]],axis,true,segments);
     }
     function finish() {
@@ -64,7 +66,7 @@ export function makeTV(T) {
       geo.setAttribute('position', new T.Float32BufferAttribute(xyz,3));
       geo.setAttribute('color', new T.Float32BufferAttribute(colors,3));
       geo.computeVertexNormals();
-      const mat = new T.MeshPhongMaterial({ vertexColors:true, specular, shininess:shine });
+      const mat = sunsetMaterial(T, { specular, shininess:shine });
       const block = new T.Mesh(geo, mat);
       group.add(block);
     }
@@ -165,11 +167,14 @@ export function makeTV(T) {
   for(let i=0;i<5;i++) {
     dark.pad(2.14,.665+i*.15,-.003,.045,.10,.023,0x171422,'x',.018);
   }
-  for(let row=0;row<2;row++) for (let i=0;i<40;i++) {
-    dark.pad((i-19.5)*.074,2.24+row*.142,-.301,.032,.113,.008,0x090812,'z',.014,1);
-  }
+  print(tv,0,2.311,-.298,2.96,.27,592,54,g => {
+    g.fillStyle = '#090812';
+    for (let row = 0; row < 2; row++) {
+      for (let i = 0; i < 40; i++) g.fillRect(4 + i * 14.8, 3 + row * 28, 6.4, 22);
+    }
+  },'-z');
   for (const x of [-.56,.56]) for (const row of [-.04,.31]) {
-    dark.pad(x,1.6+row,-.302,.066,.066,.01,0x0a0915,'z',.035,3);
+    dark.pad(x,1.6+row,-.302,.066,.066,.01,0x0a0915,'z',.035,2);
   }
   dark.pad(-.91,1.09,-.314,1.02,.43,.03,0x120f19);
   print(tv,-.91,1.09,-.316,.96,.39,480,195,g => {
@@ -203,7 +208,7 @@ export function makeTV(T) {
     [2.44,1.41,3,.062,0x30273d],[2.39,1.367,3,.084,0x9c8090],
     [2.26,1.26,3,.10,0x32273e],[1.56,.86,3,.127,0x241d2b],
     [.9,.61,3,.14,0x47384c]
-  ],'y',true,14);
+  ],'y',true,10);
   casing.shape(0,0,-.076,[
     [.72,.49,.18,.11,0x201a2b],[.62,.435,.174,.16,0x514159],
     [.53,.365,.13,.28,0x352c42],[.57,.38,.13,.55,0x30293f]

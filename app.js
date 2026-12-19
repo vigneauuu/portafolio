@@ -10,7 +10,7 @@ import {
 } from './data.js?v=330f8310926f';
 import { $, bindCopy } from './js/dom.js?v=eda65346e763';
 import { initCity } from './js/city.js?v=017d97f05a90';
-import { initShowcase } from './js/showcase.js?v=a9f1cf4b2e2c';
+import { initShowcase } from './js/showcase.js?v=53b336c6ebc6';
 import { initTypingDemo } from './js/typing-demo.js?v=5b9ae084a32c';
 import { initDnsExplorer } from './js/dns-explorer.js?v=240efd85fb08';
 import { initStudyResults } from './js/study-results.js?v=c673e31c5ad2';

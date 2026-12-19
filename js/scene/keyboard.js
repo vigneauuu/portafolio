@@ -1,3 +1,5 @@
+import { sunsetMaterial } from './shade.js?v=2c94ef45c208';
+
 // MV·65. Units are in desk space. The front edge is +Z and the base rests at Y=0.
 export function makeKeyboard(THREE) {
   const group = new THREE.Group();
@@ -151,16 +153,16 @@ export function makeKeyboard(THREE) {
       ctx.font = 'bold ' + (label.length > 1 ? 43 : 72) + 'px monospace';
       ctx.fillText(label, u, v+2, units*105);
       const cap = (inset, dy, brightness, texArea=null) =>
-        caps.ring(x,y+dy,z,w-inset,d-inset,Math.max(.017,.031-inset*.125),c,brightness,2,texArea);
+        caps.ring(x,y+dy,z,w-inset,d-inset,Math.max(.017,.031-inset*.125),c,brightness,1,texArea);
       cap(.004,-.134,.33);
       cap(0,-.113,.55);
       cap(.022,-.053,.75);
       cap(.038,-.017,.92);
       cap(.051,-.004,1.12);
       cap(.065,0,1.08);
-      caps.finish(false,false,2);
-      caps.ring(x,y,z,w-.065,d-.065,.031-.065*.125,c === violet ? '#ffffff' : c,1,2,tex);
-      caps.finish(false,true,2);
+      caps.finish(false,false,1);
+      caps.ring(x,y,z,w-.065,d-.065,.031-.065*.125,c === violet ? '#ffffff' : c,1,1,tex);
+      caps.finish(false,true,1);
       if (home) caps.part(x,y,z+.066,.078,.006,.012,'#784a37',.006);
       keys.set(label.toLowerCase(), {start,end:caps.xyz.length,down:null});
       place+=units;
@@ -169,8 +171,7 @@ export function makeKeyboard(THREE) {
 
   const map = new THREE.CanvasTexture(atlas);
   map.colorSpace = THREE.SRGBColorSpace;
-  map.anisotropy = 2;
-  const plastic = new THREE.MeshPhongMaterial({vertexColors:true,map,specular:0x241d30,shininess:16});
+  const plastic = sunsetMaterial(THREE,{map,specular:0x241d30,shininess:16});
   base.mesh(plastic,'Chasis');
   const movable = caps.mesh(plastic,'Teclas');
   lamps.mesh(new THREE.MeshBasicMaterial({vertexColors:true}),'Indicadores');

@@ -1,4 +1,5 @@
 import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js?v=7d9147df2bcc';
+import { sunsetMaterial } from './shade.js?v=2c94ef45c208';
 
 // The LCD reads the same global scores as the full study in data.js.
 export function makeRouter(T) {
@@ -29,7 +30,7 @@ export function makeRouter(T) {
     }
   }
   function box(x,y,z,w,h,d,color,r=0,tilt=0) {
-    const geometry = r ? new RoundedBoxGeometry(w,h,d,2,r) : new T.BoxGeometry(w,h,d).toNonIndexed();
+    const geometry = r ? new RoundedBoxGeometry(w,h,d,r>.08?2:1,r) : new T.BoxGeometry(w,h,d).toNonIndexed();
     if (tilt) geometry.rotateX(tilt);
     solid(geometry,color,x,y,z);
   }
@@ -56,7 +57,7 @@ export function makeRouter(T) {
     const x=side*1.65;
     box(x,1.5,-.78,.38,.22,.49,charcoal,.055);
     const rod=(ry,height,r1,r2,color)=>{
-      const shape=new T.CylinderGeometry(r1,r2,height,16).toNonIndexed();
+      const shape=new T.CylinderGeometry(r1,r2,height,10).toNonIndexed();
       shape.translate(0,ry,0).rotateZ(-side*.17).rotateX(-.15);
       solid(shape,color,x,1.57,-.78);
     };
@@ -75,8 +76,8 @@ export function makeRouter(T) {
     box(x,1,-1.246,.36,.265,.014,dark);
     repeat(x-.125,.933,-1.257,.021,.08,.01,cream,7,[.041,0,0]);
   }
-  solid(new T.CylinderGeometry(.165,.165,.12,18).toNonIndexed().rotateX(Math.PI/2),dark,1.35,1,-1.2);
-  solid(new T.CylinderGeometry(.04,.04,.12,12).toNonIndexed().rotateX(Math.PI/2),cream,1.35,1,-1.22);
+  solid(new T.CylinderGeometry(.165,.165,.12,12).toNonIndexed().rotateX(Math.PI/2),dark,1.35,1,-1.2);
+  solid(new T.CylinderGeometry(.04,.04,.12,8).toNonIndexed().rotateX(Math.PI/2),cream,1.35,1,-1.22);
   box(1.535,.99,1.243,.34,.48,.12,dark,.05);
   box(1.535,1,1.318,.25,.36,.1,coral,.035,.2);
   const leds=[];
@@ -90,7 +91,7 @@ export function makeRouter(T) {
   shell.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
   shell.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
   shell.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-  group.add(new T.Mesh(shell,new T.MeshPhongMaterial({vertexColors:true,specular:0x2b2438,shininess:22})));
+  group.add(new T.Mesh(shell,sunsetMaterial(T,{specular:0x2b2438,shininess:22})));
 
   function screen(w,h,width,height,x,y,z) {
     const canvas=document.createElement('canvas');
