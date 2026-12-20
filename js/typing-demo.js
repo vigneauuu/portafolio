@@ -53,6 +53,14 @@ function initGallery() {
     }
   }
   for (const button of options) button.addEventListener('click', () => select(button));
+  $('#watch-class').addEventListener('click', () => {
+    const option = $('[aria-controls="teclea-class"]', picker);
+    select(option);
+    const movie = $('#teclea-class video');
+    movie.scrollIntoView({block:'center'});
+    movie.focus({preventScroll:true});
+    movie.play().catch(() => {}); // Los controles nativos siguen disponibles.
+  });
   picker.hidden = false;
   syncRoute();
   window.addEventListener('hashchange', syncRoute);
@@ -71,7 +79,7 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSl
   guide.insertAdjacentHTML('beforeend', glove(fingerSlots.filter(f => f.hand === 'right').reverse(), true));
   keyboard.innerHTML = kbRows.map(row => `<div class="kb-row">${row.map(k => {
     const key = escapeHTML(k);
-    return `<button type="button" class="kb-key" tabindex="-1" data-key="${key}">${k === ' ' ? 'Espacio' : key}</button>`;
+    return `<button type="button" class="kb-key" tabindex="-1" aria-label="${k === ' ' ? 'Espacio' : key.toUpperCase()}" data-key="${key}">${k === ' ' ? 'Espacio' : key}</button>`;
   }).join('')}</div>`).join('');
   keyboard.lastElementChild.insertAdjacentHTML('beforeend', `<button type="button" class="kb-key" tabindex="-1" data-key="Backspace" aria-label="Borrar">
     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5h13v14H9l-7-7zM12 9l6 6m0-6-6 6"/></svg>
@@ -82,6 +90,44 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSl
   let total = 0;
   let correct = 0;
   let previous = '';
+
+  const touch = matchMedia('(pointer: coarse) and (hover: none)');
+  const forcePractice = new URLSearchParams(location.search).get('teclado') === '1';
+  const title = $('#leccion :is(h2,h3)');
+  const hint = $('#leccion p');
+  const original = [title.textContent, hint.textContent, bench.getAttribute('aria-label')];
+  let exploring;
+  let lastKey = 'd';
+
+  function setMode() {
+    exploring = touch.matches && !forcePractice;
+    bench.classList.toggle('explore', exploring);
+    title.textContent = exploring ? 'Mira cómo funciona' : original[0];
+    hint.textContent = exploring ? 'Toca una tecla para ver qué dedo la usa' : original[1];
+    bench.setAttribute('aria-label', exploring ? 'Explorar el teclado' : original[2]);
+    if (exploring) input.blur();
+    input.disabled = input.hidden = exploring;
+    for (const node of bench.querySelectorAll('.demo-head,.typing-surface,.demo-foot,[data-key=Backspace]')) {
+      node.hidden = exploring;
+    }
+    $('#watch-class').hidden = !exploring;
+    for (const cap of keyboard.querySelectorAll('[data-key]')) cap.tabIndex = exploring ? 0 : -1;
+    if (exploring) {
+      bench.classList.remove('complete');
+      showFinger(lastKey, fingerMap[lastKey]);
+    } else render();
+  }
+
+  function showFinger(key, finger, complete = false) {
+    for (const cap of keyboard.querySelectorAll('[data-key]')) {
+      cap.classList.toggle('active', cap.dataset.key === key || (key === undefined && !complete && cap.dataset.key === 'Backspace'));
+    }
+    for (const slot of guide.querySelectorAll('[data-finger]')) {
+      slot.classList.toggle('active', slot.dataset.finger === finger);
+    }
+    $('#typing-key').textContent = complete ? '✓' : key === undefined ? '⌫' : key === ' ' ? 'Espacio' : key.toUpperCase();
+    $('#typing-finger').textContent = complete ? 'Completado' : finger || 'Corrige la frase';
+  }
 
   function render() {
     const target = lines[index];
@@ -100,14 +146,7 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSl
       return `<span class="${hit ? 'ch-ok' : 'ch-err'}">${ch}</span>`;
     }).join('');
 
-    for (const cap of keyboard.querySelectorAll('[data-key]')) {
-      cap.classList.toggle('active', cap.dataset.key === key || (!next && !complete && cap.dataset.key === 'Backspace'));
-    }
-    for (const slot of guide.querySelectorAll('[data-finger]')) {
-      slot.classList.toggle('active', slot.dataset.finger === finger);
-    }
-    $('#typing-key').textContent = complete ? '✓' : !next ? '⌫' : next === ' ' ? 'Espacio' : next.toUpperCase();
-    $('#typing-finger').textContent = complete ? 'Completado' : finger || 'Corrige la frase';
+    showFinger(key, finger, complete);
     $('#typing-progress').style.width = `${100 * typed.length / target.length}%`;
     const elapsed = performance.now() - started;
     const wpm = elapsed < 1000 ? 0 : Math.round(matches / 5 * 60000 / elapsed);
@@ -149,6 +188,11 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSl
     const cap = event.target.closest('[data-key]');
     if (!cap) return;
     const key = cap.dataset.key;
+    if (exploring) {
+      lastKey = key;
+      showFinger(key, fingerMap[key]);
+      return;
+    }
     if (key === 'Backspace') input.value = input.value.slice(0, -1);
     else if (input.value.length < input.maxLength) {
       const expected = lines[index][input.value.length];
@@ -165,7 +209,7 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSl
       (document.activeElement === input && !keyboard.contains(event.target));
   });
   bench.addEventListener('click', event => {
-    if (event.target.closest('button') && (useNativeKeyboard || !event.detail)) {
+    if (!exploring && event.target.closest('button') && (useNativeKeyboard || !event.detail)) {
       input.focus({preventScroll: true});
     }
   });
@@ -175,5 +219,7 @@ export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSl
     reset();
   });
   reset();
+  touch.addEventListener('change', setMode);
+  setMode();
   bench.hidden = false;
 }

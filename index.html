@@ -54,15 +54,15 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=5220463dac98">
-  <link rel="stylesheet" href="./world.css?v=138b55310d52">
+  <link rel="stylesheet" href="./world.css?v=aedfc70c2e38">
   <link rel="stylesheet" href="./css/stack.css?v=fa719590ac3a">
   <link rel="stylesheet" href="./court.css?v=81a427fbef42">
   <link rel="stylesheet" href="./css/projects.css?v=9c3fc5af7637">
   <link rel="stylesheet" href="./css/dns.css?v=a9617158ea67">
-  <link rel="stylesheet" href="./css/teclea.css?v=62de9b72ebdf">
+  <link rel="stylesheet" href="./css/teclea.css?v=6fe8e529ed98">
   <link rel="stylesheet" href="./css/orsay.css?v=d254b9f2a697">
   <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
-  <script type="module" src="./app.js?v=fba3ad073d3a"></script>
+  <script type="module" src="./app.js?v=d2e5b580a7d9"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -702,7 +702,7 @@
       <div class="wrap station-inner">
         <div class="case-heading" id="leccion">
           <h2>Prueba una lección</h2>
-          <p>Toca las teclas en pantalla o selecciona la frase para usar tu teclado.</p>
+          <p>Escribe la frase con tu teclado; la guía te muestra qué dedo usar.</p>
         </div>
 
         <div class="teclea-stage">
@@ -723,7 +723,7 @@
 
             <div class="typing-desk">
               <div class="finger-guide" id="finger-guide">
-                <div class="next-key">
+                <div class="next-key" aria-live="polite">
                   <span id="typing-key" aria-hidden="true"></span>
                   <span id="typing-finger"></span>
                 </div>
@@ -731,6 +731,7 @@
               <div class="mini-keyboard" id="mini-keyboard" role="group" aria-label="Teclado en pantalla"></div>
             </div>
 
+            <button type="button" id="watch-class" class="mini-btn" hidden>Ver la clase en video</button>
             <div class="demo-foot">
               <span class="typing-status" id="typing-status" role="status"></span>
               <div class="demo-controls">

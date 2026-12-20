@@ -301,3 +301,21 @@
   .typing-line { font-size: 17px; }
   .typing-status { max-width: 10ch; }
 }
+
+.teclea-credit {color:var(--muted);margin:24px 0 12px;max-width:76ch}
+.explore .kb-key {min-height:44px;min-width:44px}
+.explore .kb-key[data-key=" "] {grid-column:3 / span 6}
+.explore #watch-class {display:flex;margin:0 auto 18px;color:var(--accent)}
+@media(max-width:960px) {
+  .explore .typing-desk {grid-template-columns:minmax(0,1fr);gap:16px}
+  .explore .mini-keyboard {grid-row:auto}
+}
+@media(max-width:600px) {
+  .explore .mini-keyboard {grid-template-columns:repeat(5,minmax(44px,1fr));gap:9px 5px}
+  .explore .kb-row {display:contents}
+  .explore .kb-row:last-child::before {display:none}
+  .explore .kb-key[data-key=" "] {grid-column:3/-1}
+}
+@media(max-width:339px) {
+  .explore .mini-keyboard {column-gap:3px;padding-inline:3px}
+}

@@ -195,6 +195,18 @@ class Portfolio:
         expect(self.find('#dns-matrix-body tr')).to_have_count(10)
         self.fits()
     def typing(self):
+        if self.phone:
+            expect(self.find('#typing-input')).to_be_hidden()
+            expect(self.find('#typing-next')).to_be_hidden()
+            buttons = self.find('#mini-keyboard button:visible')
+            expect(buttons).to_have_count(28)
+            assert buttons.evaluate_all("els=>els.every(b=>b.offsetWidth>=44 && b.offsetHeight>=44 && b.getAttribute('aria-label'))")
+            self.activate('[data-key="d"]')
+            expect(self.find('#typing-finger')).to_have_text('Medio izq.')
+            expect(self.find('#typing-input')).not_to_be_focused()
+            self.activate('#watch-class')
+            expect(self.find('#teclea-class video')).to_be_in_viewport()
+            return
         line=self.find('#typing-line')
         box=self.find('#typing-input')
         target=line.text_content()

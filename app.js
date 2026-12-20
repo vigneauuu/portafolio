@@ -11,7 +11,7 @@ import {
 import { $, bindCopy } from './js/dom.js?v=eda65346e763';
 import { initCity } from './js/city.js?v=017d97f05a90';
 import { initShowcase } from './js/showcase.js?v=18e59d914746';
-import { initTypingDemo } from './js/typing-demo.js?v=0887440ab649';
+import { initTypingDemo } from './js/typing-demo.js?v=fb4faa4d756d';
 import { initDnsExplorer } from './js/dns-explorer.js?v=240efd85fb08';
 import { initStudyResults } from './js/study-results.js?v=4b41111a58fb';
 import { initOrsayViewer } from './js/orsay-viewer.js?v=0289a2630a1e';
