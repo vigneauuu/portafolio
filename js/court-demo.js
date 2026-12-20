@@ -1,5 +1,5 @@
 import { clamp, heldBall, launch, hoop, stageFor, step, swipe, STEP } from './court/physics.js?v=98d7a245b57f';
-import { createCourtArt } from './court/art.js?v=38dde499f19b';
+import { createCourtArt } from './court/art.js?v=8de3b897a3e1';
 import { courtSound } from './court/sound.js?v=c20c3c768295';
 
 // Keep the records for gesture-based play separate from the older control scheme.

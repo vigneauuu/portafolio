@@ -20,7 +20,7 @@ def resume(en):
 
 <style>
 @font-face {{font-family:Plex;src:url(assets/fonts/ibm-plex-sans-400-latin.woff2)}}
-@font-face {{font-family:Plex;font-weight:600;src:url(assets/fonts/ibm-plex-sans-600-latin.woff2)}}
+@font-face {{font-family:Plex;font-weight:600;src:url(assets/fonts/ibm-plex-sans-400-latin.woff2)}}
 @font-face {{font-family:Space;src:url(assets/fonts/space-grotesk-400-700-latin.woff2);font-weight:400 700}}
 @page {{size:A4;margin:16mm 18mm}}
 body {{margin:0;font:11pt/1.42 Plex;color:#242536}}

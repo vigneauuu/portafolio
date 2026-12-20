@@ -36,6 +36,8 @@ Con el mouse puedes hacer el mismo gesto. Con la cancha enfocada, usa las flecha
 
 ## Desarrollo local
 
+Antes de servir el sitio ejecuta `python3 _tools/version_assets.py`. Reúne las nueve hojas de estilo en `site.css` y actualiza los hashes de caché de CSS y JavaScript en ambos idiomas.
+
 Desde esta carpeta, ejecuta `python3 -m http.server 8790 --bind 127.0.0.1` y abre [la vista local](http://127.0.0.1:8790). El sitio usa HTML, CSS y módulos ES nativos.
 
 - `en.html` ofrece un resumen en inglés. Para regenerar ambos CV se usa `python3 _tools/cv.py` con Playwright y Chromium.

@@ -276,9 +276,14 @@ export function createCourtArt(canvas, invalidate) {
   function load(name) {
     const img = new Image();
     img.onload = () => { images[name] = img; invalidate(); };
-    img.src = './assets/scene/'+name+'.png';
+    img.src = './assets/scene/'+name+'.webp';
   }
-  for(const name of assets) load(name);
+  const preload = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    preload.disconnect();
+    for (const name of assets) load(name);
+  }, {rootMargin:'600px'});
+  preload.observe(canvas);
   document.fonts.ready.then(invalidate);
 
   function backdrop(g,place) {

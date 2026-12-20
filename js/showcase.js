@@ -157,7 +157,7 @@ export function initShowcase({ profiles, screens }) {
       studio=null;
       surface.classList.remove('webgl');
     }
-  },{rootMargin:'320px'});
+  },{rootMargin:'48px'});
   load.observe(surface);
 
   years.hidden=false;

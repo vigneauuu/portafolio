@@ -18,7 +18,8 @@
   <meta name="twitter:description" content="43.840 consultas DNS, una escuela de mecanografía y una Samsung antigua conectada a Jellyfin. Proyectos de Matías Vigneau en Santiago de Chile.">
   <meta name="twitter:image" content="https://vigneauuu.github.io/portafolio/vistas/portada.jpg">
   <link rel="preload" href="./assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/scene/santiago.png" as="image">
+  <link rel="preload" href="./assets/scene/santiago-movil.webp" media="(max-width:700px)" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="./assets/scene/santiago.webp" media="(min-width:701px)" as="image" type="image/webp" fetchpriority="high">
   <script>
     const navigationType = performance.getEntriesByType('navigation')[0]?.type
       ?? ['navigate', 'reload', 'back_forward'][performance.navigation?.type];
@@ -53,16 +54,9 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=5220463dac98">
-  <link rel="stylesheet" href="./world.css?v=aedfc70c2e38">
-  <link rel="stylesheet" href="./css/stack.css?v=fa719590ac3a">
-  <link rel="stylesheet" href="./court.css?v=b984c75f9368">
-  <link rel="stylesheet" href="./css/projects.css?v=d8f806f7346d">
-  <link rel="stylesheet" href="./css/dns.css?v=215f4857e109">
-  <link rel="stylesheet" href="./css/teclea.css?v=27f4e0605213">
-  <link rel="stylesheet" href="./css/orsay.css?v=d254b9f2a697">
+  <link rel="stylesheet" href="./site.css?v=2a01161463fc">
   <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
-  <script type="module" src="./app.js?v=e1761a397a9d"></script>
+  <script type="module" src="./app.js?v=fa49673d4aad"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -161,7 +155,7 @@
         <div class="viaduct">
           <div class="tracks"></div>
           <a href="#experiencia" class="train" aria-label="Conocer mi trabajo en el Metro de Santiago" title="Mi trabajo en el Metro">
-            <img src="./assets/scene/metro.png" alt="" draggable="false">
+            <img src="./assets/scene/metro.webp" alt="" draggable="false">
           </a>
           <div class="rail-front"></div>
         </div>
@@ -183,7 +177,7 @@
               Arrastra para girar
             </div>
             <div class="object-view">
-              <img class="model-poster" width="1080" height="756" src="./assets/scene/dns.webp" alt="">
+              <img fetchpriority="low" class="model-poster" width="1080" height="756" src="./assets/scene/dns.webp" alt="">
               <canvas aria-label="Modelo 3D interactivo" width="720" height="504" id="model" role="img"></canvas>
             </div>
             <div class="object-controls">
@@ -229,7 +223,7 @@
         <h3 class="other-heading">Más proyectos<span>.</span></h3>
         <div class="more-projects">
           <article class="project-small" data-areas="software">
-            <img class="mini-art" src="./assets/scene/notas.png" width="68" height="68" alt="" loading="lazy">
+            <img class="mini-art" src="./assets/scene/notas.webp" width="68" height="68" alt="" loading="lazy">
             <div>
               <div class="project-meta">Aplicación web <time class="project-date" datetime="2026-12">dic. 2026</time></div>
               <h3>Notas UDP</h3>
@@ -238,7 +232,7 @@
             </div>
           </article>
           <article class="project-small" data-areas="redes sistemas">
-            <img class="mini-art" src="./assets/scene/ssh.png" width="68" height="68" alt="" loading="lazy">
+            <img class="mini-art" src="./assets/scene/ssh.webp" width="68" height="68" alt="" loading="lazy">
             <div>
               <div class="project-meta">Laboratorio académico <time class="project-date" datetime="2026-11">nov. 2026</time></div>
               <h3>SSH y cifrado AES-GCM</h3>
@@ -247,7 +241,7 @@
             </div>
           </article>
           <article class="project-small" data-areas="redes sistemas">
-            <img class="mini-art" src="./assets/scene/rabbitmq.png" width="68" height="68" alt="" loading="lazy">
+            <img class="mini-art" src="./assets/scene/rabbitmq.webp" width="68" height="68" alt="" loading="lazy">
             <div>
               <div class="project-meta">Laboratorio en equipo <time class="project-date" datetime="2025">2025</time></div>
               <h3>Mensajería con RabbitMQ</h3>
@@ -845,7 +839,7 @@
         <figure class="tv-frame" id="televisor" aria-label="Demostración de la interfaz de MatiFlix">
           <div class="tv-set">
             <button type="button" class="tv-viewport" aria-label="Ampliar la vista de MatiFlix" aria-haspopup="dialog">
-              <img id="orsay-image" src="./assets/orsay-catalogo-real.svg" width="1280" height="720" alt="Vista de demostración de MatiFlix con carátulas de las películas del catálogo original." decoding="async">
+              <img loading="lazy" id="orsay-image" src="./assets/orsay-catalogo-real.svg" width="1280" height="720" alt="Vista de demostración de MatiFlix con carátulas de las películas del catálogo original." decoding="async">
             </button>
             <div class="tv-bezel" aria-hidden="true">SAMSUNG</div>
           </div>

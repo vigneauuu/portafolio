@@ -27,6 +27,7 @@
 @font-face{font-family:Jersey;src:url(./assets/fonts/jersey-10.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Silkscreen;src:url(./assets/fonts/silkscreen.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{
+  --city:url(./assets/scene/santiago.webp);--night:url(./assets/scene/noche.webp);
   --obs:#0c0b1c;--obs-ink:#fff2df;--coral:#ff9568;--soft:#d6d0e2;--obs-muted:#d1cade;--line:#35304a;--bar:78px;
   --pixel:Jersey,var(--display);--small-pixel:Silkscreen,var(--mono);--sunset:#ff996c;
 }
@@ -140,7 +141,7 @@ body { background:var(--obs); }
 .landscape{z-index:-2;transform-origin:72% 36%}
 .city{
   inset:-2.5% auto -2% 65%;width:auto;aspect-ratio:960/450;min-width:72%;transform:translate(calc(-48% + var(--pan,0px)),var(--rise,0px));
-  background:url(./assets/scene/santiago.png) center center / 100% 100% no-repeat;
+  background:var(--city) center center / 100% 100% no-repeat;
   image-rendering:pixelated;transition:filter .95s,transform .6s ease-out;
   mask-image:linear-gradient(90deg,transparent,black 25%);
 }
@@ -266,7 +267,7 @@ html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
 .job-icon {background:#311e32;border-color:#93526a;color:#ffae91;}
 .stack-tools button{border-radius:4px}
 .job-time b,.tool-detail a,.block-head .text-link,.bio-text a{color:#ffb188}
-.contact-section{position:relative;background:linear-gradient(90deg,#100d23 10%,#100d23eb 32%,#23163754),url(./assets/scene/santiago.png) center 68%/cover;}
+.contact-section{position:relative;background:linear-gradient(90deg,#100d23 10%,#100d23eb 32%,#23163754),var(--city) center 68%/cover;}
 .footer{background:#0d0b1b}
 @media(max-width:1060px){
   .intro-copy{width:48%}
@@ -303,7 +304,7 @@ html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
   .nav-contact .icon,.nav-cv .icon {display:none}
 }
 @media(max-width:700px){
-  :root{--bar:65px}
+  :root{--bar:65px;--city:url(./assets/scene/santiago-movil.webp);--night:url(./assets/scene/noche-movil.webp)}
   .site-nav{background:#131022f7;gap:0}
   .site-nav a{font-size:17px}
   .nav-contact{font-size:14px;padding:8px 12px;}
@@ -373,7 +374,7 @@ html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
 @media(prefers-reduced-motion:reduce){
   .entering .welcome,#pause,#replay{display:none}
 }
-.city::before{content:"";position:absolute;inset:0;background:url(./assets/scene/noche.png) center / 100% 100%;opacity:0;transition:opacity .9s;}
+.city::before{content:"";position:absolute;inset:0;background:var(--night) center / 100% 100%;opacity:0;transition:opacity .9s;}
 .night .city::before{opacity:1}
 @media(max-width:700px) {
   .city{height:auto;bottom:0;aspect-ratio:960/450;left:50%;width:clamp(770px,207vw,1060px)}
@@ -386,7 +387,7 @@ html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
 .turn-guide svg {color:var(--sunset)}
 .stage {padding-top:6px}
 .object-controls {margin-top:0}
-body:has(.intro-hero.night) .contact-section{background-image:linear-gradient(90deg,#100d23 10%,#100d23e0 33%,#23163754),url(./assets/scene/noche.png)}
+body:has(.intro-hero.night) .contact-section{background-image:linear-gradient(90deg,#100d23 10%,#100d23e0 33%,#23163754),url(./assets/scene/noche.webp)}
 @media(max-width:700px){
  .turn-guide{margin-top:10px;font-size:11px}
  .stage{padding-top:7px}

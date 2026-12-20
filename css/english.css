@@ -1,29 +1,29 @@
-.header-inner{display:flex;justify-content:space-between}
-.header-actions a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
-.train{animation:none}
-.section-block h2 {margin-bottom:22px}
-.section-block p{max-width:64ch;font-size:17px;line-height:1.55;color:var(--soft);margin:10px 0}
-.section-block a,.intro-actions a:not(.action){
+:where(html[lang="en"]) .header-inner {display:flex;justify-content:space-between}
+:where(html[lang="en"]) .header-actions a {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+:where(html[lang="en"]) .train {animation:none}
+:where(html[lang="en"]) .section-block h2 {margin-bottom:22px}
+:where(html[lang="en"]) .section-block p {max-width:64ch;font-size:17px;line-height:1.55;color:var(--soft);margin:10px 0}
+:where(html[lang="en"]) .section-block a,:where(html[lang="en"]) .intro-actions a:not(.action) {
   display:inline-flex;align-items:center;min-height:44px;
   color:#ffc49e;font-weight:500;margin-right:1em
 }
-.section-block a:hover,.intro-actions a:not(.action):hover{color:white;text-decoration:underline}
-#projects article{
+:where(html[lang="en"]) .section-block a:hover,:where(html[lang="en"]) .intro-actions a:not(.action):hover {color:white;text-decoration:underline}
+:where(html[lang="en"]) #projects article {
   display:grid;grid-template-columns:minmax(200px,36%) 1fr;align-items:center;
   gap:6%;border-top:1px solid var(--line);padding-block:32px;
 }
-#projects article img{max-width:100%;height:auto}
-#projects h3 {font:600 clamp(27px,3vw,44px)/1.05 var(--display);margin-top:12px;letter-spacing:-.04em}
-.jobs p+h3{margin-top:26px}
-.jobs h3{font-size:22px;letter-spacing:-.03em}
-.jobs h3:first-child + p{color:#ffbc91}
+:where(html[lang="en"]) #projects article img {max-width:100%;height:auto}
+:where(html[lang="en"]) #projects h3 {font:600 clamp(27px,3vw,44px)/1.05 var(--display);margin-top:12px;letter-spacing:-.04em}
+:where(html[lang="en"]) .jobs p+h3 {margin-top:26px}
+:where(html[lang="en"]) .jobs h3 {font-size:22px;letter-spacing:-.03em}
+:where(html[lang="en"]) .jobs h3:first-child + p {color:#ffbc91}
 @media(max-width:700px) {
-  .header-actions {gap:12px}
-  .specialties {font-size:clamp(16px,5vw,22px)}
-  .intro-actions a:not(.action) {margin:0 0 0 4px}
-  #projects article{display:block;padding-block:24px}
-  #projects article img{display:block;max-width:min(100%,360px);margin:0 auto 10px}
-  .section-block p{font-size:16px}
+  :where(html[lang="en"]) .header-actions {gap:12px}
+  :where(html[lang="en"]) .specialties {font-size:clamp(16px,5vw,22px)}
+  :where(html[lang="en"]) .intro-actions a:not(.action) {margin:0 0 0 4px}
+  :where(html[lang="en"]) #projects article {display:block;padding-block:24px}
+  :where(html[lang="en"]) #projects article img {display:block;max-width:min(100%,360px);margin:0 auto 10px}
+  :where(html[lang="en"]) .section-block p {font-size:16px}
 }
-a .icon{width:16px;height:16px;vertical-align:middle}
-a:not(.action) .icon{margin-left:5px}
+:where(html[lang="en"]) a .icon {width:16px;height:16px;vertical-align:middle}
+:where(html[lang="en"]) a:not(.action) .icon {margin-left:5px}
