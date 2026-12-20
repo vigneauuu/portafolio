@@ -12,7 +12,7 @@ export function initCourtDemo() {
   const id = name => document.getElementById('court-'+name);
   const canvas = id('canvas'), figure = document.getElementById('cancha');
   const panel = figure.querySelector('.arcade');
-  const origin = id('origin');
+  const origin = id('origin'), strip = id('strip');
   const modes = [...panel.querySelectorAll('[data-mode]')];
   const scenes = [...panel.querySelectorAll('[data-scene]')];
   const dialog = id('dialog'), expand = id('expand'), pause = id('pause');
@@ -38,7 +38,7 @@ export function initCourtDemo() {
     remainder=0;
   }
   function syncOrigin() {
-    origin.hidden=!ready();
+    origin.hidden=strip.hidden=!ready();
     if (origin.hidden || pointer) return;
     const {x,y}=heldBall(g.stage,g.aim);
     origin.style.left=(100*x/canvas.width)+'%';
@@ -231,10 +231,9 @@ export function initCourtDemo() {
     sound('throw');
     refresh();
   }
-  // touch-action is decided before pointerdown. Only the ball's hit area
-  // reserves the gesture in the page. The modal can use the entire court.
+  // Solo el círculo y la franja reservan el gesto antes de pointerdown.
   function begin(e) {
-    if (e.pointerType==='touch' && !dialog.open && e.target!==origin) return;
+    if (e.pointerType==='touch' && !dialog.open && e.target===canvas) return;
     if (!e.isPrimary || e.button!==0 || !ready() || pointer) return;
     canvas.focus({preventScroll:true});
     pointer={id:e.pointerId,x:e.clientX,y:e.clientY,unit:480/canvas.getBoundingClientRect().width};
@@ -246,6 +245,7 @@ export function initCourtDemo() {
   }
   canvas.addEventListener('pointerdown',begin);
   origin.addEventListener('pointerdown',begin);
+  strip.addEventListener('pointerdown',begin);
   function drag(e) {
     if (pointer?.id!==e.pointerId) return;
     const {x,y,unit}=pointer;
@@ -289,6 +289,11 @@ export function initCourtDemo() {
   });
   panel.addEventListener('keydown',e=>{
     if (e.key!=='Escape') return;
+    if (dialog.open) {
+      e.preventDefault();
+      dialog.close();
+      return;
+    }
     if ((g.menu && !g.ended) || (g.ended && g.menu!=='result')) {
       e.preventDefault();
       menu(null);
@@ -324,14 +329,17 @@ export function initCourtDemo() {
     });
   });
 
+  let pagePosition;
+  const help = tip.innerHTML;
   function sizeButton(open) {
-    expand.title=open ? 'Reducir cancha' : 'Ampliar cancha';
-    expand.setAttribute('aria-label',expand.title);
+    expand.textContent = open ? 'Salir' : 'Jugar a pantalla completa';
+    tip.innerHTML = open ? 'Desliza y suelta desde cualquier punto' : help;
     expand.setAttribute('aria-expanded',String(open));
   }
   expand.onclick=()=>{
     if (dialog.open) return dialog.close();
     cancelAim();
+    pagePosition={top:scrollY,hash:location.hash};
     figure.style.height=figure.offsetHeight+'px';
     dialog.append(panel);
     dialog.showModal();
@@ -343,7 +351,10 @@ export function initCourtDemo() {
     cancelAim();
     figure.style.height='';
     sizeButton(false);
-    expand.focus({preventScroll:true});
+    if (pagePosition.hash === location.hash) {
+      expand.focus({preventScroll:true});
+      window.scrollTo({top:pagePosition.top,behavior:'instant'});
+    }
   });
   window.addEventListener('hashchange',()=>{if(dialog.open) dialog.close();});
   function visibility() {
