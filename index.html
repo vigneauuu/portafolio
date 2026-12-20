@@ -22,7 +22,9 @@
   <script>
     const navigationType = performance.getEntriesByType('navigation')[0]?.type
       ?? ['navigate', 'reload', 'back_forward'][performance.navigation?.type];
-    if (navigationType === 'reload') {
+    // A suspended tab may be rebuilt with the navigation type of a reload.
+    const resumingTab = history.state?.mvReading?.url === location.href;
+    if (!resumingTab && navigationType === 'reload') {
       // Clear the previous section before the browser resolves :target or restores scroll.
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
       const restoration = history.scrollRestoration;
@@ -39,7 +41,7 @@
         });
       }, {once: true});
     }
-    if (!location.hash && navigationType !== 'back_forward' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!resumingTab && !location.hash && navigationType !== 'back_forward' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('entering');
     }
   </script>
@@ -57,7 +59,7 @@
   <link rel="stylesheet" href="./css/teclea.css?v=a9e4a3e2a8cd">
   <link rel="stylesheet" href="./css/orsay.css?v=d254b9f2a697">
   <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
-  <script type="module" src="./app.js?v=9cd38f01c9e2"></script>
+  <script type="module" src="./app.js?v=ec83ecd80179"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

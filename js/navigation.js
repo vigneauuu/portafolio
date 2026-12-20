@@ -82,6 +82,48 @@ function initTools() {
   select('python');
 }
 
+// A fragment records the last link, not where the reader stopped scrolling.
+// Keep the bookmark on this history entry only, including after tab eviction.
+function initReadingPosition() {
+  let leaving = false;
+  let saved = history.state?.mvReading;
+  function remember() {
+    if (leaving || saved) return;
+    const sections = document.querySelectorAll('.home > section[id], article.station, #contacto');
+    const anchor = [...sections].find(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top <= 0 && rect.bottom > 0;
+    });
+    saved = {
+      url: location.href, y: Math.max(0, scrollY),
+      id: anchor?.id, top: anchor?.getBoundingClientRect().top
+    };
+    history.replaceState({...history.state, mvReading: saved}, '');
+  }
+  function resume() {
+    if (!saved || document.hidden) return;
+    const point = saved;
+    saved = null;
+    const state = {...history.state};
+    delete state.mvReading;
+    history.replaceState(state, '');
+    // Allow WebKit to finish its own fragment scroll before correcting it.
+    requestAnimationFrame(() => {
+      if (document.hidden || location.href !== point.url) return;
+      const anchor = point.id && document.getElementById(point.id);
+      const top = anchor?.offsetHeight ? scrollY + anchor.getBoundingClientRect().top - point.top : point.y;
+      if (Math.abs(top - scrollY) > 1) window.scrollTo({top, behavior:'instant'});
+    });
+  }
+  // Ordinary navigation and explicit reload fire pagehide before visibilitychange.
+  window.addEventListener('pagehide', () => { leaving = true; });
+  window.addEventListener('pageshow', () => { leaving = false; resume(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) remember();
+    else resume();
+  });
+}
+
 export function initNavigation() {
   const header = $('.site-header');
   const menu = $('#menu');
@@ -152,6 +194,7 @@ export function initNavigation() {
     setMenu(false);
     update();
   }
+  initReadingPosition();
   initTools();
   route();
   window.addEventListener('hashchange', route);

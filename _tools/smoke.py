@@ -110,8 +110,7 @@ class Portfolio:
     def model(self,name):
         # A valid project name and working controls can still hide a blank canvas.
         canvas=self.find('.webgl #model')
-        if not canvas.count():
-            expect(self.find('.model-poster')).to_be_visible()
+        if not canvas.count() and self.find('.model-poster').is_visible():
             return
         self.p.wait_for_function("""name => {
             const model = document.getElementById('model')
@@ -286,6 +285,27 @@ class Portfolio:
             assert self.p.url == base, self.p.url
             self.p.wait_for_function('scrollY === 0')
             assert self.p.evaluate('!!window.sawIntro') == (opt.motion != 'reduce')
+    def resume_tab(self):
+        # Simulate Safari restoring a stale fragment after the reader scrolled away.
+        self.menu('experiencia')
+        self.p.evaluate("""() => {
+          scrollTo({top:0, behavior:'instant'});
+          Object.defineProperty(document,'hidden',{configurable:true,value:true});
+          document.dispatchEvent(new Event('visibilitychange'));
+          document.querySelector('#experiencia').scrollIntoView({behavior:'instant'});
+          delete document.hidden;
+          document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        self.p.wait_for_function("scrollY === 0 && location.hash === '#experiencia'")
+        # A discarded tab can come back as a reload with its history entry intact.
+        self.p.evaluate("""() => {
+          document.querySelector('#herramientas').scrollIntoView({behavior:'instant'});
+          Object.defineProperty(document,'hidden',{configurable:true,value:true});
+          document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        self.p.reload(wait_until='load')
+        expect(self.find('#stack-title')).to_be_in_viewport()
+        self.p.wait_for_function("!history.state?.mvReading && location.hash === '#experiencia'")
     def detail(self,key):
         info=self.find('.tool-detail')
         expect(info).to_be_visible()
@@ -374,6 +394,8 @@ class Portfolio:
         step('3 casos, teclado, controles de TV, hashes directos, atrás y adelante')
         self.reload_home()
         step('Recarga desde una ficha y desde el pie de la portada')
+        self.resume_tab()
+        step('Reanudación de pestaña con fragmento anterior')
         for s in sections: self.menu(s)
         self.court()
         self.activate('.nav-contact')
