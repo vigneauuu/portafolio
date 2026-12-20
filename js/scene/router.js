@@ -98,8 +98,9 @@ export function makeRouter(T) {
     canvas.width=w; canvas.height=h;
     const texture=new T.CanvasTexture(canvas);
     texture.colorSpace=T.SRGBColorSpace;
-    texture.anisotropy=2;
+    texture.anisotropy=4;
     const plane=place(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:texture}),x,y,z);
+    plane.renderOrder = -1;
     return {ctx:canvas.getContext('2d'),texture,plane};
   }
   const label=screen(560,272,1.73,.84,-.02,1.466,.1);

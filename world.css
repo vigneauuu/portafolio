@@ -212,10 +212,9 @@ body { background:var(--obs); }
 .world-project,.stage { min-width:0; }
 .stage {position:relative;isolation:isolate;}
 .object-view {position:relative;aspect-ratio:10/7;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
-.object-view::before,.object-view::after{content:"";position:absolute;inset:0;z-index:-1}
-.object-view::before{background:radial-gradient(ellipse,var(--light),transparent 69%);opacity:.35;}
-.object-view::after{background:linear-gradient(90deg,#ccadda42 1px,transparent 1px) 50% 50% / 43px 43px,linear-gradient(0deg,#ccadda42 1px,transparent 1px) 50% 50% / 43px 43px;
-  transform:perspective(300px) rotateX(62deg);transform-origin:center 74%;mask-image:radial-gradient(ellipse 62% 38% at 50% 69%,black 3%,transparent 85%);}
+.object-view::before,.object-view::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.object-view::before{inset:0;background:radial-gradient(ellipse,var(--light),transparent 69%);opacity:.27;}
+.object-view::after{inset:80% 17% 4%;background:radial-gradient(ellipse,#020111aa,transparent 70%)}
 .model-poster,#model {width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none;}
 #model{opacity:0}
 .webgl #model {opacity:1;cursor:grab;pointer-events:auto}
@@ -230,7 +229,7 @@ body { background:var(--obs); }
 .world-label h3,.other-heading,.academic-history h3 {font:650 clamp(32px,3.5vw,50px)/1.05 var(--display);letter-spacing:-.05em;margin:14px 0 17px;}
 .world-label p {color:#d2ccde;font-size:clamp(16px,1.3vw,18px);line-height:1.55;margin-bottom:14px;text-wrap:pretty;}
 .world-label strong {color:#ffcc98;font-weight:600}
-.world-tech{color:#bbaacd;}
+.world-tech{color:#bbaacd;margin-top:22px;}
 .world-links {display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:18px;align-items:center;}
 .world-links a{display:inline-flex;align-items:center;gap:5px;color:#f7d1bf;font-size:15px;font-weight:500;padding:6px 0;}
 .world-links a:first-child{color:var(--obs-ink);border-bottom:2px solid var(--sunset);font-size:17px}
@@ -320,10 +319,12 @@ html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
   .object-view {max-width:445px;margin:auto}
   .object-controls {margin-top:0}
   .model-hint {margin-top:10px}
-  .world-label {padding-top:27px;}
+  .world-label {padding-top:19px;}
+  .world-tech{margin-top:15px}
   .world-no,.world-tech,.project-date{font-size:12px;}
-  .world-label h3{font-size:35px;margin-block:10px 13px}
-  .world-links{gap:6px 17px;margin-top:15px}
+  .world-label h3{font-size:35px;margin-block:8px 10px}
+  .world-label p{margin-bottom:6px;line-height:1.44}
+  .world-links{margin-top:6px}
   .world-links a:first-child{font-size:16px}
   .other-heading{margin-top:42px}
   .history-list li{grid-template-columns:1fr;gap:7px}

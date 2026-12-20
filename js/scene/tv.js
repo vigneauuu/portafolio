@@ -93,8 +93,6 @@ export function makeTV(T) {
     paint(g);
     const map = new T.CanvasTexture(canvas);
     map.colorSpace = T.SRGBColorSpace;
-    map.generateMipmaps = false;
-    map.minFilter = T.LinearFilter;
     const ink = new T.MeshBasicMaterial({ map, transparent:true, depthWrite:false, toneMapped:false });
     return panel(group,x,y,z,w,h,ink,axis);
   }
@@ -128,12 +126,12 @@ export function makeTV(T) {
     [4.05,2.286,.021,.145,0x100e19],[4.02,2.256,.015,.138,0x715265]
   ],'z',false,4);
   const screen = new T.MeshBasicMaterial({color:0x0c0715,toneMapped:false});
-  panel(tv,0,sy,.136,4.026,4.026*9/16,screen);
+  panel(tv,0,sy,.136,4.026,4.026*9/16,screen).renderOrder = -1;
   tv.userData.setScreen = texture => {
     if (texture) texture.colorSpace = T.SRGBColorSpace;
+    if (!screen.map) screen.needsUpdate = true;
     screen.map = texture || null;
     screen.color.setHex(texture ? 0xffffff : 0x0c0715);
-    screen.needsUpdate = true;
   };
   print(tv,0,sy,.137,4.022,2.261,512,288,g => {
     const gradient = g.createLinearGradient(0,0,470,380);

@@ -105,11 +105,34 @@ class Portfolio:
             links = row.locator('a').evaluate_all('els=>els.map(a=>a.href)')
             assert links and all(s.startswith('https://') for s in links), links
         self.fits()
+    def model(self,name):
+        # A valid project name and working controls can still hide a blank canvas.
+        canvas=self.find('.webgl #model')
+        if not canvas.count():
+            expect(self.find('.model-poster')).to_be_visible()
+            return
+        self.p.wait_for_function("""name => {
+            const model = document.getElementById('model')
+            return model.dataset.case === name &&
+              model.width >= Math.min(1080,model.clientWidth * Math.max(2,devicePixelRatio))
+        }""",arg=name)
+        painted=canvas.evaluate("""async model => {
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+            const c=document.createElement('canvas')
+            c.width=40
+            c.height=28
+            const ctx=c.getContext('2d')
+            ctx.drawImage(model,0,0,c.width,c.height)
+            const rgba=ctx.getImageData(0,0,c.width,c.height).data
+            return rgba.some((v,i)=>i%4===3 && v>128)
+        }""")
+        assert painted, f'El modelo {name} quedó transparente al detenerse'
     def choose(self, name, preview=False):
         control=self.find(f'[data-stop="{cases.index(name)}"]')
         self.activate(control)
         expect(control).to_have_attribute('aria-pressed','true')
         expect(self.find('[data-stop][aria-pressed=true]')).to_have_count(1)
+        self.model(name)
         if preview:
             self.activate('.object-controls .act')
         visible=self.find('#proyectos article.world-project:visible')
@@ -148,7 +171,7 @@ class Portfolio:
         expect(self.find('#proyectos')).to_be_in_viewport()
     def research(self):
         expect(self.find('#dial-name')).to_have_text('Mullvad Familiar')
-        expect(self.find('.station-dns .case-item')).to_have_attribute('src',re.compile('dns1[.]webp$'))
+        expect(self.find('#study-chart [data-rank="1"]')).to_have_attribute('aria-pressed','true')
         self.activate('[data-score="adultTrust"]')
         expect(self.find('#dial-score')).to_have_text('98,9')
         self.activate('[data-score="trust"]')

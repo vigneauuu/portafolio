@@ -21,10 +21,9 @@ export function makeKeyboard(THREE) {
   };
   const atlasW = 2048, atlasH = 1024;
   const atlas = document.createElement('canvas');
-  atlas.width = atlasW / 2;
-  atlas.height = atlasH / 2;
+  atlas.width = atlasW;
+  atlas.height = atlasH;
   const ctx = atlas.getContext('2d');
-  ctx.scale(0.5, 0.5);
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, atlasW, atlasH);
   ctx.textBaseline = 'middle';
@@ -186,12 +185,12 @@ export function makeKeyboard(THREE) {
     active.add(cap);
     return true;
   };
-  group.userData.tick = time => {
+  group.userData.tick = (time, quiet) => {
     if (!active.size) return false;
     let moved = false;
     for (const cap of active) {
       if (cap.down === null) cap.down = time;
-      const dt = Math.max(0,time - cap.down);
+      const dt = quiet ? .232 : Math.max(0,time - cap.down);
       const dip = dt < .072 ? 1 : Math.pow(Math.max(0,1-(dt-.072)/.16),2);
       if (dt >= .232) active.delete(cap);
       if (cap.dip === dip) continue;
@@ -203,7 +202,7 @@ export function makeKeyboard(THREE) {
       moved = true;
     }
     if (moved) position.needsUpdate = true;
-    return moved;
+    return active.size > 0;
   };
   return group;
 }

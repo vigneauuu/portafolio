@@ -50,14 +50,14 @@
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=42e5048f1adc">
-  <link rel="stylesheet" href="./world.css?v=ed512df43b88">
+  <link rel="stylesheet" href="./world.css?v=f1c440d03f8c">
   <link rel="stylesheet" href="./court.css?v=33eb447b811a">
-  <link rel="stylesheet" href="./css/projects.css?v=d20da0e23566">
+  <link rel="stylesheet" href="./css/projects.css?v=d8f806f7346d">
   <link rel="stylesheet" href="./css/dns.css?v=88bd0451b4a9">
   <link rel="stylesheet" href="./css/teclea.css?v=a9e4a3e2a8cd">
   <link rel="stylesheet" href="./css/orsay.css?v=d254b9f2a697">
   <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
-  <script type="module" src="./app.js?v=ed982fd52d21"></script>
+  <script type="module" src="./app.js?v=e8e58a87f2e1"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -187,15 +187,33 @@
           <div class="chapters">
             <article class="world-project" data-case="dns">
               <img class="plain-model" src="./assets/scene/dns.webp" alt="" width="1080" height="756" loading="lazy">
-              <div class="world-label"><span class="world-no">Investigación · Práctica I, UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span><h3>Filtros DNS y VPN</h3><p>¿El filtro bloqueó el sitio o la página estaba caída? Para distinguirlo, programé una herramienta en Python e hice 43.840 consultas DNS.</p><p class="world-proof">Con esos datos diseñé un índice de confiabilidad parental de cinco factores. DNS4EU Infantil lideró la comparación global de DNS con <strong>97,8 de 100 puntos.</strong></p><div class="world-tech">Python · SQLite · pytest · Wireshark</div><div class="world-links"><a href="#proyecto-dns">Explorar investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a><a href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
+              <div class="world-label">
+                <span class="world-no">Práctica I · UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span>
+                <h3>Filtros DNS y VPN</h3>
+                <p>¿Cómo distinguir un bloqueo de una página caída? Programé una herramienta en Python y diseñé un índice de <strong>0 a 100</strong> para comparar filtros parentales.</p>
+                <div class="world-links"><a href="#proyecto-dns">Ver investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
+                <div class="world-tech">Python · SQLite · pytest · Wireshark</div>
+              </div>
             </article>
             <article class="world-project" data-case="teclea">
               <img class="plain-model" src="./assets/scene/teclea.webp" alt="" width="1080" height="756" loading="lazy">
-              <div class="world-label"><span class="world-no">Aplicación web · Proyecto personal <time class="project-date" datetime="2026-11">nov. 2026</time></span><h3>Teclea.io</h3><p>Creé una escuela de mecanografía en español. Al escribir, dos manos en pantalla muestran qué dedo usar en tu teclado.</p><p class="world-proof">Organicé 18 clases en 7 unidades. También puedes medir tu velocidad y precisión o retar a alguien a un duelo en vivo.</p><div class="world-tech">JavaScript · Node.js · SVG</div><div class="world-links"><a href="#proyecto-teclea">Probar lección <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a><a href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir aplicación <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div></div>
+              <div class="world-label">
+                <span class="world-no">Aplicación web <time class="project-date" datetime="2026-11">nov. 2026</time></span>
+                <h3>Teclea.io</h3>
+                <p>Creé una escuela de mecanografía en español con una guía de dedos, pruebas de velocidad y <strong>duelos en vivo</strong>.</p>
+                <div class="world-links"><a href="#proyecto-teclea">Probar lección <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
+                <div class="world-tech">JavaScript · Node.js · SVG</div>
+              </div>
             </article>
             <article class="world-project" data-case="orsay">
               <img class="plain-model" src="./assets/scene/orsay.webp" alt="" width="1080" height="756" loading="lazy">
-              <div class="world-label"><span class="world-no">Sistemas · Proyecto personal <span class="project-date" title="Año en que se documentó en el portafolio">documentado en 2026</span></span><h3>MatiFlix</h3><p>Quería seguir usando mi antigua Samsung Orsay. Adapté un cliente para conectar la televisión a mi servidor de medios Jellyfin en Linux.</p><p class="world-proof">Preparé los archivos con FFmpeg para poder elegir audio y subtítulos con el control remoto y verlos por la red de casa.</p><div class="world-tech">Linux · Jellyfin · FFmpeg · Python</div><div class="world-links"><a href="#proyecto-orsay">Ver implementación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div></div>
+              <div class="world-label">
+                <span class="world-no">Sistemas <span class="project-date" title="Año en que se documentó en el portafolio">2026</span></span>
+                <h3>MatiFlix</h3>
+                <p>Quería seguir usando mi tele antigua. Adapté un cliente para ver las películas de mi servidor <strong>Jellyfin</strong> en una Samsung Orsay.</p>
+                <div class="world-links"><a href="#proyecto-orsay">Ver MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
+                <div class="world-tech">Linux · Jellyfin · FFmpeg · Python</div>
+              </div>
             </article>
           </div>
         </div>
@@ -435,31 +453,23 @@
           </div>
         </div>
       </nav>
-      <header class="station-head">
-        <div class="wrap case-cover">
-          <div class="station-meta">
-            <span class="station-index"><span>01</span> Práctica I · Redes · UDP</span>
-            <h2 id="title-dns">Filtros DNS y VPN</h2>
-            <p class="station-summary">¿Un filtro que bloquea contenido adulto también frena las apuestas? Hice <strong>43.840 consultas DNS</strong> con Python y diseñé un índice de 0 a 100 para comparar los filtros.</p>
-            <div class="station-actions">
-              <a class="action" href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              <a class="case-extra" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-            </div>
+      <header class="wrap station-head">
+        <div>
+          <span class="station-index">Práctica I · Universidad Diego Portales</span>
+          <h2 id="title-dns">Filtros DNS y VPN</h2>
+        </div>
+        <div>
+          <p class="station-summary">Hice <strong>43.840 consultas DNS</strong> para evaluar filtros parentales. Entre los perfiles DNS, el mejor puntaje global fue el de DNS4EU Infantil con <strong>97,8 de 100</strong>.</p>
+          <div class="station-actions">
+            <a class="case-extra" href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a class="case-extra" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-          <a class="case-art" href="#indice-dns" aria-label="Explorar el índice de confiabilidad parental">
-            <span class="case-sky" aria-hidden="true"></span>
-            <span class="case-set" aria-hidden="true">
-              <span class="case-props"></span>
-              <img class="case-item" src="./assets/scene/dns.webp" width="1080" height="756" alt="" decoding="async">
-              <span class="case-fx"></span>
-            </span>
-          </a>
         </div>
       </header>
       <div class="wrap station-inner">
         <div class="case-heading" id="indice-dns">
           <h3>Índice de confiabilidad parental</h3>
-          <p>Elige un perfil para ver sus cinco factores o <a href="#comparar-dns">explora el mapa de calor</a> por categoría.</p>
+          <p><a href="#comparar-dns">Ver mapa de calor <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a></p>
         </div>
 
         <div class="dns-probe-stage study-summary" id="study-summary">
@@ -635,31 +645,22 @@
           </div>
         </div>
       </nav>
-      <header class="station-head">
-        <div class="wrap case-cover">
-          <div class="station-meta">
-            <span class="station-index"><span>02</span> Aplicación web · Mecanografía</span>
-            <h2 id="title-teclea">Teclea.io</h2>
-            <p class="station-summary">Creé una escuela de mecanografía en español con <strong>18 clases</strong> en 7 unidades. Una guía de manos te muestra qué dedo usar. También puedes medir tu velocidad y jugar duelos en vivo.</p>
-            <div class="station-actions">
-              <a class="action" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-              <a class="case-extra" href="#leccion">Probar aquí <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-            </div>
+      <header class="wrap station-head">
+        <div>
+          <span class="station-index">Mecanografía · Proyecto personal</span>
+          <h2 id="title-teclea">Teclea.io</h2>
+        </div>
+        <div>
+          <p class="station-summary">Diseñé <strong>18 clases en español</strong> para aprender a escribir sin mirar el teclado. Las manos te indican qué dedo usar en cada tecla.</p>
+          <div class="station-actions">
+            <a class="case-extra" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-          <a class="case-art" href="#leccion" aria-label="Probar la lección de Teclea.io">
-            <span class="case-sky" aria-hidden="true"></span>
-            <span class="case-set" aria-hidden="true">
-              <span class="case-props"></span>
-              <img class="case-item" src="./assets/scene/teclea.webp" width="1080" height="756" alt="" decoding="async">
-              <span class="case-fx"></span>
-            </span>
-          </a>
         </div>
       </header>
       <div class="wrap station-inner">
         <div class="case-heading" id="leccion">
           <h3>Prueba una lección</h3>
-          <p>Toca las teclas de la pantalla o selecciona la frase para usar tu teclado.</p>
+          <p>Toca las teclas en pantalla o selecciona la frase para usar tu teclado.</p>
         </div>
 
         <div class="teclea-stage">
@@ -751,35 +752,20 @@
           </div>
         </div>
       </nav>
-      <header class="station-head">
-        <div class="wrap case-cover">
-          <div class="station-meta">
-            <span class="station-index"><span>03</span> Sistemas · Jellyfin en Linux</span>
-            <h2 id="title-orsay">MatiFlix</h2>
-            <p class="station-summary">Quería seguir usando mi <strong>Samsung Orsay</strong>. Adapté un cliente de Jellyfin para ver películas y series desde mi PC y elegir el idioma y los subtítulos con el control remoto.</p>
-            <div class="station-actions">
-              <a class="action" href="#televisor">Probar el mando <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-              <a class="case-extra" href="#recorrido">Ver recorrido <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
-            </div>
+      <header class="wrap station-head">
+        <div>
+          <span class="station-index">Jellyfin en Linux · Proyecto personal</span>
+          <h2 id="title-orsay">MatiFlix</h2>
+        </div>
+        <div>
+          <p class="station-summary">Adapté Jellyfin para mi <strong>Samsung Orsay</strong>. Con el control remoto puedo recorrer mi biblioteca, cambiar el idioma y activar los subtítulos.</p>
+          <div class="station-actions">
+            <a class="case-extra" href="#recorrido">Cómo llega el video a la tele <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
           </div>
-          <a class="case-art" href="#televisor" aria-label="Usar el mando de MatiFlix">
-            <span class="case-sky" aria-hidden="true"></span>
-            <span class="case-set" aria-hidden="true">
-              <span class="case-props"></span>
-              <img class="case-item" src="./assets/scene/orsay.webp" width="1080" height="756" alt="" decoding="async">
-              <span class="case-fx"></span>
-            </span>
-          </a>
         </div>
       </header>
       <div class="wrap station-inner">
-        <div class="case-heading" id="televisor">
-          <h3>MatiFlix en la tele</h3>
-          <p>Usa el mando para recorrer las tres vistas de la aplicación.</p>
-        </div>
-
-        <!-- Gesto principal: cine en casa interactivo (catálogo, series y audio/subtítulos) -->
-        <figure class="tv-frame" aria-label="Demostración de la interfaz de MatiFlix">
+        <figure class="tv-frame" id="televisor" aria-label="Demostración de la interfaz de MatiFlix">
           <div class="tv-set">
             <button type="button" class="tv-viewport" aria-label="Ampliar la vista de MatiFlix" aria-haspopup="dialog">
               <img id="orsay-image" src="./assets/orsay-catalogo-real.svg" width="1280" height="720" alt="Vista de demostración de MatiFlix con carátulas de las películas del catálogo original." decoding="async">

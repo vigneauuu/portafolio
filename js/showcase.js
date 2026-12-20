@@ -31,7 +31,8 @@ export function initShowcase({ profiles, screens }) {
     if (studio) {
       if (active===0) studio.change(profile);
       if (active===2) studio.change(item);
-    } else {
+    }
+    if (!studio || studio.lost()) {
       poster.src='./assets/scene/'+cases[active]+(item || '')+'.webp';
     }
   }
@@ -57,7 +58,6 @@ export function initShowcase({ profiles, screens }) {
   stations.forEach((station, index) => {
     station.addEventListener('mv-preview', ({detail}) => {
       positions[index] = detail;
-      $('.case-item', station).src = './assets/scene/' + cases[index] + (detail || '') + '.webp';
       if (index === active) {
         frame = 0;
         setLabel();
@@ -84,7 +84,7 @@ export function initShowcase({ profiles, screens }) {
     stations[active].dispatchEvent(new CustomEvent('mv-preview', { detail: next }));
   }
   function turn(direction) {
-    if (studio) return studio.rotate(direction*Math.PI/4);
+    if (studio && !studio.lost()) return studio.rotate(direction*Math.PI/4);
     frame=(frame+direction+8)%8;
     const name=cases[active];
     if (!frame) {setLabel();return;}
@@ -104,6 +104,10 @@ export function initShowcase({ profiles, screens }) {
   $('.turn-left',controls).onclick=()=>turn(-1);
   $('.turn-right',controls).onclick=()=>turn(1);
   canvas.addEventListener('modeltap',interact);
+  canvas.addEventListener('webglcontextlost',()=>{
+    frame=0;
+    poster.src='./assets/scene/'+cases[active]+(positions[active] || '')+'.webp';
+  });
   document.addEventListener('keydown',e=>{
     if (!inView || !world.offsetWidth || active!==1 || e.ctrlKey || e.altKey || e.metaKey || !/^[a-zñ0-9]$/i.test(e.key) ||
       e.target.closest('input,textarea,select,[contenteditable]')) return;
@@ -138,9 +142,14 @@ export function initShowcase({ profiles, screens }) {
     const intro = $('.welcome').getAnimations?.()[0];
     if (intro) await intro.finished.catch(() => {});
     try {
-      const gl=canvas.getContext('webgl2',{alpha:true,antialias:devicePixelRatio<1.5,stencil:false,powerPreference:'high-performance'});
+      // Keep the final supersampled frame visible after the render loop stops.
+      // WebKit can discard a freshly resized buffer before compositing it.
+      const gl=canvas.getContext('webgl2',{
+        alpha:true, antialias:false, stencil:false, preserveDrawingBuffer:true,
+        powerPreference:'high-performance'
+      });
       if (!gl) return;
-      const {createStudio}=await import('./scene/studio.js?v=4c2a3b0289f7');
+      const {createStudio}=await import('./scene/studio.js?v=42c585e25270');
       studio=createStudio(canvas,gl,cases,views);
       studio.show(active);
       setLabel();
