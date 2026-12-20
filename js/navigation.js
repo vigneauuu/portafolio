@@ -2,6 +2,7 @@ import { $ } from './dom.js?v=eda65346e763';
 
 const github = 'https://github.com/vigneauuu/';
 const projects = {
+  gallery: ['Ver modelos 3D', '#proyectos'],
   dns: ['Ver investigación', '#proyecto-dns'],
   teclea: ['Probar Teclea.io', '#proyecto-teclea'],
   tv: ['Ver MatiFlix', '#proyecto-orsay'],
@@ -14,6 +15,10 @@ const projects = {
 };
 
 const examples = {
+  three: ['Uso Three.js para mostrar el router, el teclado y la tele en este portafolio.', 'gallery'],
+  vercel: ['La web y la API de Teclea.io se publican en Vercel.', 'teclea'],
+  playwright: ['Con Playwright pruebo el registro, una clase y los duelos en Teclea.io.', 'teclea'],
+  actions: ['GitHub Actions ejecuta las pruebas de Teclea.io en cada integración a main.', 'teclea'],
   python: ['Programé pdns-lab para medir el bloqueo de sitios con filtros parentales.', 'dns'],
   javascript: ['Sincronicé las manos y las teclas de Teclea.io con cada pulsación.', 'teclea'],
   nodejs: ['La API de Teclea.io valida los intentos y calcula el resultado de cada duelo.', 'teclea'],
@@ -86,13 +91,14 @@ function initTools() {
       for (const option of filters.children) option.setAttribute('aria-pressed', String(option === filter));
       for (const button of buttons) {
         const project = examples[button.dataset.tool][1];
-        const group = ['dns', 'teclea', 'tv'].includes(project) ? 'featured' : 'academic';
+        const group = ['dns', 'teclea', 'tv', 'gallery'].includes(project) ? 'featured' : 'academic';
         button.closest('li').hidden = use !== 'all' && group !== use;
       }
       if (selected.closest('li').hidden) select(buttons.find(b => !b.closest('li').hidden));
     });
   }
   select($('[data-tool="python"]'));
+  $('[data-use="featured"]', filters).click();
   filters.hidden = false;
 }
 
@@ -198,7 +204,7 @@ export function initNavigation() {
     const switchView = activeCase !== next;
     activeCase = next;
     skip.setAttribute('href', next ? '#' + next.id : '#contenido');
-    document.title = next ? $('h1', next).textContent + ' · Matías Vigneau' : title;
+    document.title = next ? $('h2', next).textContent + ' · Matías Vigneau' : title;
     if (next) document.dispatchEvent(new CustomEvent('mv-case', {detail: next.dataset.station}));
     if (target?.id === 'comparar-dns') target.open = true;
     if (target && (switchView || target.id === 'comparar-dns')) {

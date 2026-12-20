@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 import re
 import sys
+from contact import MAIL
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = re.compile(r"""((?:src=|href=|from\s+|import\(\s*)['"])(\.{1,2}/[\w./-]+\.(?:js|css))(?:\?v=[\da-f]+)?(?=['"])""")
@@ -19,6 +20,10 @@ def version(path):
 
     source = path.read_text(encoding="utf-8")
     result = REFERENCE.sub(update, source)
+    if path.suffix == ".html":
+        result, count = re.subn(r'href="mailto:[^"]+">[^<\s]+', f'href="mailto:{MAIL}">{MAIL}', result)
+        if count != 1:
+            sys.exit(f"Se esperaba un enlace de contacto en {path.name}")
     if result != source:
         changed.append(path.relative_to(ROOT))
         if "--check" not in sys.argv:

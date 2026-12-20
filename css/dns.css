@@ -320,7 +320,7 @@
   padding:var(--gap-dns); margin:4px 0 18px;
   border-block:1px solid var(--stroke); background:var(--panel-deep);
 }
-.weight-panel h3 { font:600 21px/1.25 var(--display); color:var(--text) }
+.weight-panel h4 { margin:0; font:600 21px/1.25 var(--display); color:var(--text) }
 .weight-panel p,.dns-page-note { color:var(--muted); margin-top:12px; font-size:15px }
 .dns-page-note { padding:6px var(--gap-dns) 0 }
 .weight-panel a { text-decoration:underline; text-underline-offset:4px; font-size:14px }

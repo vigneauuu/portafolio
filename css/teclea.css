@@ -252,7 +252,7 @@
   background-color: var(--panel);
 }
 .teclea-screen { cursor: zoom-in; }
-.teclea-preview h3 {
+.teclea-preview h4 { margin:0;
   font: 600 clamp(24px, 2.65vw, 37px)/1.08 var(--display);
   letter-spacing: -.045em;
 }

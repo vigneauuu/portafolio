@@ -165,7 +165,8 @@ class Portfolio:
         expect(self.find('#archivo .history-list')).to_be_hidden()
     def case(self,name):
         self.hash('proyecto-'+name)
-        expect(self.find('h1:visible')).to_have_count(1)
+        expect(self.find('h1')).to_have_count(1)
+        expect(self.find('.station h2:visible')).to_have_count(1)
         expect(self.find('.skip-link')).to_have_attribute('href','#proyecto-'+name)
         expect(self.find('.home')).to_be_hidden()
         expect(self.find('article[data-station]:visible')).to_have_count(1)
@@ -345,14 +346,15 @@ class Portfolio:
         self.activate('.wordmark')
         self.p.wait_for_function('()=>location.hash==="#inicio"')
         self.menu('herramientas')
-        for group,count in [('featured',14),('academic',18),('all',32)]:
+        expect(self.find('[data-use="featured"]')).to_have_attribute('aria-pressed','true')
+        for group,count in [('featured',18),('academic',18),('all',36)]:
             self.activate(f'[data-use="{group}"]')
             expect(self.find('[data-tool]:visible')).to_have_count(count)
             expect(self.find('[data-tool][aria-pressed=true]:visible')).to_have_count(1)
         all_tools=self.find('button[data-tool]')
-        expect(all_tools).to_have_count(32)
+        expect(all_tools).to_have_count(36)
         icons=self.find('button[data-tool] :is(img,svg)')
-        expect(icons).to_have_count(32)
+        expect(icons).to_have_count(36)
         texts=set()
         for b in all_tools.all():
             # Place the tool below the sticky bar before a real click or tap.
@@ -360,7 +362,7 @@ class Portfolio:
             self.activate(b)
             key=b.get_attribute('data-tool')
             texts.add(self.detail(key))
-        assert len(texts)==32, ('Ejemplos distintos',len(texts))
+        assert len(texts)==36, ('Ejemplos distintos',len(texts))
     def court(self):
         c=self.find('#court-canvas')
         c.scroll_into_view_if_needed()
@@ -441,7 +443,7 @@ class Portfolio:
         expect(self.find('.nav-contact')).to_have_attribute('aria-current','location')
         step('Menú, contacto y cancha en los tres modos de juego')
         self.tools()
-        step('32 herramientas con icono, ejemplo y enlace')
+        step('36 herramientas con icono, ejemplo y enlace')
         assert not self.errors,self.errors
 
 failed=False

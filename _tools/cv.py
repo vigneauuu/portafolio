@@ -1,5 +1,6 @@
 """Genera los CV de una página con Chromium, Playwright y las fuentes del sitio."""
 from pathlib import Path
+from contact import MAIL
 from base64 import b64encode
 import re
 import os
@@ -8,7 +9,6 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://vigneauuu.github.io/portafolio/'
-MAIL = 'nicolassvigneau@gmail.com'
 
 def resume(en):
     def tr(es, english):
