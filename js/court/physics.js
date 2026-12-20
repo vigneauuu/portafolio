@@ -34,10 +34,14 @@ export function swipe(dx,up) {
     angle:clamp(Math.atan2(up,dx)*180/Math.PI,18,78)
   };
 }
+// The sprite and the touch target share these coordinates, even after a basket.
+export function heldBall(stage, aiming=false) {
+  return aiming ? {x:stage.x+16,y:164} : {x:stage.x+20,y:FLOOR-45};
+}
 export function launch(stage, aim) {
   const rad=aim.angle*Math.PI/180;
   return {
-    x:stage.x+16,y:164,vx:aim.speed*Math.cos(rad),vy:-aim.speed*Math.sin(rad),
+    ...heldBall(stage,true),vx:aim.speed*Math.cos(rad),vy:-aim.speed*Math.sin(rad),
     wind:stage.wind,time:0,board:false,rim:false,long:false,passed:false,scored:false,over:false
   };
 }

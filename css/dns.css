@@ -29,7 +29,7 @@
 .study-options { display:flex; gap:7px }
 .study-options button, .dns-cat-btn, .dial-controls button {
   font:600 15px/1.15 var(--display); color:var(--text); background:var(--panel-deep);
-  border:1px solid var(--stroke); border-radius:5px; min-height:42px; padding:8px 17px;
+  border:1px solid var(--stroke); border-radius:5px; min-height:44px; padding:8px 17px;
   transition:background-color .14s, border-color .14s;
 }
 .study-options button:hover,.dns-cat-btn:hover,.dial-controls button:hover { border-color:var(--accent) }
@@ -44,7 +44,7 @@
     radial-gradient(#d0c1fe14 .9px, transparent 1px) center / 12px 12px, var(--panel-deep);
 }
 #index-dial { width:100%; max-width:468px; margin:auto }
-.dial-controls { display:grid; grid-template-columns:42px 1fr 42px; align-items:center; gap:8px; text-align:center }
+.dial-controls { display:grid; grid-template-columns:44px 1fr 44px; align-items:center; gap:8px; text-align:center }
 .dial-controls button { padding:0; display:grid; place-items:center; color:var(--accent); background:var(--panel) }
 .dial-controls .icon { width:19px; height:19px }
 #dial-name { font:600 clamp(17px,1.5vw,21px)/1.16 var(--display); letter-spacing:-.025em }
@@ -172,7 +172,7 @@
 .probe-head label,.probe-signal,.diff-tag { color:var(--profile) }
 .probe-head label { display:flex; justify-content:space-between; gap:3px; flex-wrap:wrap }
 .probe-category { color:var(--muted); text-transform:none; letter-spacing:normal; font-family:var(--sans) }
-.probe-head select {
+.probe-head select,#weight-profile {
   appearance:none; border-radius:4px; border:1px solid var(--stroke); padding:9px 30px 9px 9px;
   background:linear-gradient(45deg,transparent 50%,var(--profile) 51%) right 17px center / 5px 5px no-repeat,
              linear-gradient(135deg,var(--profile) 50%,transparent 51%) right 12px center / 5px 5px no-repeat,
@@ -302,4 +302,55 @@
   .probe-count { font-size:12px }
   .diff-card { padding:8px }
   .diff-bar-row { gap:4px; grid-template-columns:8px 1fr 53px }
+}
+
+/* Comparación de pesos del índice global (tabla 5). */
+.weight-intro { margin:0 0 14px; color:#e1ddef; font-size:16px; line-height:1.45 }
+.weight-intro strong { color:var(--aqua); font-weight:600 }
+.weight-intro summary,.weight-panel a {
+  display:inline-flex; align-items:center; gap:8px; min-height:44px;
+  color:var(--accent); cursor:pointer; font-weight:500;
+}
+.weight-intro summary::-webkit-details-marker { display:none }
+.weight-intro summary:hover,.weight-panel a:hover { color:var(--text) }
+.weight-intro .details-chevron { width:16px; height:16px }
+#dns-weights[open] .details-chevron { transform:rotate(180deg) }
+.weight-panel {
+  display:grid; grid-template-columns:1fr 1.1fr; gap:var(--gap-dns); align-items:center;
+  padding:var(--gap-dns); margin:4px 0 18px;
+  border-block:1px solid var(--stroke); background:var(--panel-deep);
+}
+.weight-panel h3 { font:600 21px/1.25 var(--display); color:var(--text) }
+.weight-panel p,.dns-page-note { color:var(--muted); margin-top:12px; font-size:15px }
+.dns-page-note { padding:6px var(--gap-dns) 0 }
+.weight-panel a { text-decoration:underline; text-underline-offset:4px; font-size:14px }
+#weight-comparison { min-width:0 }
+#weight-comparison label { color:var(--text); font:500 15px var(--display) }
+#weight-profile { --profile:var(--aqua); margin:6px 0 12px; color:var(--text) }
+#weight-comparison table { width:100%; table-layout:fixed; border-spacing:0; font:500 14px/1.25 var(--mono) }
+#weight-comparison th { font:500 15px/1.2 var(--sans); color:var(--text) }
+#weight-comparison th:first-child { text-align:left; width:33% }
+#weight-comparison :is(td,th) { padding:8px 3px; text-align:center }
+#weight-comparison :is(td,th):nth-child(2) { background-color:#ffffff0b }
+#weight-comparison tbody td {
+  background-image:linear-gradient(90deg,var(--aqua) var(--weight), var(--stroke) var(--weight));
+  background-repeat:no-repeat; background-size:85% 4px; background-position:center bottom;
+}
+#weight-comparison tfoot :is(td,th) { padding-top:14px; font-weight:600; color:var(--text) }
+#weight-comparison small { display:block; color:var(--muted); margin-top:4px; font-size:13px }
+#weight-comparison td small { color:var(--signal) }
+#weight-comparison p { font-size:14px }
+@media(max-width:850px) {
+  .weight-panel { display:block }
+  .weight-intro { margin-bottom:8px; font-size:15px }
+  #weight-comparison { margin-top:10px }
+}
+@media(max-width:480px) {
+  .weight-panel { padding-inline:0; background:none }
+  #weight-comparison th { font-size:14px }
+  #weight-comparison :is(td,th) { padding-inline:1px }
+}
+@media(max-width:360px) {
+  #weight-comparison th { font-size:13px }
+  #weight-comparison td { font-size:12px }
 }

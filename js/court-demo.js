@@ -1,5 +1,5 @@
-import { clamp, launch, hoop, stageFor, step, swipe, STEP } from './court/physics.js?v=9de52a4e60f3';
-import { createCourtArt } from './court/art.js?v=759a569a2288';
+import { clamp, heldBall, launch, hoop, stageFor, step, swipe, STEP } from './court/physics.js?v=98d7a245b57f';
+import { createCourtArt } from './court/art.js?v=38dde499f19b';
 import { courtSound } from './court/sound.js?v=c20c3c768295';
 
 // Keep the records for gesture-based play separate from the older control scheme.
@@ -12,6 +12,7 @@ export function initCourtDemo() {
   const id = name => document.getElementById('court-'+name);
   const canvas = id('canvas'), figure = document.getElementById('cancha');
   const panel = figure.querySelector('.arcade');
+  const origin = id('origin');
   const modes = [...panel.querySelectorAll('[data-mode]')];
   const scenes = [...panel.querySelectorAll('[data-scene]')];
   const dialog = id('dialog'), expand = id('expand'), pause = id('pause');
@@ -36,8 +37,16 @@ export function initCourtDemo() {
     pending=last=null;
     remainder=0;
   }
+  function syncOrigin() {
+    origin.hidden=!ready();
+    if (origin.hidden || pointer) return;
+    const {x,y}=heldBall(g.stage,g.aim);
+    origin.style.left=(100*x/canvas.width)+'%';
+    origin.style.top=(100*y/canvas.height)+'%';
+  }
   function refresh() {
     tip.hidden=!!(g.aim || g.attempts || g.menu);
+    syncOrigin();
     paint(g);
     queue();
   }
@@ -97,7 +106,6 @@ export function initCourtDemo() {
       menu:null,ended:false,night:document.querySelector('.intro-hero').classList.contains('night'),quiet:quiet()
     };
     canvas.inert=false;
-    tip.firstChild.textContent=mode==='extreme' ? 'Solo canastas limpias ' : 'Desliza en diagonal y suelta ';
     id('note').textContent=modes.find(b=>b.dataset.mode===mode).querySelector('small').textContent;
     hud();
     refresh();
@@ -154,6 +162,7 @@ export function initCourtDemo() {
         changeScene(scenes[next].dataset.scene);
       }
     }
+    syncOrigin();
     hud();
   }
   function update() {
@@ -222,7 +231,10 @@ export function initCourtDemo() {
     sound('throw');
     refresh();
   }
-  canvas.addEventListener('pointerdown',e=>{
+  // touch-action is decided before pointerdown. Only the ball's hit area
+  // reserves the gesture in the page. The modal can use the entire court.
+  function begin(e) {
+    if (e.pointerType==='touch' && !dialog.open && e.target!==origin) return;
     if (!e.isPrimary || e.button!==0 || !ready() || pointer) return;
     canvas.focus({preventScroll:true});
     pointer={id:e.pointerId,x:e.clientX,y:e.clientY,unit:480/canvas.getBoundingClientRect().width};
@@ -231,7 +243,9 @@ export function initCourtDemo() {
     g.aim=null;
     g.from=null;
     refresh();
-  });
+  }
+  canvas.addEventListener('pointerdown',begin);
+  origin.addEventListener('pointerdown',begin);
   function drag(e) {
     if (pointer?.id!==e.pointerId) return;
     const {x,y,unit}=pointer;

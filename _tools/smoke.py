@@ -12,7 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('url', nargs='?', default='http://127.0.0.1:8790/')
-parser.add_argument('--browser', choices=['chromium','webkit','both'],default='both')
+parser.add_argument('--browser', choices=['chromium','webkit','firefox','both'],default='both')
 parser.add_argument('--timeout', type=int, default=9000)
 parser.add_argument('--motion', choices=['reduce','no-preference'],default='reduce')
 parser.add_argument('--width', type=int, help='Ancho de pantalla alternativo en píxeles CSS.')
@@ -100,9 +100,9 @@ class Portfolio:
         expect(self.find('#proyectos article.world-project')).to_have_count(3)
         expect(self.find('#proyectos article.world-project:visible')).to_have_count(1)
         expect(self.find('#proyectos article.world-project:visible')).to_have_attribute('data-case','dns')
-        expect(self.find('#proyectos article.project-small:visible')).to_have_count(4)
+        expect(self.find('#proyectos article.project-small:visible')).to_have_count(3)
         names = self.find('#proyectos article h3').all_text_contents()
-        assert len(set(names))==7 and all(names), names
+        assert len(set(names))==6 and all(names), names
         for row in self.find('#proyectos .project-small').all():
             links = row.locator('a').evaluate_all('els=>els.map(a=>a.href)')
             assert links and all(s.startswith('https://') for s in links), links
@@ -144,10 +144,12 @@ class Portfolio:
         self.fits()
         self.activate(link)
     def academic(self):
+        expect(self.find('#archivo .history-list')).to_be_hidden()
+        self.activate('#archivo summary')
         year_buttons=self.find('.year-picker button')
         expect(year_buttons).to_have_count(4)
-        expect(self.find('.history-list > li')).to_have_count(6)
-        for label,count in [('2026',1),('2025',4),('2024',1),('Todos',6)]:
+        expect(self.find('.history-list > li')).to_have_count(7)
+        for label,count in [('2026',1),('2025',4),('2024',2),('Todos',7)]:
             choice=year_buttons.filter(has_text=label)
             self.activate(choice)
             expect(choice).to_have_attribute('aria-pressed','true')
@@ -159,6 +161,8 @@ class Portfolio:
                 assert stamp and (label=='Todos' or stamp.startswith(label)),(label,stamp)
                 expect(record.locator('h4')).to_be_visible()
             self.fits()
+        self.activate('#archivo summary')
+        expect(self.find('#archivo .history-list')).to_be_hidden()
     def case(self,name):
         self.hash('proyecto-'+name)
         expect(self.find('h1:visible')).to_have_count(1)
@@ -173,6 +177,11 @@ class Portfolio:
         self.home()
         expect(self.find('#proyectos')).to_be_in_viewport()
     def research(self):
+        self.activate('#dns-weights summary')
+        expect(self.find('#weight-profile option')).to_have_count(10)
+        self.find('#weight-profile').select_option(index=0)
+        expect(self.find('#weight-scores td')).to_have_count(3)
+        self.activate('#dns-weights summary')
         expect(self.find('#dial-name')).to_have_text('Mullvad Familiar')
         expect(self.find('#study-chart [data-rank="1"]')).to_have_attribute('aria-pressed','true')
         self.activate('[data-score="adultTrust"]')
@@ -324,10 +333,14 @@ class Portfolio:
         self.activate('.wordmark')
         self.p.wait_for_function('()=>location.hash==="#inicio"')
         self.menu('herramientas')
+        for group,count in [('featured',14),('academic',18),('all',32)]:
+            self.activate(f'[data-use="{group}"]')
+            expect(self.find('[data-tool]:visible')).to_have_count(count)
+            expect(self.find('[data-tool][aria-pressed=true]:visible')).to_have_count(1)
         all_tools=self.find('button[data-tool]')
-        expect(all_tools).to_have_count(37)
+        expect(all_tools).to_have_count(32)
         icons=self.find('button[data-tool] :is(img,svg)')
-        expect(icons).to_have_count(37)
+        expect(icons).to_have_count(32)
         texts=set()
         for b in all_tools.all():
             # Place the tool below the sticky bar before a real click or tap.
@@ -335,7 +348,7 @@ class Portfolio:
             self.activate(b)
             key=b.get_attribute('data-tool')
             texts.add(self.detail(key))
-        assert len(texts)==37, ('Ejemplos distintos',len(texts))
+        assert len(texts)==32, ('Ejemplos distintos',len(texts))
     def court(self):
         c=self.find('#court-canvas')
         c.scroll_into_view_if_needed()
@@ -387,9 +400,9 @@ class Portfolio:
         self.visit()
         step('Portada, introducción MV, modo noche y pausa')
         self.overview()
-        step('7 proyectos con enlaces')
+        step('6 proyectos con enlaces')
         self.academic()
-        step('6 registros académicos y selección por año')
+        step('7 registros académicos y selección por año')
         self.projects()
         step('3 casos, teclado, controles de TV, hashes directos, atrás y adelante')
         self.reload_home()
@@ -404,7 +417,7 @@ class Portfolio:
         expect(self.find('.nav-contact')).to_have_attribute('aria-current','location')
         step('Menú, contacto y cancha en los tres modos de juego')
         self.tools()
-        step('37 herramientas con icono, ejemplo y enlace')
+        step('32 herramientas con icono, ejemplo y enlace')
         assert not self.errors,self.errors
 
 failed=False
@@ -413,7 +426,7 @@ with sync_playwright() as w:
         phone=browser=='webkit'
         config=w.devices['iPhone 13'].copy() if phone else {'viewport':{'width':1440,'height':900}}
         if opt.width: config['viewport']={**config['viewport'],'width':opt.width}
-        executable=os.getenv('WEBKIT_PATH' if phone else 'CHROMIUM_PATH')
+        executable=os.getenv(browser.upper() + '_PATH')
         launch={'executable_path':executable} if executable else {}
         print(browser,'iPhone 13' if phone else 'desktop',config['viewport'],base,flush=True)
         if browser=='chromium':

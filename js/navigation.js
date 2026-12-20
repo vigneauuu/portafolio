@@ -14,57 +14,57 @@ const projects = {
 };
 
 const examples = {
-  htmlcss: ["La interfaz de Teclea y el portafolio usan HTML y CSS adaptable.","teclea"],
-  bootstrap: ["La tienda utiliza Bootstrap 5 para organizar formularios y catálogo.","frontend"],
-  fetch: ["El frontend consulta la API REST y transforma las respuestas JSON en elementos del DOM.","frontend"],
-  swagger: ["La API documenta rutas, operaciones y contratos en api.yaml y Swagger UI.","store"],
-  typescript: ["Teclea contiene el esquema de datos y la entrada Worker en TypeScript.","teclea"],
-  drizzle: ["Teclea define usuarios, sesiones, intentos y duelos con tablas y migraciones versionadas.","teclea"],
-  sqlite: ["La práctica guarda mediciones en SQLite; Teclea utiliza bases de datos compatibles con SQLite.","dns"],
-  handlb: ["En las entregas web iniciales utilicé plantillas Handlebars con Express.","code"],
-  workers: ["Teclea incluye una arquitectura de ejecución Worker y base D1 compatible.","teclea"],
-  turso: ["La versión pública de Teclea en Vercel utiliza almacenamiento persistente libSQL.","teclea"],
-  compose: ["El laboratorio AMQP orquesta broker, emisor y receptor en una red Docker.","queue"],
-  amqp: ["El laboratorio usa clientes Python Pika para publicar y consumir mensajes AMQP.","queue"],
-  jellyfin: ["Configuré un servidor de medios Linux para reproducir contenido en mi TV.","tv"],
-  dnstools: ["pdns-lab declara estas dependencias para las consultas DNS y HTTP.","dns"],
-  dohdot: ["Mi práctica compara transportes DNS y documenta validación DNSSEC.","dns"],
-  scapy: ["El laboratorio AMQP incluye un sniffer básico para observar tráfico en el entorno de pruebas.","queue"],
-  jwt: ["La API de tienda incluye bibliotecas de autenticación y gestión de credenciales.","store"],
-  ssh: ["Configuré un servidor SSH en Docker para analizar la negociación del protocolo.","ssh"],
-  crypto: ["El laboratorio de criptografía combina estas técnicas y comprueba autenticidad en Python.","ssh"],
-  burp: ["En el laboratorio académico analicé respuestas HTTP de autenticación en un entorno local.","http"],
-  latex: ["El informe de mi práctica y los laboratorios se documentaron con LaTeX.","dns"],
-  javascript: ['Programé la guía de dedos y las lecciones interactivas de Teclea.io.', 'teclea'],
-  nodejs: ['Trabajé en el servidor de la tienda, desde las rutas hasta la autenticación.', 'store'],
-  express: ['Usé Express para conectar las rutas de la API con sus controladores.', 'store'],
-  python: ['Desarrollé pdns-lab en Python para medir y comparar filtros parentales.', 'dns'],
-  postgresql: ['En la tienda usamos PostgreSQL para guardar los datos del catálogo.', 'store'],
-  cplusplus: ['Practiqué programación y estructuras de datos con C++ en la UDP.', 'code'],
-  java: ['Resolví ejercicios de programación en Java durante la carrera.', 'code'],
-  linux: ['Monté un servidor de medios en mi PC con Linux para ver películas en la tele.', 'tv'],
-  bash: ['Uso Bash para automatizar tareas en mi servidor de casa.', 'tv'],
-  docker: ['Monté un servidor SSH en un contenedor para estudiar cómo se establece la conexión.', 'ssh'],
-  rabbitmq: ['Probamos el envío y la recepción de mensajes en una cola con RabbitMQ.', 'queue'],
-  ffmpeg: ['Preparé los archivos de video y audio para reproducirlos directamente en mi TV.', 'tv'],
-  systemd: ['Configuré Jellyfin como servicio de usuario en Linux con systemd.', 'tv'],
-  wireshark: ['Analicé la negociación de una conexión SSH en Wireshark.', 'ssh'],
-  pytest: ['Escribí 36 pruebas unitarias para mi herramienta de medición de DNS.', 'dns'],
-  dns: ['Comparé 20 perfiles DNS de nueve proveedores desde una red residencial chilena.', 'dns']
+  python: ['Programé pdns-lab para medir el bloqueo de sitios con filtros parentales.', 'dns'],
+  javascript: ['Sincronicé las manos y las teclas de Teclea.io con cada pulsación.', 'teclea'],
+  nodejs: ['La API de Teclea.io valida los intentos y calcula el resultado de cada duelo.', 'teclea'],
+  htmlcss: ['Adapté el teclado y las manos de Teclea.io a distintos tamaños de pantalla.', 'teclea'],
+  sqlite: ['Guardé las respuestas DNS de cada perfil para poder comparar los filtros.', 'dns'],
+  postgresql: ['En la tienda usamos tablas para guardar los productos del catálogo.', 'store'],
+  express: ['Conecté las rutas de la tienda con los controladores de la API.', 'store'],
+  bootstrap: ['La tienda usa la cuadrícula de Bootstrap para ordenar el catálogo.', 'frontend'],
+  fetch: ['La tienda pide productos a la API y actualiza el catálogo con la respuesta.', 'frontend'],
+  swagger: ['La tienda expone la documentación de sus rutas en Swagger UI.', 'store'],
+  handlb: ['En una primera versión de la tienda usé plantillas para mostrar el carrito.', 'code'],
+  cplusplus: ['Resolví ejercicios de programación en C++ durante la carrera.', 'code'],
+  java: ['Practiqué árboles AVL y colas de prioridad en los cursos de programación.', 'code'],
+  linux: ['Monté el servidor de medios de MatiFlix en mi PC de casa.', 'tv'],
+  jellyfin: ['Organicé las películas por idioma para elegir la versión desde la tele.', 'tv'],
+  ffmpeg: ['Preparé el audio y el video para reproducirlos directamente en mi TV.', 'tv'],
+  systemd: ['Configuré Jellyfin como servicio de usuario en Linux.', 'tv'],
+  turso: ['Teclea.io guarda el progreso de las lecciones en una base de datos remota.', 'teclea'],
+  docker: ['Levanté un servidor SSH en un contenedor Debian para estudiar la conexión.', 'ssh'],
+  compose: ['Configuré las variables del entorno de mensajería para el equipo.', 'queue'],
+  rabbitmq: ['Documenté las pruebas del equipo con un emisor y un receptor AMQP.', 'queue'],
+  bash: ['Comparé respuestas HTTP en un laboratorio local con scripts de consola.', 'http'],
+  dns: ['Comparé 20 perfiles de nueve proveedores desde una red residencial chilena.', 'dns'],
+  dohdot: ['Comparé consultas cifradas por HTTPS y TLS con las consultas por UDP y TCP.', 'dns'],
+  dnstools: ['Contrasté la respuesta DNS con la del sitio web para identificar bloqueos.', 'dns'],
+  pytest: ['Comprobé el funcionamiento de pdns-lab con 36 pruebas unitarias.', 'dns'],
+  wireshark: ['Observé cómo el cliente y el servidor negocian una conexión SSH.', 'ssh'],
+  ssh: ['Configuré los algoritmos que aceptaba el servidor del laboratorio.', 'ssh'],
+  jwt: ['Trabajé en la autenticación de la tienda con tokens y contraseñas protegidas.', 'store'],
+  crypto: ['Verifiqué la autenticidad de 40 transacciones de laboratorio en Python.', 'ssh'],
+  burp: ['Analicé las respuestas de un formulario de acceso en un entorno local.', 'http'],
+  latex: ['Redacté el informe del laboratorio de SSH con sus capturas de Wireshark.', 'ssh']
 };
 
 function initTools() {
   const panel = $('.tool-detail');
-  const buttons = document.querySelectorAll('[data-tool]');
-  function select(key) {
+  const buttons = [...document.querySelectorAll('[data-tool]')];
+  const filters = $('.stack-filters');
+  let selected;
+  function select(button) {
+    selected = button;
+    const key = button.dataset.tool;
     const [description, id] = examples[key];
     const [label, url] = projects[id];
-    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.tool === key));
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === selected));
     const name = document.createElement('strong');
-    name.textContent = $('[aria-pressed=true][data-tool]').textContent.trim();
+    name.textContent = button.textContent.trim();
     $('p', panel).replaceChildren(name, ' · ' + description);
     const link = $('a', panel);
-    link.textContent = label + (url.startsWith('#') ? ' →' : ' ↗');
+    $('span', link).textContent = label;
+    $('use', link).setAttribute('href', url.startsWith('#') ? '#arrow-right' : '#arrow-up-right');
     link.href = url;
     link.target = url.startsWith('#') ? '_self' : '_blank';
     link.rel = 'noopener noreferrer';
@@ -72,14 +72,28 @@ function initTools() {
   }
   for (const b of buttons) {
     b.addEventListener('click', () => {
-      select(b.dataset.tool);
+      select(b);
       // En pantallas muy bajas el detalle no se fija bajo la cabecera.
       if (panel.getBoundingClientRect().top < $('.site-header').offsetHeight - 1) {
         panel.scrollIntoView({block:'start'});
       }
     });
   }
-  select('python');
+  // El filtro describe el ejemplo enlazado, sin atribuir un nivel de dominio.
+  for (const filter of filters.children) {
+    filter.addEventListener('click', () => {
+      const use = filter.dataset.use;
+      for (const option of filters.children) option.setAttribute('aria-pressed', String(option === filter));
+      for (const button of buttons) {
+        const project = examples[button.dataset.tool][1];
+        const group = ['dns', 'teclea', 'tv'].includes(project) ? 'featured' : 'academic';
+        button.closest('li').hidden = use !== 'all' && group !== use;
+      }
+      if (selected.closest('li').hidden) select(buttons.find(b => !b.closest('li').hidden));
+    });
+  }
+  select($('[data-tool="python"]'));
+  filters.hidden = false;
 }
 
 // A fragment records the last link, not where the reader stopped scrolling.
@@ -128,7 +142,7 @@ export function initNavigation() {
   const header = $('.site-header');
   const menu = $('#menu');
   const toggle = $('.menu-toggle');
-  const sections = [...menu.querySelectorAll('a')].map(link => [link, $(link.hash)]);
+  const sections = [...menu.querySelectorAll('a[href^="#"]')].map(link => [link, $(link.hash)]);
   const contact = $('.nav-contact');
   const contactSection = $(contact.hash);
   const skip = $('.skip-link');

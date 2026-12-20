@@ -28,6 +28,7 @@ def version(path):
 
 if __name__ == "__main__":
     version(ROOT / "index.html")
+    version(ROOT / "en.html")
     for name in changed:
         print(name)
     if changed and "--check" in sys.argv:

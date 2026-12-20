@@ -28,7 +28,38 @@ function glove(slots, right) {
   </svg>`;
 }
 
+function initGallery() {
+  const picker = $('.teclea-picker');
+  if (!picker) return;
+  const options = [...picker.querySelectorAll('button')];
+  function select(option) {
+    for (const button of options) {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-pressed', String(button === option));
+      panel.hidden = button !== option;
+      if (panel.hidden) $('video', panel)?.pause();
+    }
+    // Keep the homepage free of movie and poster requests.
+    const video = $('.teclea-preview:not([hidden]) video');
+    if (video && !video.poster) video.poster = video.dataset.poster;
+  }
+  function syncRoute() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('#proyecto-teclea')) {
+      const direct = options.find(button => button.getAttribute('aria-controls') === target.id);
+      select(direct || $('[aria-pressed=true]', picker));
+    } else {
+      for (const video of document.querySelectorAll('.teclea-preview video')) video.pause();
+    }
+  }
+  for (const button of options) button.addEventListener('click', () => select(button));
+  picker.hidden = false;
+  syncRoute();
+  window.addEventListener('hashchange', syncRoute);
+}
+
 export function initTypingDemo({ lines, kbRows, stripAccent, fingerMap, fingerSlots }) {
+  initGallery();
   const bench = $('#typing-bench');
   const input = $('#typing-input');
   const line = $('#typing-line');

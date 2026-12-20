@@ -63,6 +63,40 @@ function scoreRow(profile, metric, index) {
   </button></li>`;
 }
 
+// Sección 6.3 del informe. La comparación de sensibilidad mantiene separados
+// el índice global de DNS, la medición solo de adultos y los túneles VPN.
+function initWeightComparison() {
+  const variants = [
+    { efficacy: 65, precision: 15, consistency: 8, transparency: 7, availability: 5 },
+    { efficacy: 45, precision: 15, consistency: 15, transparency: 15, availability: 10 }
+  ];
+  const select = $('#weight-profile');
+  const profiles = [...DNS_PROFILES].sort((a, b) => b.trust - a.trust);
+  for (const profile of profiles) select.add(new Option(profile.name, profile.id));
+  select.value = 'adguard_family';
+  $('#weight-rows').innerHTML = INDEX_FACTORS.map(({ key, label, weight }) => {
+    const row = [weight, ...variants.map(v => v[key])];
+    return `<tr><th scope="row">${label}</th>${row.map(value =>
+      `<td style="--weight:${value}%">${value}%</td>`).join('')}</tr>`;
+  }).join('');
+
+  function compare() {
+    const profile = profiles[select.selectedIndex];
+    const scores = [profile.trust, ...variants.map(weights =>
+      INDEX_FACTORS.reduce((sum, { key }) => sum + weights[key] * profile.components[key], 0)
+    )];
+    $('#weight-scores').innerHTML = '<th scope="row">Índice <small>Banda</small></th>' +
+      scores.map(score => `<td data-band="${bandFor(score)}">${formatScore(score)}<small>${bandFor(score)}</small></td>`).join('');
+    const labels = ['Base', 'Más bloqueo', 'Más operación'];
+    $('#weight-readout').textContent = profile.name + '. ' + scores.map((score, i) =>
+      `${labels[i]}, ${formatScore(score)}, banda ${bandFor(score)}`
+    ).join('. ');
+  }
+  select.addEventListener('change', compare);
+  compare();
+  $('#weight-comparison').hidden = false;
+}
+
 export function initStudyResults() {
   const study = $('.study');
   // Keep the static results if the dial stylesheet failed to load.
@@ -128,7 +162,7 @@ export function initStudyResults() {
     $('#study-sample').textContent = scenario.sample;
     $('#study-note').textContent = scenario.note;
     source.hash = isProxy ? 'page=26' : 'page=28';
-    source.textContent = isProxy ? 'Tabla 12 · pág. 24' : 'Tabla 15 · pág. 26';
+    source.textContent = isProxy ? 'Tabla 12 · PDF p. 26' : 'Tabla 15 · PDF p. 28';
 
     if (isProxy) {
       $('#study-unit').textContent = 'Acceso al sitio de control';
@@ -178,4 +212,5 @@ export function initStudyResults() {
   render();
   study.hidden = false;
   $('#study-summary').hidden = true;
+  initWeightComparison();
 }

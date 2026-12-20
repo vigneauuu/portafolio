@@ -11,12 +11,12 @@ import {
 import { $, bindCopy } from './js/dom.js?v=eda65346e763';
 import { initCity } from './js/city.js?v=017d97f05a90';
 import { initShowcase } from './js/showcase.js?v=18e59d914746';
-import { initTypingDemo } from './js/typing-demo.js?v=5b9ae084a32c';
+import { initTypingDemo } from './js/typing-demo.js?v=0887440ab649';
 import { initDnsExplorer } from './js/dns-explorer.js?v=240efd85fb08';
-import { initStudyResults } from './js/study-results.js?v=c673e31c5ad2';
+import { initStudyResults } from './js/study-results.js?v=4b41111a58fb';
 import { initOrsayViewer } from './js/orsay-viewer.js?v=0289a2630a1e';
-import { initCourtDemo } from './js/court-demo.js?v=54dbc6b0c263';
-import { initNavigation } from "./js/navigation.js?v=4275cf99726b";
+import { initCourtDemo } from './js/court-demo.js?v=c40ba2d43e14';
+import { initNavigation } from "./js/navigation.js?v=e9c23387e16c";
 
 initStudyResults();
 initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
@@ -34,4 +34,3 @@ initShowcase({ profiles: DNS_PROFILES, screens: ORSAY_VIEWS });
 initNavigation();
 
 bindCopy($('#copy-email'), $('#contact-email'), $('#copy-status'), 'Correo copiado', 'Correo seleccionado');
-bindCopy($('#copy-discord'), $('#discord-user'), $('#discord-status'), 'Usuario copiado', 'Usuario seleccionado');

@@ -265,7 +265,7 @@ h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
 }
 .copy-button { width: 44px; height: 44px; color: #ece7e2; border-color: #353845; }
 .copy-button:hover { background: #1e1718; border-color: var(--ember); color: var(--ember-bright); }
-.email-row,.discord-contact { position:relative; }
+.email-row { position:relative; }
 .copy-status { position:absolute; top:100%; left:0; line-height:18px; color: var(--ember-bright); font-size: 13px; }
 
 .contact-profiles {
@@ -276,10 +276,6 @@ h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 36px; font-size: 14.5px; color: #ded9d3;
   transition: color .15s;
-}
-.discord-contact {
-  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
-  font-size: 14.5px; color: #ded9d3;
 }
 .contact-profiles .icon { width: 14px; height: 14px; }
 
