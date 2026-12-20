@@ -6,9 +6,7 @@
 .project-meta .project-date{margin-left:.4em;padding-left:.4em}
 .academic-history{margin-top:clamp(48px,8vw,96px);padding-top:clamp(24px,4vw,44px);border-top:1px solid #ffffff24}
 .academic-history header{max-width:66ch;margin-bottom:28px}
-.history-kicker{color:#c5a9ae;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
-.academic-history h3{font:600 clamp(26px,3.4vw,40px)/1.1 var(--display);letter-spacing:-.04em;margin:8px 0 12px;color:var(--obs-ink)}
-.academic-history header p:not(.history-kicker),.history-list p{color:var(--obs-muted);margin:0;line-height:1.6}
+.academic-history header p,.history-list p{color:var(--obs-muted);margin:0;line-height:1.6}
 .history-list{list-style:none;margin:0;padding:0;max-width:900px}
 .history-list li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:22px;padding:20px 0;border-top:1px solid #ffffff18}
 .history-list time{font:500 .78rem/1.6 var(--mono);color:#c5a9ae}
@@ -224,9 +222,9 @@ body { background:var(--obs); }
 .object-controls button {background:#241d39;box-shadow:0 3px #0a081c;padding:0 10px;}
 .object-controls .act {font:500 15px var(--display);padding:0 19px;}
 .model-hint {font-size:12px;color:#c8bad9;text-align:center;margin-top:15px;min-height:1.55em; }
-.world-label {padding-block:14px;}
+.world-label {position:relative;padding-block:14px;}
 .world-no,.world-tech {font:400 13px/1.5 var(--mono);color:#ffaf89;}
-.world-label h3,.other-heading,.academic-history h3 {font:650 clamp(32px,3.5vw,50px)/1.05 var(--display);letter-spacing:-.05em;margin:14px 0 17px;}
+.world-label h3 {font:650 clamp(32px,3.5vw,50px)/1.05 var(--display);letter-spacing:-.05em;margin:14px 0 17px;}
 .world-label p {color:#d2ccde;font-size:clamp(16px,1.3vw,18px);line-height:1.55;margin-bottom:14px;text-wrap:pretty;}
 .world-label strong {color:#ffcc98;font-weight:600}
 .world-tech{color:#bbaacd;margin-top:22px;}
@@ -235,12 +233,17 @@ body { background:var(--obs); }
 .world-links a:first-child{color:var(--obs-ink);border-bottom:2px solid var(--sunset);font-size:17px}
 .world-links a:hover{color:var(--sunset);}
 html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
-.other-heading {font-size:clamp(24px,2.8vw,34px);margin:72px 0 24px}
+.other-heading {margin:72px 0 24px}
 .project-small,.stack-group {border-radius:7px;background-color:#171429;border-color:#342c49;}
 .academic-history{display:grid;grid-template-columns:34% 60%;grid-template-rows:auto 1fr;gap:22px 6%;}
 .academic-history header{margin:0}
-.academic-history h3{font-size:clamp(30px,3vw,40px);}
-.history-kicker,.history-list time,.job-time {color:#ffb188}
+.other-heading,.academic-history h3 {
+  font:400 clamp(38px,4vw,56px)/.96 var(--pixel);
+  letter-spacing:0;
+}
+.other-heading span {color:var(--sunset)}
+.academic-history h3 {margin:0 0 17px;color:var(--obs-ink)}
+.history-list time,.job-time {color:#ffb188}
 .history-list{grid-column:2;grid-row:1/3;}
 .history-list li:first-child{border-top:0;padding-top:0;}
 .history-list li{grid-template-columns:86px 1fr;}
@@ -289,7 +292,7 @@ html:not(.paused) .world-scene .arrive{animation:reveal .38s ease-out both;}
   .site-nav a{font-size:17px}
   .nav-contact{font-size:14px;padding:8px 12px;}
   .header-actions{gap:20px}
-  .audio-switch {padding:12px 4px}
+  .audio-switch {padding:12px 4px;min-width:44px;justify-content:center}
   .intro-hero {--car:34px;--bed:30px;}
   .intro-grid {min-height:0;display:block;padding:calc(var(--bar) + 33px) 0 clamp(304px,80vw,397px)}
   .intro-copy {width:100%;max-width:455px}
@@ -377,10 +380,22 @@ body:has(.intro-hero.night) .contact-section{background-image:linear-gradient(90
 .mini-art {width:clamp(54px,6vw,80px);image-rendering:pixelated;flex:none;transition:transform .18s steps(3);filter:drop-shadow(0 6px 0 #090719);}
 .project-small:is(:hover,:focus-within) .mini-art{transform:translateY(-6px) rotate(-5deg)}
 .project-small h3{font-size:clamp(22px,1.85vw,27px);margin-block:6px;}
-.small-links a {color:#ffc197;}
+/* El primer enlace abre la ficha completa. Los destinos secundarios siguen independientes. */
+.small-links a {color:#ffc197;min-height:44px}
+.small-links {margin-block:3px -12px}
+.small-links a:first-child::after,.world-links a::after {
+  content:"";position:absolute;inset:0;z-index:1;
+}
+.small-links a+a {position:relative;z-index:2}
+:is(.world-label,.project-small):has(a:is(:hover,:focus-visible)) h3,
+:is(.small-links,.world-links) a:is(:hover,:focus-visible),a.history-kind:hover {color:var(--sunset)}
+:is(.world-label,.project-small):has(a:active) h3 {color:white}
+.nav-contact[aria-current] {background:var(--sunset);border-color:var(--sunset);color:#140e20}
+.nav-contact[aria-current] .icon {color:inherit}
+.nav-contact,.platform button,.year-picker button,.stack-tools button,.contact-profiles a,.footer a,.block-head .text-link {min-height:44px}
 .project-meta {color:#d5b6ca;}
 .history-list {min-width:0}
-.history-kind {color:#ffbb9f;}
+a.history-kind {color:#ffbb9f;font-size:14px;padding-block:10px;}
 .year-picker [aria-pressed=false]:hover{border-color:var(--sunset);}
 .stack-group h3 {color:#ffbe9d;}
 .stack-tools button[aria-pressed=true]{background:#473044;border-color:#ffab83;}

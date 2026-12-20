@@ -16,7 +16,7 @@ import { initDnsExplorer } from './js/dns-explorer.js?v=240efd85fb08';
 import { initStudyResults } from './js/study-results.js?v=c673e31c5ad2';
 import { initOrsayViewer } from './js/orsay-viewer.js?v=0289a2630a1e';
 import { initCourtDemo } from './js/court-demo.js?v=54dbc6b0c263';
-import { initNavigation } from "./js/navigation.js?v=31f46910b3e2";
+import { initNavigation } from "./js/navigation.js?v=eb4692923560";
 
 initStudyResults();
 initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });

@@ -5,6 +5,7 @@ const projects = {
   dns: ['Ver investigación', '#proyecto-dns'],
   teclea: ['Probar Teclea.io', '#proyecto-teclea'],
   tv: ['Ver MatiFlix', '#proyecto-orsay'],
+  frontend: ['Ver interfaz de la tienda', github + 'Entrega4WEB'],
   store: ['Ver API de la tienda', github + 'Entrega3WEB'],
   code: ['Ver ejercicios', github + 'ProgramacionUdp'],
   queue: ['Ver laboratorio', github + 'RabbitMQ'],
@@ -14,8 +15,8 @@ const projects = {
 
 const examples = {
   htmlcss: ["La interfaz de Teclea y el portafolio usan HTML y CSS adaptable.","teclea"],
-  bootstrap: ["La tienda utiliza Bootstrap 5 para organizar formularios y catálogo.","store"],
-  fetch: ["El frontend consulta la API REST y transforma las respuestas JSON en elementos del DOM.","store"],
+  bootstrap: ["La tienda utiliza Bootstrap 5 para organizar formularios y catálogo.","frontend"],
+  fetch: ["El frontend consulta la API REST y transforma las respuestas JSON en elementos del DOM.","frontend"],
   swagger: ["La API documenta rutas, operaciones y contratos en api.yaml y Swagger UI.","store"],
   typescript: ["Teclea contiene el esquema de datos y la entrada Worker en TypeScript.","teclea"],
   drizzle: ["Teclea define usuarios, sesiones, intentos y duelos con tablas y migraciones versionadas.","teclea"],
@@ -59,7 +60,9 @@ function initTools() {
     const [description, id] = examples[key];
     const [label, url] = projects[id];
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.tool === key));
-    $('p', panel).textContent = description;
+    const name = document.createElement('strong');
+    name.textContent = $('[aria-pressed=true][data-tool]').textContent.trim();
+    $('p', panel).replaceChildren(name, ' · ' + description);
     const link = $('a', panel);
     link.textContent = label + (url.startsWith('#') ? ' →' : ' ↗');
     link.href = url;
@@ -70,7 +73,8 @@ function initTools() {
   for (const b of buttons) {
     b.addEventListener('click', () => {
       select(b.dataset.tool);
-      if (panel.getBoundingClientRect().top < $('.site-header').offsetHeight) {
+      // En pantallas muy bajas el detalle no se fija bajo la cabecera.
+      if (panel.getBoundingClientRect().top < $('.site-header').offsetHeight - 1) {
         panel.scrollIntoView({block:'start'});
       }
     });
@@ -83,6 +87,9 @@ export function initNavigation() {
   const menu = $('#menu');
   const toggle = $('.menu-toggle');
   const sections = [...menu.querySelectorAll('a')].map(link => [link, $(link.hash)]);
+  const contact = $('.nav-contact');
+  const contactSection = $(contact.hash);
+  const skip = $('.skip-link');
   const title = document.title;
   const progress = $('.scroll-track');
   let activeCase;
@@ -119,6 +126,9 @@ export function initNavigation() {
         if (area.getBoundingClientRect().top <= line) current = link;
       }
     }
+    if (contactSection.getBoundingClientRect().top <= line || (length > 0 && scrollY >= length - 2)) {
+      current = contact;
+    }
     if (current === activeLink) return;
     activeLink?.removeAttribute('aria-current');
     current?.setAttribute('aria-current', 'location');
@@ -131,7 +141,8 @@ export function initNavigation() {
     const next = target?.closest('article.station');
     const switchView = activeCase !== next;
     activeCase = next;
-    document.title = next ? $('h2', next).textContent + ' · Matías Vigneau' : title;
+    skip.setAttribute('href', next ? '#' + next.id : '#contenido');
+    document.title = next ? $('h1', next).textContent + ' · Matías Vigneau' : title;
     if (next) document.dispatchEvent(new CustomEvent('mv-case', {detail: next.dataset.station}));
     if (target?.id === 'comparar-dns') target.open = true;
     if (target && (switchView || target.id === 'comparar-dns')) {

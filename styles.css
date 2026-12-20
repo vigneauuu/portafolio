@@ -263,9 +263,10 @@ h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
 .email-link:hover, .contact-profiles a:hover, .footer a:hover {
   color: var(--ember-bright); border-bottom-color: var(--ember-bright);
 }
-.copy-button { width: 34px; height: 34px; color: #ece7e2; border-color: #353845; }
+.copy-button { width: 44px; height: 44px; color: #ece7e2; border-color: #353845; }
 .copy-button:hover { background: #1e1718; border-color: var(--ember); color: var(--ember-bright); }
-.copy-status { color: var(--ember-bright); font-size: 13px; }
+.email-row,.discord-contact { position:relative; }
+.copy-status { position:absolute; top:100%; left:0; line-height:18px; color: var(--ember-bright); font-size: 13px; }
 
 .contact-profiles {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
@@ -386,10 +387,16 @@ html { scroll-padding-top: var(--bar); }
 /* Cada herramienta lleva a una muestra de su uso */
 .tool-detail {
   display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding:0 0 20px; color:#ccc6d5; min-height:60px;
+  background:#201b34; color:#eee9f5; border:1px solid #493955; border-left:3px solid var(--sunset);
+  border-radius:6px; padding:10px 16px; margin-bottom:12px; min-height:76px;
 }
 .tool-detail p { font-size:16px; }
-.tool-detail a { flex:none; color:#ff96a1; }
+.tool-detail strong { color:var(--sunset); }
+.tool-detail a { flex:none; min-height:44px; }
+@media(min-height:540px) {
+  .tool-detail { position:sticky; top:var(--bar); z-index:3; }
+  .stack-tools button { scroll-margin-top:170px; }
+}
 .stack-tools button { transition:transform .22s, border-color .22s, background .22s; }
 .stack-tools button:is(:hover,:focus-visible) { transform:translateY(-3px); border-color:#b67080; }
 .stack-tools button[aria-pressed=true] { background:#402832; border-color:#ff6979; }
@@ -461,10 +468,10 @@ main:has(.station:target,.station :target) .home { display:none; }
   .job-icon .icon { width:20px; height:20px; }
   .job-time { font-size:12px; }
   .work-layout header p,.job-list p,.bio-text p { font-size:16px; }
-  .tool-detail { display:block; min-height:108px; padding-bottom:14px; }
-  .tool-detail a { margin-top:6px; }
+  .tool-detail { display:block; padding:12px 14px 4px; }
+  .tool-detail p { font-size:15px; line-height:1.4; }
   .bio { gap:24px; }
-  .contact-copy .email-link { font-size:clamp(14px,4.35vw,21px); }
+  .contact-copy .email-link { font-size:clamp(13px,4.2vw,21px); }
   .email-row { gap:8px; }
 }
 @media(max-width:370px) {

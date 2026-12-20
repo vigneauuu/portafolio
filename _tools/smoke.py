@@ -44,6 +44,8 @@ class Portfolio:
         assert dims[0] <= dims[1]+1, (self.p.url, dims)
     def home(self):
         expect(self.find('.home')).to_be_visible()
+        expect(self.find('h1:visible')).to_have_count(1)
+        expect(self.find('.skip-link')).to_have_attribute('href','#contenido')
         expect(self.find('article[data-station]:visible')).to_have_count(0)
         self.fits()
     def visit(self):
@@ -160,6 +162,8 @@ class Portfolio:
             self.fits()
     def case(self,name):
         self.hash('proyecto-'+name)
+        expect(self.find('h1:visible')).to_have_count(1)
+        expect(self.find('.skip-link')).to_have_attribute('href','#proyecto-'+name)
         expect(self.find('.home')).to_be_hidden()
         expect(self.find('article[data-station]:visible')).to_have_count(1)
         expect(self.find(f'#proyecto-{name} .case-nav')).to_be_visible()
@@ -292,6 +296,7 @@ class Portfolio:
         expect(link).to_be_visible()
         href=link.get_attribute('href')
         assert href and href.startswith(('#','https://','./')), (key,href)
+        if key in ('bootstrap','fetch'): assert href.endswith('/Entrega4WEB'), href
         if href.startswith('#'): expect(self.find(href)).to_have_count(1)
         self.fits()
         return info.locator('p').inner_text()
@@ -374,6 +379,7 @@ class Portfolio:
         self.activate('.nav-contact')
         self.hash('contacto')
         expect(self.find('#contacto')).to_be_in_viewport()
+        expect(self.find('.nav-contact')).to_have_attribute('aria-current','location')
         step('Menú, contacto y cancha en los tres modos de juego')
         self.tools()
         step('37 herramientas con icono, ejemplo y enlace')
