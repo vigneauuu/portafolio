@@ -4,16 +4,14 @@ Estudio Ingeniería Civil en Informática y Telecomunicaciones en la UDP. Aquí 
 
 [Abrir mi portafolio](https://vigneauuu.github.io/portafolio/) · [CV en español](assets/cv-matias-vigneau.pdf) · [English summary](https://vigneauuu.github.io/portafolio/en.html) · [Résumé in English](assets/matias-vigneau-resume.pdf)
 
-Trabajo con HTML, CSS y JavaScript sin framework. Uso Three.js para la galería, Canvas para la firma y la cancha y Playwright para probar el sitio.
+Trabajo con HTML, CSS y JavaScript sin framework. Uso Three.js para la galería, Canvas para la cancha y Playwright para probar el sitio.
 
 <p>
-  <a href="vistas/inicio.webp"><img src="vistas/inicio.webp" width="74%" alt="Una onda de partículas sobre Santiago al atardecer y el Metro en primer plano"></a>
+  <a href="vistas/inicio.webp"><img src="vistas/inicio.webp" width="74%" alt="Portada de escritorio con el Metro frente al atardecer en Santiago"></a>
   <a href="vistas/teclea.webp"><img src="vistas/teclea.webp" width="21%" alt="En el celular, la tecla E destaca el dedo medio izquierdo"></a>
 </p>
 
-Al entrar, una onda de partículas dibuja mi firma «MV.» y las iniciales se separan para formar mi nombre mientras se ilumina Santiago. Puedes tocar la pantalla para saltar la intro.
-
-Toca el cielo o el botón de estrellas para dibujar la firma sobre la ciudad. Vuelve a tocar las partículas para abrir una onda entre ellas. De noche cambian de color. El tren lleva a mi experiencia en Metro. Toca el sol o la luna para ver el eclipse que cambia la hora del paisaje. También puedes activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
+Al entrar, la M y la V de mi firma se separan para formar mi nombre mientras se ilumina Santiago. Puedes tocar la pantalla para saltar la intro. El tren lleva a mi experiencia en Metro. Toca el sol o la luna para ver el eclipse que cambia la hora del paisaje. También puedes activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
 
 ## Tres proyectos para explorar
 
@@ -26,6 +24,8 @@ Al elegir un proyecto, un barrido de luz recorre el modelo 3D. Puedes girarlo co
 La galería y las fichas comparten el filtro DNS global y la pantalla de la tele que hayas seleccionado. Los objetos se pueden girar con el mouse, el dedo o las flechas del visor. El visor ajusta la resolución entre giros según el rendimiento de cada modelo. Al soltarlo, dibuja el último cuadro con más detalle y detiene el renderizado hasta la próxima interacción. Sin WebGL 2, se muestran vistas calculadas previamente a partir de los mismos modelos. Al recargar desde cualquier sección, vuelves al inicio y se repite la intro. Si abres un enlace directo a una sección o usas movimiento reducido, la intro se omite.
 
 En [Notas UDP](https://vigneauuu.github.io/notas-udp/) puedes configurar tus ramos y ponderaciones por semestre. También incluí los laboratorios de criptografía y mensajería, siete trabajos del archivo académico y 36 herramientas con ejemplos que puedes filtrar por proyecto destacado o curso.
+
+En [Mi stack](https://vigneauuu.github.io/portafolio/#herramientas), elige una herramienta para ver cómo la usé. Las que aparecen en el mismo proyecto quedan marcadas en cobre. Al tocar el dibujo puedes separar las piezas con el deslizador y volver a armar el objeto.
 
 ## [Tiros al aro](https://vigneauuu.github.io/portafolio/#cancha)
 

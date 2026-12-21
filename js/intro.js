@@ -1,12 +1,10 @@
-import { playSignature, stopSignature } from './signature.js?v=0799a57e467e';
-
 const welcome = document.querySelector('.welcome');
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const title = document.getElementById('hero-name');
 const initials = [...title.querySelectorAll('.initial')];
 const mark = [...welcome.querySelectorAll('.monogram span')];
-let frame, resize;
+let frame;
 
 // The title stays in normal flow. Move only its initials from the centered
 // monogram, measuring the untransformed layout even during a phone rotation.
@@ -34,10 +32,8 @@ function closeIntro() {
   cancelAnimationFrame(frame);
   window.removeEventListener('wheel', closeIntro);
   window.removeEventListener('touchmove', closeIntro);
-  if (resize) window.removeEventListener('resize', resize);
-  stopSignature();
-  root.classList.remove('entering', 'gathering');
-  root.style.removeProperty('--lead');
+  window.removeEventListener('resize', align);
+  root.classList.remove('entering');
   welcome.classList.remove('playing');
   title.style.removeProperty('--run');
   for (const letter of initials) {
@@ -60,18 +56,7 @@ function play() {
   welcome.classList.add('playing');
   align();
   if (!root.classList.contains('entering')) return;
-  // El reloj CSS puede llevar varios cuadros de ventaja al cargar en WebKit.
-  // Usa el mismo origen para las partículas y la separación de las iniciales.
-  const offset = clock.currentTime || 0;
-  if (offset < 900 && playSignature(welcome, clock, offset)) {
-    root.style.setProperty('--lead', (offset + 940) + 'ms');
-    root.classList.add('gathering');
-  }
-  resize = () => {
-    align();
-    if (welcome.querySelector('.signature')) playSignature(welcome, clock, offset);
-  };
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', align);
   document.fonts.ready.then(() => {
     if (welcome.classList.contains('playing')) align();
   });

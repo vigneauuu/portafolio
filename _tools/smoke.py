@@ -57,25 +57,15 @@ class Portfolio:
         expect(self.find('#hero-name')).to_be_visible()
         if opt.motion == 'reduce':
             expect(self.find('#replay')).to_be_hidden()
-            expect(self.find('#signature')).to_be_hidden()
-            expect(self.find('canvas.signature')).to_have_count(0)
         else:
             self.activate('#replay')
             expect(self.find('.welcome.playing')).to_be_visible()
-            expect(self.find('.welcome canvas.signature')).to_have_count(1)
             if self.phone:
                 self.p.touchscreen.tap(120, 200)
             else:
                 self.p.keyboard.press('Enter')
             expect(self.find('.welcome.playing')).to_have_count(0)
             expect(self.find('.welcome')).to_be_hidden()
-            expect(self.find('canvas.signature')).to_have_count(0)
-            self.activate('#signature')
-            expect(self.find('.intro-hero canvas.signature')).to_be_visible()
-            self.activate('#pause')
-            expect(self.find('canvas.signature')).to_have_count(0)
-            expect(self.find('#signature')).to_be_disabled()
-            self.activate('#pause')
         expect(self.find('.train')).to_have_attribute('href','#experiencia')
         # The visible disc and the accessible button share one day/night state.
         self.activate('.celestial')
@@ -373,6 +363,27 @@ class Portfolio:
         self.p.wait_for_function('()=>location.hash==="#inicio"')
         self.menu('herramientas')
         expect(self.find('[data-use="featured"]')).to_have_attribute('aria-pressed','true')
+        self.activate('[data-tool="javascript"]')
+        expect(self.find('[data-tool="playwright"].same-project')).to_have_count(1)
+        expect(self.find('[data-tool="python"].same-project')).to_have_count(0)
+        self.activate('.tool-plan')
+        plan=self.find('#plan-dialog')
+        expect(plan).to_be_visible()
+        expect(self.find('#plan-title')).to_have_text('Teclea.io')
+        expect(self.find('#plan-tools')).to_contain_text('Playwright')
+        expect(self.find('#plan-dialog .plan-image svg')).to_be_visible()
+        slider=plan.locator('input')
+        expect(slider).to_have_value('100')
+        slider.press('Home')
+        expect(slider).to_have_value('0')
+        slider.press('End')
+        expect(slider).to_have_value('100')
+        if self.phone:
+            self.activate('#plan-dialog button')
+        else:
+            self.p.keyboard.press('Escape')
+        expect(plan).to_be_hidden()
+        expect(self.find('[data-tool="javascript"]')).to_have_attribute('aria-pressed','true')
         for group,count in [('featured',18),('academic',18),('all',36)]:
             self.activate(f'[data-use="{group}"]')
             expect(self.find('[data-tool]:visible')).to_have_count(count)

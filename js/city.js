@@ -1,4 +1,3 @@
-import { playSignature, stopSignature } from './signature.js?v=0799a57e467e';
 import { $ } from './dom.js?v=eda65346e763';
 
 export function initCity() {
@@ -30,32 +29,15 @@ export function initCity() {
   }
   const city = $('.city');
   const sky = $('.celestial');
-  const signature = $('#signature');
-  function showSignature() {
-    if (motion.matches || document.hidden || root.classList.contains('paused') || root.classList.contains('entering')) return;
-    finishEclipse();
-    playSignature(hero);
-  }
-  signature.addEventListener('click', showSignature);
-  hero.addEventListener('click', event => {
-    if (event.target === hero && !$('.signature', hero)) showSignature();
-  });
-  function clearSky() {
-    if ($('.signature', hero)) stopSignature();
-    finishEclipse();
-  }
-  motion.addEventListener('change', clearSky);
-  document.addEventListener('mv-motion', clearSky);
-  document.addEventListener('visibilitychange', clearSky);
-  window.addEventListener('hashchange', clearSky);
-  window.addEventListener('resize', clearSky);
-
   // El sol y la luna son un atajo al mismo botón accesible del paisaje.
   sky.title = night.title;
   sky.addEventListener('click', () => night.click());
   function finishEclipse() { $('.eclipse', city)?.remove(); }
+  motion.addEventListener('change', finishEclipse);
+  document.addEventListener('mv-motion', finishEclipse);
+  document.addEventListener('visibilitychange', finishEclipse);
   night.addEventListener('click', () => {
-    clearSky();
+    finishEclipse();
     const enabled = hero.classList.toggle('night');
     night.setAttribute('aria-pressed', String(enabled));
     night.title = sky.title = enabled ? 'Volver al atardecer' : 'Ver Santiago de noche';
@@ -71,7 +53,6 @@ export function initCity() {
   pause.addEventListener('click', () => {
     const stopped = root.classList.toggle('paused');
     pause.setAttribute('aria-pressed', String(stopped));
-    signature.disabled = stopped;
     pause.title = stopped ? 'Reanudar movimiento' : 'Pausar movimiento';
     document.dispatchEvent(new Event('mv-motion'));
   });
@@ -87,7 +68,7 @@ export function initCity() {
   });
   new IntersectionObserver(([entry]) => {
     hero.classList.toggle('offscreen', !entry.isIntersecting);
-    if (!entry.isIntersecting) clearSky();
+    if (!entry.isIntersecting) finishEclipse();
   }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
   initMusic();
 }

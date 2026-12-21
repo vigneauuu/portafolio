@@ -9,7 +9,7 @@ Desde la raíz del repositorio, ejecuta `python3 -m http.server 8790 --bind 127.
 - `index.html` contiene el perfil, los proyectos, la experiencia laboral, las tecnologías y el contacto. Cada proyecto destacado tiene un enlace permanente.
 - `styles.css` contiene la composición adaptable. `world.css` define el paisaje, la navegación por proyectos y los ajustes de movimiento.
 - `css/projects.css` define las tres fichas. Los archivos `dns.css`, `teclea.css` y `orsay.css` contienen los estilos de cada demo.
-- `app.js` conecta los módulos. `js/navigation.js` controla el menú, las vistas de casos de estudio y los ejemplos de uso de las herramientas.
+- `app.js` conecta los módulos. `js/navigation.js` controla el menú, las vistas de casos de estudio y los ejemplos de uso de las herramientas. En `js/stack-drawings.js` cada dibujo SVG agrupa las piezas y define cuánto se desplaza cada una en la vista ampliada.
 - `data.js` contiene los resultados del estudio, el teclado y las frases de la lección y las vistas del televisor.
 - `js/study-results.js` y `js/dns-explorer.js` presentan los resultados y la comparación por categoría.
 - `js/city.js` controla la portada, el reloj y la música opcional con Web Audio. Los dibujos están en `assets/scene/` y sus generadores en `_tools/art/`. Las escenas se sirven en WebP. Para regenerar los PNG de origen, ejecuta los archivos .mjs con Node.js en un directorio vacío con ImageMagick instalado.

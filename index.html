@@ -53,10 +53,9 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=6b4fdd9324ca">
-  <link rel="modulepreload" href="./js/signature.js?v=0799a57e467e">
-  <script type="module" src="./js/intro.js?v=5888964b3af0"></script>
-  <script type="module" src="./app.js?v=a94878814447"></script>
+  <link rel="stylesheet" href="./site.css?v=c1ed3dd1c781">
+  <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
+  <script type="module" src="./app.js?v=5e65c19426ed"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -144,12 +143,6 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path class="moon" d="M20.6 14.7A9 9 0 0 1 9.3 3.4a9 9 0 1 0 11.3 11.3Z"/>
               <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
-            </svg>
-          </button>
-          <button type="button" id="signature" title="Dibujar MV con partículas" aria-label="Dibujar MV con partículas sobre Santiago">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 4c.7 5.6 2 7.1 7 8-5 .9-6.3 2.4-7 8-.7-5.6-2-7.1-7-8 5-.9 6.3-2.4 7-8Z"/>
-              <path d="M18.5 2v6m-3-3h6M18 16v4m-2-2h4"/>
             </svg>
           </button>
           <button type="button" id="pause" title="Pausar movimiento" aria-label="Pausar movimiento" aria-pressed="false">
@@ -324,7 +317,7 @@
             <a class="text-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </header>
           <div class="stack-controls">
-            <p class="stack-context">Elige una herramienta para ver dónde la usé.</p>
+            <p class="stack-context">Elige una herramienta y toca el dibujo para ver sus piezas.</p>
             <div class="stack-filters" role="group" aria-label="Filtrar herramientas por contexto de uso" hidden>
               <button type="button" data-use="all" aria-controls="stack-list" aria-pressed="false">Todas</button>
               <button type="button" data-use="featured" aria-controls="stack-list" aria-pressed="true">Destacados</button>
@@ -332,9 +325,29 @@
             </div>
           </div>
           <div class="tool-detail" hidden>
-            <p role="status" aria-live="polite"></p>
-            <a><span></span><svg class="icon" aria-hidden="true"><use/></svg></a>
+            <button type="button" class="tool-plan" aria-haspopup="dialog" aria-controls="plan-dialog" hidden>
+              <span class="plan-image"></span>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7m-9 9 7-7"/></svg>
+            </button>
+            <div class="tool-info">
+              <p role="status" aria-live="polite"></p>
+              <a><span></span><svg class="icon" aria-hidden="true"><use/></svg></a>
+            </div>
           </div>
+          <dialog id="plan-dialog" aria-labelledby="plan-title" aria-describedby="plan-tools">
+            <div class="plan-body">
+              <div class="plan-heading">
+                <h3 id="plan-title"></h3>
+                <button type="button" aria-label="Cerrar vista ampliada" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+              </div>
+              <div class="plan-image"></div>
+              <label class="plan-range">Armado
+                <input type="range" min="0" max="100" value="0" aria-label="Separación de las piezas">
+                Por piezas
+              </label>
+              <p id="plan-tools"></p>
+            </div>
+          </dialog>
           <div class="stack-groups" id="stack-list">
             <div class="stack-group">
               <h3>Desarrollo y datos</h3>
