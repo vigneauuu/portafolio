@@ -796,11 +796,11 @@
             </div>
             <div>
               <dt>En el servidor</dt>
-              <dd>La API en Node.js corre en Vercel. En los duelos agrupé las pulsaciones en envíos cada 150 ms y consulto el avance del rival aproximadamente una vez por segundo.</dd>
+              <dd>La API en Node.js corre en Vercel. En los duelos agrupé las pulsaciones en envíos con un temporizador de 140 ms y consulto el avance del rival aproximadamente una vez por segundo.</dd>
             </div>
             <div>
               <dt>Datos y validación</dt>
-              <dd>Uso Turso en producción y SQLite en local. El proyecto incluye <a href="https://github.com/vigneauuu/teclea-io/tree/main/cloud/tests" target="_blank" rel="noopener noreferrer">17 pruebas unitarias y de API</a>. Con <a href="https://github.com/vigneauuu/teclea-io/blob/main/tests/e2e.spec.mjs" target="_blank" rel="noopener noreferrer">Playwright</a> pruebo el registro, una clase y un duelo entre dos navegadores. La integración continua corre en <a href="https://github.com/vigneauuu/teclea-io/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">GitHub Actions</a>.</dd>
+              <dd>Uso Turso en producción y SQLite en local. El proyecto incluye <a href="https://github.com/vigneauuu/teclea-io/tree/main/cloud/tests" target="_blank" rel="noopener noreferrer">17 pruebas unitarias y de API</a>. Con <a href="https://github.com/vigneauuu/teclea-io/blob/main/tests/e2e.spec.mjs" target="_blank" rel="noopener noreferrer">Playwright</a> pruebo el registro, una clase y un duelo entre dos sesiones independientes de Chromium. La integración continua corre en <a href="https://github.com/vigneauuu/teclea-io/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">GitHub Actions</a>.</dd>
             </div>
           </dl>
         </details>
