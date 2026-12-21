@@ -59,16 +59,25 @@ body { background:var(--obs); }
 @keyframes equalize{to{transform:scaleY(.3)}}
 /* The opening mark gives the title its starting coordinates, even before JS loads. */
 .welcome{display:none}
+.entering{--lead:0s}
+.signature{position:absolute;pointer-events:none;contain:strict;will-change:opacity}
+.intro-hero>.signature{
+  z-index:-1;background:radial-gradient(ellipse closest-side,#0c091ff5 14%,#140d31d9 64%,transparent 136%);
+  mask-image:linear-gradient(transparent,#000 17% 80%,transparent);
+}
+@media(min-width:701px){
+  .intro-hero>.signature{mask-image:linear-gradient(90deg,transparent,black 15%),linear-gradient(transparent,#000 15% 80%,transparent);mask-composite:intersect}
+}
+#signature:disabled{opacity:.4;cursor:default}
+.intro-hero:has(>.signature) :is(.stars i,.meteor){animation-play-state:paused}
 .entering .welcome{
   position:fixed;inset:0;z-index:65;cursor:pointer;display:grid;place-items:center;
-  animation:intro-end .28s 1.82s both;
+  animation:intro-end .28s calc(var(--lead) + 1.82s) both;
 }
 .monogram{
-  display:flex;position:relative;top:-7%;color:var(--obs-ink);
+  display:flex;position:relative;top:-7%;visibility:hidden;
   font:600 min(43vw,46vh,310px)/.94 var(--display);letter-spacing:-.06em;
 }
-.monogram span:last-child{color:var(--sunset)}
-.welcome.playing .monogram{visibility:hidden}
 @keyframes intro-end{to{opacity:0;visibility:hidden}}
 
 /* Keep the same skyline underneath the name throughout the shot. */
@@ -76,38 +85,39 @@ body { background:var(--obs); }
   content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse at 50% 46%,#54224c4d,transparent 58%),
     linear-gradient(#0c0a20 0%,#16102dfc 36%,#1e1236e8 59%,#170f32a8 88%,#0c0b1c);
-  animation:daybreak 1.04s .52s ease-in-out both;
+  animation:daybreak 1.04s calc(var(--lead) + .52s) ease-in-out both;
 }
 .entering .intro-hero:not(.night) .city::before{
   mask-image:linear-gradient(transparent 36%,black 50%);
-  animation:daybreak 1.18s .49s ease-in-out both;
+  animation:daybreak 1.18s calc(var(--lead) + .49s) ease-in-out both;
 }
 @keyframes daybreak{from{opacity:1}to{opacity:0}}
 .entering .stars i,.entering .meteor{animation:none}
 .entering .stars::before{
-  content:"";position:absolute;top:26%;width:2px;height:2px;animation:daybreak .82s .56s both;
+  content:"";position:absolute;top:26%;width:2px;height:2px;animation:daybreak .82s calc(var(--lead) + .56s) both;
   box-shadow:12vw 2vh #ffcca8,32vw 4vh #f58c8980,71vw 1vh #c8adee75,84vw 5vh #ffe6c6,
     6vw 15vh #eddcff70,18vw 29vh #ffd3978a,96vw 18vh #fff4d9,74vw 33vh #ff97685e,
     48vw 30vh #ffd39799,55vw 6vh #fdecd080,89vw 25vh #ffbd9470,28vw 35vh #eebaff78;
 }
-.entering .viaduct{animation:appear .52s .89s both}
-.entering .site-header,.entering .scene-settings,.entering .home>:not(.intro-hero){animation:appear .52s 1.45s both}
+.entering .viaduct{animation:appear .52s calc(var(--lead) + .89s) both}
+.entering .site-header,.entering .scene-settings,.entering .home>:not(.intro-hero){animation:appear .52s calc(var(--lead) + 1.45s) both}
 @keyframes appear{from{opacity:0}}
-.entering .intro-copy>:not(h1){animation:reveal .43s 1.43s cubic-bezier(.2,.6,.2,1) both}
-.entering .intro-copy .location{animation-delay:1.2s}
-.entering .intro-copy .intro-text{animation-delay:1.5s}
-.entering .intro-copy .intro-actions{animation-delay:1.59s}
+.entering .intro-copy>:not(h1){animation:reveal .43s calc(var(--lead) + 1.43s) cubic-bezier(.2,.6,.2,1) both}
+.entering .intro-copy .location{animation-delay:calc(var(--lead) + 1.2s)}
+.entering .intro-copy .intro-text{animation-delay:calc(var(--lead) + 1.5s)}
+.entering .intro-copy .intro-actions{animation-delay:calc(var(--lead) + 1.59s)}
 @keyframes reveal{from{transform:translateY(15px);opacity:0}}
 
 #hero-name span{display:inline-block}
 #hero-name{white-space:nowrap}
 .entering #hero-name{animation:appear .3s 1.77s both}
 .entering .playing~main #hero-name{animation:none}
+.entering.gathering .playing~main #hero-name{animation:appear .24s .97s both}
 .entering .initial{
-  transform-origin:center;animation:assemble 1.2s linear both;
+  transform-origin:center;animation:assemble 1.2s var(--lead) linear both;
   --lift:-.42em;
 }
-.entering .initial.surname,.entering .initial.period{--lift:.68em;animation-delay:.06s}
+.entering .initial.surname,.entering .initial.period{--lift:.68em;animation-delay:calc(var(--lead) + .06s)}
 @keyframes assemble{
   0%,33%{transform:translate(var(--x),var(--y)) scale(var(--zoom));animation-timing-function:cubic-bezier(.36,0,.68,.34)}
   58%{transform:translate(calc(var(--x)*.67),calc(var(--y)*.58 + var(--lift))) scale(calc(.5 + var(--zoom)*.5));animation-timing-function:cubic-bezier(.22,.46,.22,1)}
@@ -115,11 +125,11 @@ body { background:var(--obs); }
 }
 .entering .initial.period{
   position:relative;
-  animation:assemble 1.2s .06s linear both,write .46s 1.15s cubic-bezier(.38,0,.2,1) both;
+  animation:assemble 1.2s calc(var(--lead) + .06s) linear both,write .46s calc(var(--lead) + 1.15s) cubic-bezier(.38,0,.2,1) both;
 }
 @keyframes write{from{translate:calc(-1 * var(--run)) 0}to{translate:0 0}}
-.entering .name-end{animation:unfold .46s 1.065s cubic-bezier(.38,0,.2,1) both}
-.entering .surname+.name-end{animation-delay:1.15s}
+.entering .name-end{animation:unfold .46s calc(var(--lead) + 1.065s) cubic-bezier(.38,0,.2,1) both}
+.entering .surname+.name-end{animation-delay:calc(var(--lead) + 1.15s)}
 @keyframes unfold{
   from{clip-path:inset(-.2em 100% -.2em 0)}
   to{clip-path:inset(-.2em -.045em -.2em 0)}
@@ -127,7 +137,7 @@ body { background:var(--obs); }
 .entering .period::after{
   content:"";position:absolute;width:.37em;height:.37em;bottom:.05em;left:58%;
   background:#fff2be;clip-path:polygon(45% 0,55% 0,60% 40%,100% 45%,100% 55%,60% 60%,55% 100%,45% 100%,40% 60%,0 55%,0 45%,40% 40%);
-  animation:glint .35s 1.51s both;
+  animation:glint .35s calc(var(--lead) + 1.51s) both;
 }
 @keyframes glint{
   0%,100%{transform:translateX(-50%) scale(0);opacity:0}
@@ -394,7 +404,7 @@ body:has(.intro-hero.night) .contact-section::before{background-image:var(--nigh
   .year-picker button{padding-inline:8px;}
 }
 @media(prefers-reduced-motion:reduce){
-  .entering .welcome,#pause,#replay{display:none}
+  .entering .welcome,#pause,#replay,#signature{display:none}
 }
 .city::before{content:"";position:absolute;inset:0;background:var(--night) center / 100% 100%;opacity:0;}
 .night .city::before{opacity:1}

@@ -4,14 +4,16 @@ Estudio Ingeniería Civil en Informática y Telecomunicaciones en la UDP. Aquí 
 
 [Abrir mi portafolio](https://vigneauuu.github.io/portafolio/) · [CV en español](assets/cv-matias-vigneau.pdf) · [English summary](https://vigneauuu.github.io/portafolio/en.html) · [Résumé in English](assets/matias-vigneau-resume.pdf)
 
-Trabajo con HTML, CSS y JavaScript sin framework. Uso Three.js para la galería, Canvas para la cancha y Playwright para probar el sitio.
+Trabajo con HTML, CSS y JavaScript sin framework. Uso Three.js para la galería, Canvas para la firma y la cancha y Playwright para probar el sitio.
 
 <p>
-  <a href="vistas/inicio.webp"><img src="vistas/inicio.webp" width="74%" alt="Portada de escritorio con el Metro frente al atardecer en Santiago"></a>
+  <a href="vistas/inicio.webp"><img src="vistas/inicio.webp" width="74%" alt="Una onda de partículas sobre Santiago al atardecer y el Metro en primer plano"></a>
   <a href="vistas/teclea.webp"><img src="vistas/teclea.webp" width="21%" alt="En el celular, la tecla E destaca el dedo medio izquierdo"></a>
 </p>
 
-Al entrar, la M y la V de mi firma se separan para formar mi nombre mientras se ilumina Santiago. Puedes tocar la pantalla para saltar la intro. El tren lleva a mi experiencia en Metro. Toca el sol o la luna para ver el eclipse que cambia la hora del paisaje. También puedes activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
+Al entrar, una onda de partículas dibuja mi firma «MV.» y las iniciales se separan para formar mi nombre mientras se ilumina Santiago. Puedes tocar la pantalla para saltar la intro.
+
+Toca el cielo o el botón de estrellas para dibujar la firma sobre la ciudad. Vuelve a tocar las partículas para abrir una onda entre ellas. De noche cambian de color. El tren lleva a mi experiencia en Metro. Toca el sol o la luna para ver el eclipse que cambia la hora del paisaje. También puedes activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
 
 ## Tres proyectos para explorar
 
