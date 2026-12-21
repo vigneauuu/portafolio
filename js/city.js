@@ -19,7 +19,7 @@ export function initCity() {
   updateClock();
   setInterval(updateClock, 15000);
 
-  for (let i = 0; i < 75; i++) {
+  for (let i = 0; i < 32; i++) {
     const star = document.createElement('i');
     star.style.left = Math.random() * 99 + '%';
     star.style.top = Math.random() * 25 + '%';

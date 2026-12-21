@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100d21">
+  <meta name="theme-color" content="#101119">
   <meta name="description" content="Matías Vigneau, estudiante de ingeniería en la UDP. Busco mi Práctica II y oportunidades laborales en software, redes y sistemas en Santiago de Chile.">
   <meta property="og:title" content="Matías Vigneau · Portafolio">
   <meta property="og:description" content="43.840 consultas DNS, una escuela de mecanografía y una Samsung antigua conectada a Jellyfin. Proyectos de Matías Vigneau en Santiago de Chile.">
@@ -17,7 +17,6 @@
   <meta name="twitter:title" content="Matías Vigneau · Portafolio">
   <meta name="twitter:description" content="43.840 consultas DNS, una escuela de mecanografía y una Samsung antigua conectada a Jellyfin. Proyectos de Matías Vigneau en Santiago de Chile.">
   <meta name="twitter:image" content="https://vigneauuu.github.io/portafolio/vistas/portada.jpg">
-  <link rel="preload" href="./assets/fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/scene/santiago-movil.webp" media="(max-width:700px)" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="./assets/scene/santiago.webp" media="(min-width:701px)" as="image" type="image/webp" fetchpriority="high">
   <script>
@@ -54,9 +53,9 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=99a7000f1948">
+  <link rel="stylesheet" href="./site.css?v=bb8a3c5294db">
   <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
-  <script type="module" src="./app.js?v=228b7143c26a"></script>
+  <script type="module" src="./app.js?v=90c2ef6cd2b0"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -106,7 +105,6 @@
       <div class="header-actions">
         <button type="button" class="audio-switch" aria-pressed="false" aria-label="Música" title="Activar música" hidden>
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span>Sonido</span>
         </button>
         <a class="nav-lang" href="./en.html" lang="en" hreflang="en" aria-label="English summary">EN</a>
         <a class="nav-cv" href="./assets/cv-matias-vigneau.pdf" target="_blank" rel="noopener" aria-label="Ver CV en PDF">CV <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
@@ -128,11 +126,11 @@
         </div>
         <div class="wrap intro-grid">
           <div class="intro-copy">
-            <p class="location"><svg viewBox="0 0 15 18" width="15" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h7v2h2v2h2v6h-2v2h-2v2H9v3H6v-3H4v-2H2v-2H0V4h2V2h2zm1 4v5h5V4z"/></svg>Santiago, Chile <time id="local-time"></time></p>
+            <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Santiago, Chile <time id="local-time"></time></p>
             <h1 id="hero-name" aria-label="Matías Vigneau"><span class="initial">M</span><span class="name-end">atías</span><br><span class="initial surname">V</span><span class="name-end">igneau</span><span class="initial period">.</span></h1>
-            <p class="specialties">Software <i>✦</i> Redes <i>✦</i> Sistemas</p>
+            <p class="specialties">Software <i aria-hidden="true">·</i> Redes <i aria-hidden="true">·</i> Sistemas</p>
             <p class="intro-text">Estudio Ingeniería Civil en Informática y Telecomunicaciones en la UDP.</p>
-            <p class="availability">Busco mi Práctica II y estoy abierto a oportunidades laborales.</p>
+            <p class="availability">Busco mi Práctica II y oportunidades laborales.</p>
             <div class="intro-actions">
               <a href="#proyectos" class="action">Ver proyectos <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
               <a href="https://github.com/vigneauuu" class="social" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Matías Vigneau"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
@@ -140,15 +138,15 @@
             </div>
           </div>
         </div>
-        <div class="scene-settings wrap" hidden>
+        <div class="scene-settings" hidden>
           <button type="button" id="night" title="Ver Santiago de noche" aria-label="Modo noche" aria-pressed="false">
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
-              <path class="moon" d="M6 1h5v2H8v2H6v6h2v2h2v1h5v-2h2v-2h2v5h-2v2h-3v2H6v-2H3v-2H1V6h2V3h3zM15 1h2v2h2v2h-2v2h-2V5h-2V3h2z"/>
-              <path class="sun" d="M6 6h8v8H6zM9 0h2v4H9zM9 16h2v4H9zM0 9h4v2H0zM16 9h4v2h-4zM2 2h3v3H2zM15 15h3v3h-3zM2 15h3v3H2zM15 2h3v3h-3z"/>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="moon" d="M20.6 14.7A9 9 0 0 1 9.3 3.4a9 9 0 1 0 11.3 11.3Z"/>
+              <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
             </svg>
           </button>
           <button type="button" id="pause" title="Pausar movimiento" aria-label="Pausar movimiento" aria-pressed="false">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="pause" d="M3 2h4v14H3zM11 2h4v14h-4z"/><path class="play" d="M4 1h3v2h3v2h3v2h3v4h-3v2h-3v2H7v2H4z"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14" stroke-width="3"/><path class="play" d="M7 4v16l12-8z"/></svg>
           </button>
           <button id="replay" type="button" aria-label="Repetir introducción" title="Repetir introducción"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
         </div>
@@ -165,9 +163,9 @@
         <header class="block-head">
           <h2 id="projects-title">Proyectos<span>.</span></h2>
           <div class="platform" role="group" aria-label="Elegir proyecto" hidden>
-            <button type="button" aria-pressed="true" data-stop="0"><span>01</span> DNS y VPN</button>
-            <button type="button" aria-pressed="false" data-stop="1"><span>02</span> Teclea.io</button>
-            <button type="button" aria-pressed="false" data-stop="2"><span>03</span> MatiFlix</button>
+            <button type="button" aria-pressed="true" data-stop="0">DNS y VPN</button>
+            <button type="button" aria-pressed="false" data-stop="1">Teclea.io</button>
+            <button type="button" aria-pressed="false" data-stop="2">MatiFlix</button>
           </div>
         </header>
         <div class="world-scene">
@@ -193,7 +191,7 @@
               <div class="world-label">
                 <span class="world-no">Práctica I · UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span>
                 <h3>Filtros DNS y VPN</h3>
-                <p>¿Cómo distinguir un bloqueo de una página caída? Hice <strong>43.840 consultas DNS</strong> con una herramienta que programé en Python y diseñé un índice para comparar filtros parentales.</p>
+                <p>Hice <strong>43.840 consultas DNS</strong> para distinguir bloqueos de fallas de conexión y diseñé un índice para comparar filtros parentales.</p>
                 <div class="world-links"><a href="#proyecto-dns">Ver investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
                 <div class="world-tech">Python · SQLite · pytest · Wireshark</div>
               </div>
@@ -203,7 +201,7 @@
               <div class="world-label">
                 <span class="world-no">Aplicación web <time class="project-date" datetime="2026-12">dic. 2026</time></span>
                 <h3>Teclea.io</h3>
-                <p>Creé una escuela de mecanografía en español con <strong>18 clases</strong>. Puedes practicar con una guía de dedos, medir tu velocidad y retar a otra persona en un duelo en vivo.</p>
+                <p>Creé <strong>18 clases</strong> de mecanografía en español. Puedes practicar con una guía de dedos o retar a alguien a un duelo en vivo.</p>
                 <div class="world-links"><a href="#proyecto-teclea">Probar lección <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
                 <div class="world-tech">JavaScript · Node.js · Turso</div>
               </div>
@@ -213,21 +211,21 @@
               <div class="world-label">
                 <span class="world-no">Sistemas <span class="project-date" title="Año en que se documentó en el portafolio">2026</span></span>
                 <h3>MatiFlix</h3>
-                <p>Quería seguir usando mi tele antigua. Adapté un cliente para ver las películas de mi servidor <strong>Jellyfin</strong> en una Samsung Orsay.</p>
+                <p>Adapté el cliente de <strong>Jellyfin</strong> para ver películas en mi Samsung Orsay sin cambiar de tele.</p>
                 <div class="world-links"><a href="#proyecto-orsay">Ver MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
                 <div class="world-tech">Linux · Jellyfin · FFmpeg · Python</div>
               </div>
             </article>
           </div>
         </div>
-        <h3 class="other-heading">Más proyectos<span>.</span></h3>
+        <h3 class="other-heading">Más proyectos</h3>
         <div class="more-projects">
           <article class="project-small" data-areas="software">
             <img class="mini-art" src="./assets/scene/notas.webp" width="68" height="68" alt="" loading="lazy">
             <div>
               <div class="project-meta">Aplicación web <time class="project-date" datetime="2026-12">dic. 2026</time></div>
               <h3>Notas UDP</h3>
-              <p>Creé una calculadora para saber qué nota necesito en el examen. Permite configurar ramos y ponderaciones por semestre y simular resultados.</p>
+              <p>Creé una calculadora para simular notas de examen con ramos y ponderaciones que puedo ajustar cada semestre.</p>
               <div class="small-links"><a href="https://vigneauuu.github.io/notas-udp/" target="_blank" rel="noopener noreferrer">Abrir app <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a> <a href="https://github.com/vigneauuu/notas-udp" target="_blank" rel="noopener noreferrer">Código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div>
             </div>
           </article>
@@ -236,7 +234,7 @@
             <div>
               <div class="project-meta">Laboratorio académico <time class="project-date" datetime="2026-11">nov. 2026</time></div>
               <h3>SSH y cifrado AES-GCM</h3>
-              <p>Analicé una conexión SSH con Wireshark y verifiqué en Python la autenticidad de 40 transacciones de laboratorio.</p>
+              <p>Analicé una conexión SSH con Wireshark y verifiqué la autenticidad de 40 transacciones en Python.</p>
               <div class="small-links"><a href="https://github.com/vigneauuu/lab4-criptografia-ssh-aesgcm" target="_blank" rel="noopener noreferrer">Ver laboratorio <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div>
             </div>
           </article>
@@ -245,18 +243,15 @@
             <div>
               <div class="project-meta">Laboratorio en equipo <time class="project-date" datetime="2025">2025</time></div>
               <h3>Mensajería con RabbitMQ</h3>
-              <p>Configuré las variables de entorno y documenté cómo probar el envío y la recepción de mensajes con Docker Compose.</p>
+              <p>Configuré las variables de entorno y documenté las pruebas de mensajería con Docker Compose.</p>
               <div class="small-links"><a href="https://github.com/vigneauuu/RabbitMQ" target="_blank" rel="noopener noreferrer">Ver laboratorio <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a></div>
             </div>
           </article>
         </div>
         <details class="archive" id="archivo">
           <summary>
-            <svg aria-hidden="true" viewBox="0 0 28 22" width="36" height="30" shape-rendering="crispEdges">
-              <path fill="#c67153" d="M0 1h11v2h3v2h12v16H0z"/>
-              <path fill="#fff0d4" d="M3 6h21v11H3z"/>
-              <path fill="#ffaf79" d="M0 12h2V9h26v6h-2v6H0z"/>
-              <path fill="#ffd39c" d="M2 9h26v2H2z"/>
+            <svg class="archive-folder" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/>
             </svg>
             <span>Archivo académico<small>7 trabajos de la UDP · 2024–2026</small></span>
             <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg>
@@ -289,7 +284,7 @@
         <div class="wrap work-layout">
           <header>
             <h2 id="work-title">Experiencia<span>.</span></h2>
-            <p>Mientras estudio en la UDP, trabajo en estaciones terminales del Metro de Santiago. Ahí aprendí a escuchar, explicar con claridad y coordinarme con el equipo bajo presión.</p>
+            <p>En el Metro aprendí a escuchar, explicar con claridad y coordinarme con mi equipo bajo presión.</p>
           </header>
           <ol class="job-list">
             <li>
@@ -297,7 +292,7 @@
               <span class="job-time mono"><b>Más de dos años</b> en el cargo</span>
               <h3>Asistente de servicio</h3>
               <p class="employer">Valsegur · Metro de Santiago</p>
-              <p>Oriento a los pasajeros y uso los códigos de radio de la estación para coordinarme con el equipo. Reviso los trenes que llegan a la terminal y en algunos turnos apoyo la apertura de la estación.</p>
+              <p>Oriento a los pasajeros, uso los códigos de radio y reviso los trenes que llegan a la estación terminal. En algunos turnos también apoyo la apertura.</p>
             </li>
             <li>
               <span class="job-icon"><svg class="icon" aria-hidden="true"><use href="#shop"/></svg></span>
@@ -322,7 +317,7 @@
             <a class="text-link" href="https://github.com/vigneauuu/vigneauuu#mi-stack" target="_blank" rel="noopener noreferrer">Ver en GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </header>
           <div class="stack-controls">
-            <p class="stack-context">Elige una herramienta y mira cómo la usé.</p>
+            <p class="stack-context">Elige una herramienta para ver dónde la usé.</p>
             <div class="stack-filters" role="group" aria-label="Filtrar herramientas por contexto de uso" hidden>
               <button type="button" data-use="all" aria-controls="stack-list" aria-pressed="false">Todas</button>
               <button type="button" data-use="featured" aria-controls="stack-list" aria-pressed="true">Destacados</button>
@@ -392,9 +387,9 @@
       <section class="wrap section-block bio" id="sobre-mi" aria-labelledby="about-title">
         <div class="bio-text">
           <h2 id="about-title">Sobre mí<span>.</span></h2>
-          <p>En mi casa había una Samsung que todavía se veía bien, pero sus aplicaciones se estaban quedando atrás. Terminé conectándola a mi PC con Linux. De ahí salió <a href="#proyecto-orsay">MatiFlix</a>.</p>
-          <p>Me gusta averiguar qué pasa entre un clic y lo que aparece en pantalla. En mi <a href="#proyecto-dns">práctica en la UDP</a> seguí ese recorrido desde la consulta DNS hasta la respuesta del sitio.</p>
-          <p>Cuando cierro el computador, me gusta salir a jugar básquet. Acá puedes tirar al aro en cuatro canchas. En la de Santiago, el Metro pasa justo detrás del tablero.</p>
+          <p>La tele de mi casa todavía se veía bien, pero sus apps se quedaron atrás. La conecté a mi PC con Linux y de ahí salió <a href="#proyecto-orsay">MatiFlix</a>.</p>
+          <p>Me gusta saber qué pasa después de un clic. En mi <a href="#proyecto-dns">práctica en la UDP</a> seguí ese recorrido desde la consulta DNS hasta la respuesta del sitio.</p>
+          <p>Cuando cierro el computador, salgo a jugar básquet. Acá puedes tirar al aro en cuatro canchas. En la de Santiago, el Metro pasa detrás del tablero.</p>
         </div>
         <figure id="cancha" class="court-figure" aria-labelledby="court-caption">
           <figcaption id="court-caption" class="sr-only">Tiros al aro</figcaption>

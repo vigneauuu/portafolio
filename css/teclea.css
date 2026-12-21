@@ -2,11 +2,10 @@
 .typing-bench {
   --inset: clamp(14px, 2.4vw, 30px);
   border: 1px solid var(--stroke);
-  border-radius: 8px;
+  border-radius: 14px;
   background: var(--panel);
   color: var(--text);
   overflow: hidden;
-  box-shadow: 0 5px #08071a;
 }
 
 .demo-head, .demo-foot, .typing-stats, .demo-controls {
@@ -16,14 +15,16 @@
   gap: 10px;
 }
 .demo-head, .demo-foot { padding: 15px var(--inset); }
-.demo-tag { font: 400 15px/1.3 var(--small-pixel); color: var(--accent); }
+.demo-tag { font: 600 16px/1.3 var(--display); color: var(--accent); }
 .typing-stats {
   gap: clamp(12px, 2.3vw, 32px);
   font: 500 15px/1 var(--sans);
   color: var(--muted);
 }
 .typing-stats strong {
-  font: 400 32px/1 var(--pixel);
+  font: 600 24px/1 var(--display);
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
   color: var(--aqua);
   vertical-align: -2px;
 }
@@ -58,10 +59,10 @@
 }
 .ch-ok { color: var(--aqua); }
 .ch-cur, .ch-err { border-radius: 2px; }
-.ch-cur { color: var(--panel-deep); background: var(--accent); box-shadow: 0 3px #b8505e; }
+.ch-cur { color: var(--panel-deep); background: var(--accent); }
 .ch-err { color: #fff2ed; background: #9a314e; text-decoration: underline; }
 .typing-progress-track, .typing-progress-track span { display: block; height: 4px; }
-.typing-progress-track { position: absolute; bottom: 0; inset-inline: 0; background: #372e50; }
+.typing-progress-track { position: absolute; bottom: 0; inset-inline: 0; background: var(--stroke); }
 .typing-progress-track span { background: var(--aqua); transition: width .12s ease-out; }
 
 /* A bevelled key bed and raised caps echo the model on the projects page. */
@@ -71,8 +72,6 @@
   grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
   gap: var(--inset);
   padding: var(--inset);
-  background: radial-gradient(#bb9afb14 1px, transparent 1px) 0 0/11px 11px,
-              radial-gradient(ellipse at 60% 90%, #512d624d, transparent 65%), var(--panel);
 }
 .mini-keyboard {
   --gap: clamp(3px, .45vw, 6px);
@@ -82,10 +81,10 @@
   position: relative;
   padding: clamp(9px, 1.2vw, 16px) clamp(8px, 1.1vw, 14px) clamp(13px, 1.6vw, 20px);
   margin-bottom: 6px;
-  background: #332a4b;
-  box-shadow: inset 0 0 0 2px #796787, inset 0 -4px #231c34, 0 5px #211933, 0 8px #0c081b;
-  border: 2px solid #140f23;
-  border-radius: 8px;
+  background: #2e2d3b;
+  box-shadow: inset 0 -4px #232330, 0 4px #101019;
+  border: 1px solid #575465;
+  border-radius: 11px;
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
@@ -114,8 +113,8 @@
   border: 1px solid #241931;
   background: var(--cap);
   color: #33203a;
-  box-shadow: inset 0 2px #ffffff59, inset 0 -3px var(--edge), 0 3px var(--base), 0 5px #130e23;
-  font: 400 clamp(24px, 2.2vw, 32px)/1 var(--pixel);
+  box-shadow: inset 0 -2px var(--edge), 0 3px var(--base);
+  font: 600 clamp(16px, 1.6vw, 22px)/1 var(--display);
   text-transform: uppercase;
   transition: transform .08s ease, background-color .1s;
 }
@@ -136,8 +135,8 @@
   grid-column: 3 / span 6;
   --cap: #ebb1a7;
   --edge: #c8817e;
-  font-size: 21px;
-  letter-spacing: .045em;
+  font-size: 15px;
+  letter-spacing: .04em;
 }
 .kb-key[data-key=Backspace] { grid-column: 9 / -1; }
 .kb-key .icon { width: 23px; height: 23px; }
@@ -155,7 +154,7 @@
   --cap: var(--accent);
   --base: #ab4f5e;
   --edge: #e66c51;
-  box-shadow: inset 0 2px #ffd79c, inset 0 -3px var(--edge), 0 3px var(--base), 0 0 14px #ff8f6866;
+  box-shadow: inset 0 -2px var(--edge), 0 3px var(--base);
   transform: translateY(-2px);
   outline: 1px solid #fff0d1;
   outline-offset: 1px;
@@ -175,6 +174,7 @@
 .fg-hand .active { color: var(--accent); }
 .next-key {
   text-align: center;
+  container-type: inline-size;
   grid-column: 1 / -1;
   grid-row: 1;
   font: 500 17px/1.1 var(--display);
@@ -183,8 +183,10 @@
 #typing-key {
   display: block;
   color: var(--text);
-  font: 400 clamp(44px, 5.2vw, 68px)/.95 var(--pixel);
-  text-shadow: 0 .035em #ab536d, 0 .07em #492345;
+  font: 600 32px/1.1 var(--display);
+  font-size: min(54px, 25cqi);
+  letter-spacing: -.035em;
+  margin-bottom: 4px;
 }
 .demo-foot { border-top: 1px solid var(--stroke); }
 .typing-status { color: var(--muted); font: 500 14px/1.2 var(--mono); }
@@ -199,12 +201,12 @@
   border: 1px solid var(--stroke);
   background: var(--panel-deep);
   color: var(--text);
-  border-radius: 5px;
+  border-radius: 9px;
 }
 .mini-btn:hover { border-color: var(--accent); }
 #typing-reset { width: 44px; padding: 0; }
-#typing-next { color: var(--panel-deep); background: var(--accent); border-color: #ffc39e; box-shadow: 0 3px #a84b5c; }
-#typing-next:active { transform: translateY(2px); box-shadow: none; }
+#typing-next { color: var(--panel-deep); background: var(--accent); border-color: var(--accent); }
+#typing-next:active { transform: translateY(1px); }
 .complete :is(.typing-status, .next-key) { color: var(--aqua); }
 .complete .fg-hand { color: var(--aqua); animation: hand-cheer .45s steps(6) 2; }
 .complete .fg-hand:last-child { animation-delay: .12s; }
@@ -227,14 +229,13 @@
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--stroke);
-  border-radius: 5px;
+  border-radius: 9px;
 }
 .teclea-picker button:hover { border-color: var(--accent); }
 .teclea-picker [aria-pressed=true] {
   color: var(--panel-deep);
   background: var(--accent);
-  border-color: #ffc39e;
-  box-shadow: 0 3px #a84b5c;
+  border-color: var(--accent);
 }
 .teclea-preview {
   display: grid;
@@ -276,19 +277,18 @@
   .mini-keyboard { grid-row: auto; }
   .finger-guide { grid-template-columns: minmax(0, 74px) 126px minmax(0, 74px); gap: 8px; }
   .next-key { grid-column: 2; font-size: 15px; }
-  #typing-key { font-size: 40px; }
   .typing-line { font-size: clamp(18px, 3.7vw, 25px); }
   .kb-key { height: 43px; }
 }
 @media (max-width: 540px) {
   .demo-head, .demo-foot { padding: 12px var(--inset); }
-  .demo-tag { font-size: 12px; letter-spacing: -.04em; }
+  .demo-tag { font-size: 14px; letter-spacing: -.02em; }
   .typing-stats { font-size: 12px; gap: 10px; }
-  .typing-stats strong { font-size: 24px; }
+  .typing-stats strong { font-size: 19px; }
   .typing-surface { padding: 14px var(--inset) 18px; text-align: left; }
   .typing-desk { padding-inline: 5px; }
   .mini-keyboard { padding: 7px 5px 11px; }
-  .kb-key { font-size: 22px; border-radius: 4px; }
+  .kb-key { font-size: 16px; border-radius: 5px; }
   .demo-controls { gap: 7px; }
   .mini-btn { font-size: 14px; padding: 0 10px; }
   .typing-status { font-size: 13px; }
@@ -297,7 +297,7 @@
   .typing-bench { --inset: 10px; }
   .mini-keyboard { --gap: 2px; }
   .typing-stats { gap: 7px; }
-  .typing-stats strong { font-size: 21px; }
+  .typing-stats strong { font-size: 17px; }
   .typing-line { font-size: 17px; }
   .typing-status { max-width: 10ch; }
 }

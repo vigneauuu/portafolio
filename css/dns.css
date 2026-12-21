@@ -16,7 +16,7 @@
 .station-dns:has(#comparar-dns[hidden]) #indice-dns p { display:none }
 .dns-probe-stage {
   color:var(--text); background:var(--panel); border:1px solid var(--stroke);
-  border-radius:8px; overflow:hidden; scroll-margin-top:12px;
+  border-radius:14px; overflow:hidden; scroll-margin-top:12px;
 }
 .study-summary { padding:var(--gap-dns) }
 .study-summary p { margin:8px 0 14px }
@@ -29,23 +29,24 @@
 .study-options { display:flex; gap:7px }
 .study-options button, .dns-cat-btn, .dial-controls button {
   font:600 15px/1.15 var(--display); color:var(--text); background:var(--panel-deep);
-  border:1px solid var(--stroke); border-radius:5px; min-height:44px; padding:8px 17px;
+  border:1px solid var(--stroke); border-radius:9px; min-height:44px; padding:8px 17px;
   transition:background-color .14s, border-color .14s;
 }
 .study-options button:hover,.dns-cat-btn:hover,.dial-controls button:hover { border-color:var(--accent) }
 .study-options button[aria-pressed=true], .dns-cat-btn[aria-pressed=true] {
-  background:var(--accent); color:#191228; border-color:#ffb98e;
-  box-shadow:inset 0 -3px #ad5361;
+  background:var(--accent); color:var(--panel-deep); border-color:var(--accent);
+}
+#study-metric [aria-pressed=true] {
+  color:var(--accent); border-color:var(--accent); background:transparent;
 }
 .study-body { display:grid; grid-template-columns:minmax(330px,39%) minmax(0,1fr) }
 .study-context {
   display:grid; align-items:center; padding:var(--gap-dns); border-right:1px solid var(--stroke);
-  background:radial-gradient(circle at 50% 32%, #5b378538, transparent 58%),
-    radial-gradient(#d0c1fe14 .9px, transparent 1px) center / 12px 12px, var(--panel-deep);
+  background:var(--panel-deep);
 }
 #index-dial { width:100%; max-width:468px; margin:auto }
 .dial-controls { display:grid; grid-template-columns:44px 1fr 44px; align-items:center; gap:8px; text-align:center }
-.dial-controls button { padding:0; display:grid; place-items:center; color:var(--accent); background:var(--panel) }
+.dial-controls button { padding:0; border-radius:50%; display:grid; place-items:center; color:var(--accent); background:var(--panel) }
 .dial-controls .icon { width:19px; height:19px }
 #dial-name { font:600 clamp(17px,1.5vw,21px)/1.16 var(--display); letter-spacing:-.025em }
 .dial-face { position:relative; width:min(100%,310px); margin:14px auto 0; container-type:inline-size }
@@ -59,14 +60,15 @@
 }
 .dial-value {
   position:absolute; inset:29% 0 auto; display:grid; text-align:center; justify-items:center;
-  gap:2px; line-height:1.2;
+  gap:4px; line-height:1.2;
 }
 #dial-metric,.dial-breakdown p,#proxy-info .mono,.probe-head label,.probe-signal-label {
   font:500 12px/1.3 var(--mono); text-transform:uppercase; letter-spacing:.04em; color:var(--muted);
 }
 #dial-score {
-  font:400 90px/.87 var(--pixel); font-size:31cqi; color:var(--text);
-  text-shadow:0 .035em #a95162,0 .065em #421e42;
+  /* La cifra más ancha, 100,0, debe caber entre las marcas del arco. */
+  font:600 50px/1.06 var(--display); font-size:20cqi; color:var(--text);
+  letter-spacing:-.055em; font-variant-numeric:tabular-nums;
 }
 #dial-band { font:600 14px/1.2 var(--display); font-size:5cqi; color:var(--signal); margin-top:6px }
 .dial-alternate,.study-key,.study-key span,.study-caption,.dns-evidence-foot {
@@ -84,8 +86,8 @@
 #dial-factors li { display:grid; grid-template-columns:148px minmax(0,1fr) 68px; font-size:15px; align-items:center; gap:8px }
 #dial-factors small { margin-left:3px; font-size:12px; color:var(--muted) }
 #dial-factors li > span:last-child { text-align:right; font-size:14px }
-#dial-factors .study-track { background:var(--stroke); mask-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 8px) }
-#dial-factors i { display:block; height:8px; background:var(--signal) }
+#dial-factors .study-track { background:var(--stroke); border-radius:4px }
+#dial-factors i { display:block; height:6px; border-radius:inherit; background:var(--signal) }
 
 /* En cada fila la barra mide el alcance seleccionado y el rombo el otro. */
 .study-plot { align-self:center; min-width:0; padding:var(--gap-dns) }
@@ -105,7 +107,7 @@
   color:var(--text); font-size:15px; line-height:1.22;
 }
 #study-chart button[aria-pressed=true] {
-  background:#ff996c12; border-color:var(--accent); border-radius:4px;
+  background:#ff996c12; border-color:var(--accent); border-radius:8px;
 }
 #study-chart button:hover { background-color:#ffffff0e }
 .rank-number { font-size:12px; color:var(--muted) }
@@ -138,7 +140,7 @@
 #study-bands span:nth-child(2) b { color:var(--b) }
 #study-bands span:nth-child(3) b { color:var(--c) }
 #study-bands span:nth-child(4) b { color:var(--d) }
-#study-explanation { margin:16px 0 6px; padding-top:14px; border-top:1px solid var(--stroke); color:#e1ddef; font-size:15px }
+#study-explanation { margin:16px 0 6px; padding-top:14px; border-top:1px solid var(--stroke); color:var(--text); font-size:15px }
 #study-source { font-size:14px }
 .dns-evidence-foot {
   gap:8px 22px; justify-content:space-between; font-size:14px; color:var(--muted);
@@ -146,7 +148,7 @@
 }
 #study-note { flex:1 1 470px }
 #proxy-info .mono { color:var(--d) }
-#proxy-info h3 { font:400 42px/.95 var(--pixel); margin:12px 0 }
+#proxy-info h3 { font:600 clamp(24px,2.25vw,32px)/1.12 var(--display); letter-spacing:-.035em; margin:12px 0 }
 #proxy-info p { color:var(--muted) }
 .study-proxy { display:flex; justify-content:space-between; align-items:center; padding:12px 0; gap:10px }
 .study-proxy strong { color:var(--d) }
@@ -163,8 +165,8 @@
 .dns-compare-cards { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; padding:0 var(--gap-dns) var(--gap-dns) }
 .probe-card {
   min-width:0; align-self:stretch; color:var(--text); background:var(--panel-deep);
-  padding:clamp(14px,2vw,24px); border-radius:5px; border:1px solid var(--stroke);
-  border-top:3px solid var(--profile);
+  padding:clamp(14px,2vw,24px); border-radius:10px; border:1px solid var(--stroke);
+  border-top:2px solid var(--profile);
 }
 .probe-a { --profile:var(--aqua) }
 .probe-b { --profile:var(--lilac) }
@@ -173,7 +175,7 @@
 .probe-head label { display:flex; justify-content:space-between; gap:3px; flex-wrap:wrap }
 .probe-category { color:var(--muted); text-transform:none; letter-spacing:normal; font-family:var(--sans) }
 .probe-head select,#weight-profile {
-  appearance:none; border-radius:4px; border:1px solid var(--stroke); padding:9px 30px 9px 9px;
+  appearance:none; border-radius:8px; border:1px solid var(--stroke); padding:9px 30px 9px 9px;
   background:linear-gradient(45deg,transparent 50%,var(--profile) 51%) right 17px center / 5px 5px no-repeat,
              linear-gradient(135deg,var(--profile) 50%,transparent 51%) right 12px center / 5px 5px no-repeat,
              var(--panel);
@@ -184,7 +186,7 @@
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:6px 10px; color:var(--muted); font-size:14px;
 }
-.probe-pct { font:400 clamp(42px,4.5vw,62px)/.9 var(--pixel); color:var(--profile) }
+.probe-pct { font:600 clamp(34px,3.6vw,46px)/1.08 var(--display); letter-spacing:-.045em; color:var(--profile) }
 .probe-meter,.diff-track { background:var(--stroke) }
 .probe-fill,.diff-fill { display:block; height:8px; background:var(--profile) }
 .probe-verdict { font-size:13px; color:var(--text) }
@@ -193,7 +195,7 @@
 #dns-comparison-label,.dns-diff-grid { padding:var(--gap-dns) var(--gap-dns) 0 }
 #dns-comparison-label { border-top:1px solid var(--stroke); color:var(--muted); font:500 14px/1.5 var(--mono) }
 .dns-diff-grid { padding-top:13px }
-.diff-card { background:var(--panel-deep); border-radius:4px; padding:10px; border:1px solid var(--stroke) }
+.diff-card { background:var(--panel-deep); border-radius:8px; padding:10px; border:1px solid var(--stroke) }
 .diff-card.is-focused { border-color:var(--accent) }
 .diff-cat { display:grid; color:var(--text); font-size:14px }
 .diff-cat small { color:var(--muted); font-size:13px }
@@ -216,7 +218,7 @@
 .dns-matrix th { font:500 14px/1.15 var(--sans); color:var(--text) }
 .dns-matrix th small,.dns-cell small { display:block; font-size:12px; margin-top:4px }
 .dns-matrix th small { color:var(--muted) }
-.dns-matrix button { border:0; background:none; color:inherit; text-align:left; width:100%; min-height:40px }
+.dns-matrix button { border:0; background:none; color:inherit; text-align:left; width:100%; min-height:44px }
 .dns-matrix button:disabled { cursor:default }
 .dns-matrix tr:has(button:enabled) { cursor:pointer }
 .dns-matrix tbody tr:has(button:enabled):hover th { color:var(--accent) }
@@ -298,14 +300,13 @@
   #dial-factors li { grid-template-columns:116px 1fr 57px; font-size:13px; gap:5px }
   #dial-factors li > span:last-child { font-size:12px }
   .probe-card { padding:10px }
-  .probe-pct { font-size:36px }
   .probe-count { font-size:12px }
   .diff-card { padding:8px }
   .diff-bar-row { gap:4px; grid-template-columns:8px 1fr 53px }
 }
 
 /* Comparación de pesos del índice global (tabla 5). */
-.weight-intro { margin:0 0 14px; color:#e1ddef; font-size:16px; line-height:1.45 }
+.weight-intro { margin:0 0 14px; color:var(--text); font-size:16px; line-height:1.45 }
 .weight-intro strong { color:var(--aqua); font-weight:600 }
 .weight-intro summary,.weight-panel a {
   display:inline-flex; align-items:center; gap:8px; min-height:44px;
