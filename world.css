@@ -159,10 +159,11 @@ body { background:var(--obs); }
 .meteor{position:absolute;top:10%;right:9%;width:140px;height:2px;transform:rotate(-23deg);background:linear-gradient(90deg,#fff5c8,#ffd7e933 50%,transparent);animation:shoot 9s 1.7s linear infinite;opacity:0}
 @keyframes shoot{1%{opacity:1}12%,100%{opacity:0;translate:-42vw 17vw}}
 .intro-grid {
+  pointer-events:none;
   min-height:clamp(710px,91svh,960px);display:flex;align-items:center;
   padding-top:calc(var(--bar) + 32px);padding-bottom:calc(var(--bed) + var(--car) + 32px);
 }
-.intro-copy{position:relative;z-index:2;max-width:500px;width:43%}
+.intro-copy{pointer-events:auto;position:relative;z-index:2;max-width:500px;width:43%}
 .location {display:flex;align-items:center;gap:8px;color:#d5d4dc;font:400 15px/1.4 var(--sans)}
 .location .icon{color:var(--sunset);width:17px;height:17px}
 .location time{font:400 13px var(--mono);color:#bcbac9;font-variant-numeric:tabular-nums}
@@ -255,11 +256,14 @@ body { background:var(--obs); }
 .object-view::before,.object-view::after{content:"";position:absolute;z-index:-1;pointer-events:none}
 .object-view::before{inset:0;background:radial-gradient(ellipse,var(--light),transparent 69%);opacity:.19;}
 .object-view::after{inset:80% 17% 4%;background:radial-gradient(ellipse,#020111aa,transparent 70%)}
-.model-poster,#model {width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none;}
+.projection,.model-poster,#model {width:100%;height:100%;position:absolute;inset:0;object-fit:contain;pointer-events:none;}
 #model{opacity:0}
 .webgl #model {opacity:1;cursor:grab;pointer-events:auto}
 .webgl #model:active{cursor:grabbing}
-.webgl .model-poster,.ready .plain-model { display:none; }
+.projection {filter:grayscale(1) sepia(1) saturate(3) hue-rotate(125deg) drop-shadow(0 0 6px #65f9ff66)}
+[data-view=teclea] .projection {filter:grayscale(1) sepia(1) saturate(3) hue-rotate(225deg)}
+[data-view=orsay] .projection {filter:grayscale(1) sepia(1) saturate(3) hue-rotate(165deg)}
+.webgl .projection,.webgl .model-poster,.ready .plain-model { display:none; }
 .object-controls {display:flex;justify-content:center;align-items:center;gap:6px;position:relative}
 .object-controls button {background:#1c1e28;border:1px solid #353744}
 .object-controls button .icon{width:19px;height:19px}
@@ -392,8 +396,65 @@ body:has(.intro-hero.night) .contact-section::before{background-image:var(--nigh
 @media(prefers-reduced-motion:reduce){
   .entering .welcome,#pause,#replay{display:none}
 }
-.city::before{content:"";position:absolute;inset:0;background:var(--night) center / 100% 100%;opacity:0;transition:opacity .9s;}
+.city::before{content:"";position:absolute;inset:0;background:var(--night) center / 100% 100%;opacity:0;}
 .night .city::before{opacity:1}
+
+/* El cielo se dibuja en el mismo plano de 960 × 450 que la ciudad.
+   La abertura parte del astro que se ve antes de tocar el botón. */
+.city {--axis:60.15%;--solar:38.78%;--lunar:25%}
+.celestial {
+  position:absolute;left:var(--axis);top:var(--solar);translate:-50% -50%;
+  width:max(44px,6.6%);aspect-ratio:1;border-radius:50%;pointer-events:auto;cursor:pointer;
+}
+.night .celestial {top:var(--lunar);width:max(44px,4.4%)}
+@media(hover:hover) {
+  .celestial:hover {box-shadow:0 0 0 1px #ffeac2aa,0 0 26px #ffd49399}
+}
+.eclipse {
+  --origin:var(--lunar);--prev:var(--night);--next:var(--city);--glow:#ffb37d;
+  --disc:2.8%;--zoom:.219;--span:1.55s;
+  position:absolute;inset:0;overflow:hidden;background:var(--prev) center/100% 100%;
+}
+.night .eclipse{
+  --origin:var(--solar);--prev:var(--city);--next:var(--night);--glow:#89dfff;
+  --disc:4.2%;--zoom:.328;
+}
+.eclipse::before {
+  content:"";position:absolute;inset:0;background:var(--next) center/100% 100%;
+  animation:eclipse-open var(--span) both;
+}
+.eclipse::after,.eclipse i {
+  content:"";position:absolute;left:var(--axis);top:var(--origin);translate:-50% -50%;
+  width:20%;aspect-ratio:1;border-radius:50%;
+}
+.eclipse::after {
+  background:radial-gradient(closest-side,transparent 80%,#fff1 88%,transparent 89%,transparent 95%,var(--glow) 99%,#fff 99.7%,transparent);
+  box-shadow:0 0 12px #ffdeb188,inset 0 0 14px #ffddb180;
+  animation:eclipse-rim var(--span) both;
+}
+.eclipse i {
+  width:30%;background:radial-gradient(ellipse 50% 1.3%,#fffce2 5%,#ffdeb1b3 32%,transparent 100%),
+    radial-gradient(ellipse 1% 34%,#fffce2 5%,#ffdeb166 25%,transparent),
+    radial-gradient(closest-side,#fffad5 0%,#ffd2a373 8%,#ffb06424 35%,transparent 70%);
+  animation:eclipse-flare var(--span) both;
+}
+@keyframes eclipse-open{
+  0%{clip-path:circle(0% at 56% var(--origin));animation-timing-function:ease-out}
+  26%,34%{clip-path:circle(var(--disc) at var(--axis) var(--origin));animation-timing-function:cubic-bezier(.54,0,.22,1)}
+  100%{clip-path:circle(92% at var(--axis) var(--origin))}
+}
+/* El radio de circle(%) usa la diagonal normalizada. El aro comparte su curva. */
+@keyframes eclipse-rim{
+  0%,18%{opacity:0;transform:scale(var(--zoom))}
+  26%,34%{opacity:1;transform:scale(var(--zoom));animation-timing-function:cubic-bezier(.54,0,.22,1)}
+  100%{opacity:0;transform:scale(7.184)}
+}
+@keyframes eclipse-flare {
+  0%,20%{opacity:0;transform:translateX(10%) scale(.1)}
+  31%{opacity:1;transform:translateX(10%) scale(1)}
+  52%,100%{opacity:0;transform:translateX(10%) scale(1.24)}
+}
+
 @media(max-width:700px) {
   .twilight{background:linear-gradient(0deg,transparent 30%,#1e1635bb 39%,transparent 55%);}
   .night .twilight{background:linear-gradient(0deg,transparent 26%,#13112a83 38%,transparent 53%);}

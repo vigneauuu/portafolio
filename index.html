@@ -53,9 +53,9 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=bb8a3c5294db">
+  <link rel="stylesheet" href="./site.css?v=e96b6c05e6f6">
   <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
-  <script type="module" src="./app.js?v=90c2ef6cd2b0"></script>
+  <script type="module" src="./app.js?v=9ca377b0bf8f"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -119,7 +119,7 @@
     <div class="home">
       <section class="intro-hero" aria-labelledby="hero-name">
         <div class="landscape" aria-hidden="true">
-          <div class="city"></div>
+          <div class="city"><span class="celestial"></span></div>
           <div class="stars"></div>
           <div class="meteor"></div>
           <div class="twilight"></div>
@@ -191,7 +191,7 @@
               <div class="world-label">
                 <span class="world-no">Práctica I · UDP <time class="project-date" datetime="2026-12">dic. 2026</time></span>
                 <h3>Filtros DNS y VPN</h3>
-                <p>Hice <strong>43.840 consultas DNS</strong> para distinguir bloqueos de fallas de conexión y diseñé un índice para comparar filtros parentales.</p>
+                <p>¿Cómo distinguir un bloqueo de una página caída? Hice <strong>43.840 consultas DNS</strong> con una herramienta que programé en Python y diseñé un índice para comparar filtros parentales.</p>
                 <div class="world-links"><a href="#proyecto-dns">Ver investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
                 <div class="world-tech">Python · SQLite · pytest · Wireshark</div>
               </div>
@@ -482,7 +482,7 @@
           <h2 id="title-dns">Filtros DNS y VPN</h2>
         </div>
         <div>
-          <p class="station-summary">Programé una herramienta en Python para evaluar filtros parentales desde Chile. Tras <strong>43.840 consultas DNS</strong>, DNS4EU Infantil lideró el índice global de DNS con <strong>97,8 de 100</strong>.</p>
+          <p class="station-summary"><strong>¿Un filtro que bloquea contenido adulto también frena las apuestas?</strong> Desde Chile probé 42 sitios de la lista de Subtel. DNS4EU Infantil bloqueó 40 y AdGuard Familiar, solo 2.</p>
           <div class="station-actions">
             <a class="case-extra" href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
             <a class="case-extra" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
@@ -496,7 +496,7 @@
         </div>
 
         <div class="weight-intro">
-          <p>Asigné <strong>55 de 100 puntos</strong> a la eficacia del bloqueo. Al probar con 45 y 65, el orden global de los perfiles DNS se mantuvo.</p>
+          <p>Tras 43.840 consultas DNS, DNS4EU Infantil lideró el índice global de DNS con <strong>97,8 de 100</strong>. Asigné <strong>55 puntos</strong> a la eficacia del bloqueo. Con 45 o 65, el orden de los filtros DNS se mantuvo.</p>
           <details id="dns-weights">
             <summary>Comparar ponderaciones <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
             <div class="weight-panel">

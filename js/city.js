@@ -27,10 +27,28 @@ export function initCity() {
     star.style.animationDelay = (-Math.random() * 8) + 's';
     stars.append(star);
   }
+  const city = $('.city');
+  const sky = $('.celestial');
+  // El sol y la luna son un atajo al mismo botón accesible del paisaje.
+  sky.title = night.title;
+  sky.addEventListener('click', () => night.click());
+  function finishEclipse() { $('.eclipse', city)?.remove(); }
+  motion.addEventListener('change', finishEclipse);
+  document.addEventListener('mv-motion', finishEclipse);
+  document.addEventListener('visibilitychange', finishEclipse);
   night.addEventListener('click', () => {
+    finishEclipse();
     const enabled = hero.classList.toggle('night');
     night.setAttribute('aria-pressed', String(enabled));
-    night.title = enabled ? 'Volver al atardecer' : 'Ver Santiago de noche';
+    night.title = sky.title = enabled ? 'Volver al atardecer' : 'Ver Santiago de noche';
+    if (motion.matches || root.classList.contains('paused')) return;
+    const eclipse = document.createElement('div');
+    eclipse.className = 'eclipse';
+    eclipse.append(document.createElement('i'));
+    eclipse.addEventListener('animationend', event => {
+      if (event.animationName === 'eclipse-open') eclipse.remove();
+    });
+    city.append(eclipse);
   });
   pause.addEventListener('click', () => {
     const stopped = root.classList.toggle('paused');
@@ -50,6 +68,7 @@ export function initCity() {
   });
   new IntersectionObserver(([entry]) => {
     hero.classList.toggle('offscreen', !entry.isIntersecting);
+    if (!entry.isIntersecting) finishEclipse();
   }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
   initMusic();
 }

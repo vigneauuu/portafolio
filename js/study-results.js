@@ -47,6 +47,88 @@ function drawScale() {
   $('#dial-scale').innerHTML = ticks.join('');
 }
 
+// The score and its diamond are always readable. Only the light travels,
+// on a second arc just outside the labels of the existing 320 × 222 dial.
+function initOrbit() {
+  const face = $('.dial-face');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pin = $('#dial-pin');
+  $('svg', face).insertAdjacentHTML('afterbegin', `
+    <defs>
+      <linearGradient id="comet-tail" gradientUnits="userSpaceOnUse" x1="18" x2="160">
+        <stop stop-color="currentColor" stop-opacity="0"/>
+        <stop offset=".84" stop-color="currentColor"/>
+        <stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <radialGradient id="comet-halo">
+        <stop stop-color="#fff"/>
+        <stop offset=".12" stop-color="currentColor" stop-opacity=".95"/>
+        <stop offset=".53" stop-color="currentColor" stop-opacity=".28"/>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="orbit-sector"><path d="M160 156 -28 265V-35H348V265Z"/></clipPath>
+    </defs>
+    <g class="dial-orbit" clip-path="url(#orbit-sector)">
+      <path d="M8 217.4A164 164 0 1 1 312 217.4" stroke="currentColor" opacity=".28"/>
+      <g class="dial-comet">
+        <path fill="url(#comet-tail)" d="M18 74A164 164 0 0 1 160 -10V-6A166 166 0 0 0 18 74Z"/>
+        <path stroke="url(#comet-tail)" d="M48 30Q94 -13 158 -8"/>
+        <g fill="currentColor">
+          <circle cx="144" cy="-14" r=".9"/><circle cx="134" cy="0" r="1.3"/>
+          <circle cx="123" cy="-13" r="1.1"/><circle cx="110" cy="4" r=".7"/>
+          <circle cx="88" cy="1" r="1"/><circle cx="74" cy="21" r=".8"/>
+        </g>
+        <circle cx="160" cy="-8" r="17" fill="url(#comet-halo)"/>
+        <path fill="#fff" d="M160 -20l2 10 8 2-8 2-2 10-2-10-8-2 8-2Z"/>
+      </g>
+    </g>`);
+  pin.insertAdjacentHTML('afterbegin', `
+    <g class="dial-echo" stroke="currentColor" stroke-width="1.2">
+      <circle cx="160" cy="34" r="15" fill="none"/>
+      <circle cx="160" cy="34" r="20" fill="url(#comet-halo)" stroke="none"/>
+    </g>`);
+
+  const comet = $('.dial-comet', face);
+  let visible = false;
+  let pending = true;
+  let effects = [];
+  function cancel() {
+    for (const effect of effects) effect.cancel();
+    effects = [];
+  }
+  function play() {
+    cancel();
+    pending = !visible;
+    if (pending || reduced.matches || document.hidden || document.documentElement.classList.contains('paused')) return;
+    comet.style.transform = pin.style.transform;
+    effects.push(
+      $('.dial-orbit', face).animate({ opacity: [0, 1, 1, 1, 1, 0] }, 1050),
+      comet.animate({ transform: [`rotate(${angle(0)}deg)`, pin.style.transform] },
+        { duration: 900, easing: 'cubic-bezier(.32,.04,.24,1)' }),
+      $('.dial-echo', pin).animate({ transform: ['scale(.45)', 'scale(1.55)'], opacity: [1, 0] },
+        { delay: 820, duration: 470, easing: 'ease-out' })
+    );
+    document.querySelectorAll('#dial-factors i').forEach((bar, i) => {
+      effects.push(bar.animate({ transform: ['scaleX(0)', 'scaleX(1)'] },
+        { delay: i * 65, duration: 530, easing: 'ease-out', fill: 'backwards' }));
+    });
+  }
+  // Only start once the dial is in view. The ranking can be far below it on mobile.
+  new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .7;
+      if (!entry.isIntersecting) {
+        cancel();
+        pending = true;
+      } else if (visible && pending) play();
+    }
+  }, { threshold: [0, .7], rootMargin: '-72px 0px 0px' }).observe(face);
+  reduced.addEventListener('change', cancel);
+  document.addEventListener('mv-motion', cancel);
+  document.addEventListener('visibilitychange', cancel);
+  return play;
+}
+
 function scoreRow(profile, metric, index) {
   const score = profile[metric];
   const other = profile[alternate(metric)];
@@ -113,6 +195,7 @@ export function initStudyResults() {
   let ranking = [];
   let selected = 0;
   drawScale();
+  const playOrbit = initOrbit();
   const ticks = study.querySelectorAll('#dial-scale rect');
 
   function selectProfile(index) {
@@ -143,6 +226,7 @@ export function initStudyResults() {
         <span class="mono">${percent.format(value)}</span>
       </li>`;
     }).join('');
+    playOrbit();
   }
 
   function render(index = 0) {

@@ -11,13 +11,13 @@ Trabajo con HTML, CSS y JavaScript sin framework. Uso Three.js para la galería,
   <a href="vistas/teclea.webp"><img src="vistas/teclea.webp" width="21%" alt="En el celular, la tecla E destaca el dedo medio izquierdo"></a>
 </p>
 
-Al entrar, la M y la V de mi firma se separan para formar mi nombre mientras se ilumina Santiago. Puedes tocar la pantalla para saltar la intro. El tren lleva a mi experiencia en Metro. Puedes cambiar entre el atardecer y la noche, activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
+Al entrar, la M y la V de mi firma se separan para formar mi nombre mientras se ilumina Santiago. Puedes tocar la pantalla para saltar la intro. El tren lleva a mi experiencia en Metro. Toca el sol o la luna para ver el eclipse que cambia la hora del paisaje. También puedes activar la música, pausar las animaciones o repetir la entrada. La hora usa la zona horaria de Santiago.
 
 ## Tres proyectos para explorar
 
-En la galería puedes girar los tres modelos. Al entrar a un proyecto encontrarás la comparación de filtros, una lección de mecanografía o el control remoto de la tele. La barra superior permite pasar de un proyecto a otro o volver a la galería.
+Al elegir un proyecto, un barrido de luz recorre el modelo 3D. Puedes girarlo con el dedo o con el mouse. Al entrar a un proyecto encontrarás la comparación de filtros, una lección de mecanografía o el control remoto de la tele. La barra superior permite pasar de un proyecto a otro o volver a la galería.
 
-- [Filtros DNS y VPN](https://vigneauuu.github.io/portafolio/#proyecto-dns). Cambia el perfil en el router o en el ranking global de DNS. El medidor desglosa el resultado en cinco factores. En el [mapa de calor](https://vigneauuu.github.io/portafolio/#comparar-dns), elige una celda para comparar los recuentos de una categoría.
+- [Filtros DNS y VPN](https://vigneauuu.github.io/portafolio/#proyecto-dns). Cambia el perfil en el router o en el ranking global de DNS. Una estela recorre el medidor hasta el puntaje del perfil. Debajo se ven los cinco factores del índice. En el [mapa de calor](https://vigneauuu.github.io/portafolio/#comparar-dns), elige una celda para comparar los recuentos de una categoría.
 - [Teclea.io](https://vigneauuu.github.io/portafolio/#proyecto-teclea). En el celular, toca una letra para ver qué dedo usar y mira la clase en video. Con teclado físico, escribe la frase y revisa tu precisión y palabras por minuto. Si conectaste un teclado al celular, [abre la práctica](https://vigneauuu.github.io/portafolio/?teclado=1#proyecto-teclea). En la galería se ven una clase y un duelo entre dos sesiones de prueba de la [aplicación original](https://github.com/vigneauuu/teclea-io), grabados en local.
 - [MatiFlix](https://vigneauuu.github.io/portafolio/#proyecto-orsay). Usa el mando para recorrer una recreación del catálogo y las opciones de audio y subtítulos. Puedes ampliar cada vista y seguir el [recorrido del archivo](https://vigneauuu.github.io/portafolio/#recorrido) desde mi PC a la tele.
 

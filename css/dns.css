@@ -50,7 +50,12 @@
 .dial-controls .icon { width:19px; height:19px }
 #dial-name { font:600 clamp(17px,1.5vw,21px)/1.16 var(--display); letter-spacing:-.025em }
 .dial-face { position:relative; width:min(100%,310px); margin:14px auto 0; container-type:inline-size }
-.dial-face svg { display:block; width:100% }
+.dial-face svg { display:block; width:100%; overflow:visible; color:var(--signal) }
+.dial-orbit,.dial-echo { opacity:0; pointer-events:none }
+.dial-comet { transform-origin:160px 156px }
+.dial-echo { transform-origin:160px 34px }
+#dial-factors i { transform-origin:left }
+.paused :is(#dial-scale rect,#dial-pin) { transition:none }
 #dial-scale text { text-anchor:middle; dominant-baseline:central; font:13px var(--mono); fill:var(--muted) }
 #dial-scale rect { fill:var(--signal); opacity:.2; transition:opacity .25s }
 #dial-scale .lit { opacity:1 }

@@ -1,6 +1,7 @@
 import * as T from '../vendor/three.170.min.js?v=08fd7545d13d';
 import { makeKeyboard } from './keyboard.js?v=5ca357a7bea3';
 import { makeRouter } from './router.js?v=6eaf498a602c';
+import { installScan } from './scan.js?v=aa1d892d0fb9';
 import { makeTV } from './tv.js?v=90a77063f815';
 
 export function createStudio(canvas, gl, cases, screens) {
@@ -15,6 +16,19 @@ export function createStudio(canvas, gl, cases, screens) {
     {build:makeTV,center:1.04,angle:-.38,tilt:.26,distance:9.63}
   ];
   const cache = [];
+  const sweep = {value:new T.Vector4(0,0,0,1)};
+  const phosphors = [[.07,.9,.87],[.73,.32,1],[.14,.51,1]];
+  let scanning = null;
+
+  function scan(start, duration) {
+    if (quiet || drag || gl.isContextLost()) return;
+    scanning = {start,duration};
+    request();
+  }
+  function endScan() {
+    scanning = null;
+    sweep.value.w = 1;
+  }
   let textures, object, index, frame=null, visible=false, drag=null;
   let yaw=0, pitch=0, aim=0, elevation=0, last=null, time=0, pressed=0;
   let shownCase=null, width=0, height=0;
@@ -80,6 +94,14 @@ export function createStudio(canvas, gl, cases, screens) {
       animating ||= typing;
     } else object.userData.tick(time);
 
+    if (scanning) {
+      const progress = (now - scanning.start) / scanning.duration;
+      if (progress >= 1) endScan();
+      else {
+        sweep.value.set(...phosphors[index], Math.max(0, progress));
+        animating = true;
+      }
+    }
     const moving=drag?.moved || (!quiet && animating);
     measure(moving,elapsed);
     resolution(moving);
@@ -99,6 +121,7 @@ export function createStudio(canvas, gl, cases, screens) {
   function stop() {
     if (frame!==null) cancelAnimationFrame(frame);
     frame=last=drag=null;
+    endScan();
     samples=late=0;
   }
   function resize() {
@@ -114,7 +137,12 @@ export function createStudio(canvas, gl, cases, screens) {
     if (!config || index===next) return;
     index=next;
     object?.removeFromParent();
-    object=cache[index]??=config.build(T);
+    endScan();
+    if (!cache[index]) {
+      cache[index]=config.build(T);
+      installScan(cache[index], sweep);
+    }
+    object=cache[index];
     object.position.y=-config.center;
     rig.add(object);
     aim=config.angle;
@@ -143,14 +171,17 @@ export function createStudio(canvas, gl, cases, screens) {
     }
     request();
   }
-  function rotate(angle) { aim+=angle;request(); }
+  function rotate(angle) { endScan(); aim+=angle;request(); }
   function face() {
+    endScan();
     aim=configs[index].angle+Math.round(aim/(Math.PI*2))*Math.PI*2;
     elevation=configs[index].tilt;
     request();
   }
   canvas.addEventListener('pointerdown',e=>{
     if (!e.isPrimary || e.button!==0 || drag || !width) return;
+    endScan();
+    request();
     aim=yaw;
     elevation=pitch;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,scale:4.7/width,
@@ -212,5 +243,5 @@ export function createStudio(canvas, gl, cases, screens) {
   document.addEventListener('mv-motion',syncMotion);
   motion.addEventListener('change',syncMotion);
   resize();
-  return {show,change,rotate,face, lost:()=>gl.isContextLost()};
+  return {show,change,rotate,face,scan, lost:()=>gl.isContextLost()};
 }

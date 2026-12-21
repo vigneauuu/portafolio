@@ -17,7 +17,32 @@ export function initShowcase({ profiles, screens }) {
   const years = $('.year-picker');
   const views = Object.values(screens);
   let active = -1, studio, keysTimer, ready = false;
-  let inView = false;
+  const surface=$('.object-view');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const scanDuration = 1180;
+  let inView = false, seen = false, scanStart = -Infinity;
+  function clearPosterScan() {
+    $('.projection',surface)?.remove();
+    scanStart = -Infinity;
+  }
+  function scan() {
+    clearPosterScan();
+    if (reduced.matches || document.documentElement.classList.contains('paused')) return;
+    scanStart = performance.now();
+    if (studio && !studio.lost()) return studio.scan(scanStart, scanDuration);
+    // A tinted scan of the poster is also available without WebGL.
+    const copy = poster.cloneNode();
+    copy.className = 'projection';
+    surface.append(copy);
+    const wipe = copy.animate([
+      {clipPath:'polygon(-16% 0,100% 0,100% 100%,-40% 100%)'},
+      {clipPath:'polygon(137% 0,100% 0,100% 100%,113% 100%)'}
+    ], {duration:scanDuration, fill:'forwards'});
+    wipe.onfinish = () => copy.remove();
+  }
+  document.addEventListener('mv-motion',clearPosterScan);
+  reduced.addEventListener('change',clearPosterScan);
+  surface.addEventListener('pointerdown',clearPosterScan);
   let frame=0;
   function setLabel() {
     const item = positions[active];
@@ -52,6 +77,7 @@ export function initShowcase({ profiles, screens }) {
     $('.act',controls).textContent=categories[index];
     studio?.show(index);
     setLabel();
+    if (inView && animate) scan();
   }
   // Each project and its 3D model share a selection. The router only shows
   // the global DNS ranking, in the same order as the prerendered images.
@@ -65,6 +91,7 @@ export function initShowcase({ profiles, screens }) {
     });
   });
   function interact() {
+    clearPosterScan();
     frame=0;
     studio?.face();
     if (active===1) {
@@ -84,6 +111,7 @@ export function initShowcase({ profiles, screens }) {
     stations[active].dispatchEvent(new CustomEvent('mv-preview', { detail: next }));
   }
   function turn(direction) {
+    clearPosterScan();
     if (studio && !studio.lost()) return studio.rotate(direction*Math.PI/4);
     frame=(frame+direction+8)%8;
     const name=cases[active];
@@ -121,7 +149,6 @@ export function initShowcase({ profiles, screens }) {
   world.classList.add('ready');
   select(0,false);
   // Keep the fallback fully navigable even on devices without WebGL 2.
-  const surface=$('.object-view');
   let from=null;
   surface.addEventListener('pointerdown',e=>{
     if (!surface.classList.contains('webgl')) from=e.clientX;
@@ -133,7 +160,14 @@ export function initShowcase({ profiles, screens }) {
     else interact();
     from=null;
   });
-  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;}).observe(surface);
+  new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting;
+    if (!inView) clearPosterScan();
+    if (!seen && entry.intersectionRatio >= .5) {
+      seen = true;
+      scan();
+    }
+  },{threshold:[0,.5]}).observe(surface);
   const load=new IntersectionObserver(async ([entry])=>{
     if (!entry.isIntersecting || ready) return;
     load.disconnect();
@@ -149,9 +183,10 @@ export function initShowcase({ profiles, screens }) {
         powerPreference:'high-performance'
       });
       if (!gl) return;
-      const {createStudio}=await import('./scene/studio.js?v=42c585e25270');
+      const {createStudio}=await import('./scene/studio.js?v=29b72659e7d8');
       studio=createStudio(canvas,gl,cases,views);
       studio.show(active);
+      if (performance.now()-scanStart < scanDuration) studio.scan(scanStart, scanDuration);
       setLabel();
     } catch {
       studio=null;

@@ -67,6 +67,17 @@ class Portfolio:
             expect(self.find('.welcome.playing')).to_have_count(0)
             expect(self.find('.welcome')).to_be_hidden()
         expect(self.find('.train')).to_have_attribute('href','#experiencia')
+        # The visible disc and the accessible button share one day/night state.
+        self.activate('.celestial')
+        expect(self.find('#night')).to_have_attribute('aria-pressed','true')
+        if opt.motion == 'reduce':
+            expect(self.find('.eclipse')).to_have_count(0)
+        else:
+            self.activate('#pause')
+            expect(self.find('.eclipse')).to_have_count(0)
+            self.activate('#pause')
+        self.activate('.celestial')
+        expect(self.find('#night')).to_have_attribute('aria-pressed','false')
         for selector in ('#night','#pause'):
             button=self.find(selector)
             if selector=='#pause' and opt.motion=='reduce' and (not button.is_visible() or button.is_disabled()):
