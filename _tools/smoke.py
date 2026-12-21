@@ -196,8 +196,13 @@ class Portfolio:
         self.activate('#dns-weights summary')
         expect(self.find('#dial-name')).to_have_text('Mullvad Familiar')
         expect(self.find('#study-chart [data-rank="1"]')).to_have_attribute('aria-pressed','true')
+        expect(self.find('#study-chart [data-rank="2"]')).to_contain_text('AdGuard Familiar')
+        if self.p.viewport_size['width'] <= 850:
+            self.find('.study-plot').evaluate("el => el.scrollIntoView({behavior:'instant', block:'start'})")
+            expect(self.find('#study-metric')).to_be_in_viewport(ratio=0.95)
         self.activate('[data-score="adultTrust"]')
         expect(self.find('#dial-score')).to_have_text('98,9')
+        expect(self.find('#study-chart [data-rank="0"]')).to_contain_text('AdGuard Familiar')
         self.activate('[data-score="trust"]')
         expect(self.find('#dial-score')).to_have_text('97,8')
         expect(self.find('#dial-factors li')).to_have_count(5)

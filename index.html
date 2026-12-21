@@ -53,9 +53,9 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./site.css?v=e96b6c05e6f6">
+  <link rel="stylesheet" href="./site.css?v=ba3ec2893849">
   <script type="module" src="./js/intro.js?v=200b2c7ed311"></script>
-  <script type="module" src="./app.js?v=9ca377b0bf8f"></script>
+  <script type="module" src="./app.js?v=1e10f391e0a5"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -534,9 +534,9 @@
               <button type="button" data-study="vpn" aria-pressed="false">VPN</button>
               <button type="button" data-study="proxy" aria-pressed="false">Proxies</button>
             </div>
-            <div class="study-options" id="study-metric" role="group" aria-label="Alcance del índice">
-              <button type="button" data-score="trust" aria-pressed="true">Global</button>
-              <button type="button" data-score="adultTrust" aria-pressed="false">Solo contenido adulto</button>
+            <div class="rank-order" id="study-metric" role="group" aria-label="Alcance del índice">
+              <button type="button" data-score="trust" aria-controls="index-dial study-chart" aria-pressed="true">Global</button>
+              <button type="button" data-score="adultTrust" aria-controls="index-dial study-chart" aria-pressed="false">Solo contenido adulto</button>
             </div>
           </div>
           <div class="study-body">
@@ -572,10 +572,9 @@
               </div>
             </div>
             <div class="study-plot">
-              <div class="study-caption mono"><span id="study-unit"></span><span id="study-sample"></span></div>
-              <div class="study-key">
-                <span id="bar-label"></span><span id="diamond-label"></span>
-                <a href="./assets/practica-i-matias-vigneau.pdf#page=29" target="_blank" rel="noopener noreferrer">Figura 12 · PDF p. 29 <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              <div class="study-heading">
+                <div class="study-caption mono"><span id="study-unit"></span><span id="study-sample"></span></div>
+                <a class="study-key" href="./assets/practica-i-matias-vigneau.pdf#page=29" target="_blank" rel="noopener noreferrer">Figura 12 · PDF p. 29 <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
               </div>
               <ul id="study-chart" aria-labelledby="study-unit"></ul>
               <p id="study-bands"><span><b>A</b> alta ≥ 80</span><span><b>B</b> moderada-alta ≥ 60</span><span><b>C</b> limitada ≥ 40</span><span><b>D</b> insuficiente &lt; 40</span></p>

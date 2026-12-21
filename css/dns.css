@@ -20,7 +20,7 @@
 }
 .study-summary { padding:var(--gap-dns) }
 .study-summary p { margin:8px 0 14px }
-.study { --dial-styled:1 }
+.study { --dial-styled:1; overflow:clip }
 .study [hidden] { display:none }
 .study-head {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
@@ -36,9 +36,6 @@
 .study-options button[aria-pressed=true], .dns-cat-btn[aria-pressed=true] {
   background:var(--accent); color:var(--panel-deep); border-color:var(--accent);
 }
-#study-metric [aria-pressed=true] {
-  color:var(--accent); border-color:var(--accent); background:transparent;
-}
 .study-body { display:grid; grid-template-columns:minmax(330px,39%) minmax(0,1fr) }
 .study-context {
   display:grid; align-items:center; padding:var(--gap-dns); border-right:1px solid var(--stroke);
@@ -50,11 +47,7 @@
 .dial-controls .icon { width:19px; height:19px }
 #dial-name { font:600 clamp(17px,1.5vw,21px)/1.16 var(--display); letter-spacing:-.025em }
 .dial-face { position:relative; width:min(100%,310px); margin:14px auto 0; container-type:inline-size }
-.dial-face svg { display:block; width:100%; overflow:visible; color:var(--signal) }
-.dial-orbit,.dial-echo { opacity:0; pointer-events:none }
-.dial-comet { transform-origin:160px 156px }
-.dial-echo { transform-origin:160px 34px }
-#dial-factors i { transform-origin:left }
+.dial-face svg { display:block; width:100% }
 .paused :is(#dial-scale rect,#dial-pin) { transition:none }
 #dial-scale text { text-anchor:middle; dominant-baseline:central; font:13px var(--mono); fill:var(--muted) }
 #dial-scale rect { fill:var(--signal); opacity:.2; transition:opacity .25s }
@@ -76,12 +69,12 @@
   letter-spacing:-.055em; font-variant-numeric:tabular-nums;
 }
 #dial-band { font:600 14px/1.2 var(--display); font-size:5cqi; color:var(--signal); margin-top:6px }
-.dial-alternate,.study-key,.study-key span,.study-caption,.dns-evidence-foot {
+.dial-alternate,.study-heading,.study-caption,.dns-evidence-foot {
   display:flex; align-items:center; flex-wrap:wrap; gap:8px;
 }
 .dial-alternate { justify-content:center; color:var(--muted); font-size:14px }
 .dial-alternate b { color:var(--text); font-weight:500 }
-.dial-alternate::before,#diamond-label::before,#study-chart .study-track::after {
+.dial-alternate::before,.rank-order [aria-pressed=false]::before,#study-chart .study-track::after {
   content:""; width:9px; height:9px; transform:rotate(45deg); background:var(--text);
 }
 .dial-breakdown { border-top:1px solid var(--stroke); margin-top:20px; padding-top:17px }
@@ -96,15 +89,43 @@
 
 /* En cada fila la barra mide el alcance seleccionado y el rombo el otro. */
 .study-plot { align-self:center; min-width:0; padding:var(--gap-dns) }
-.study-caption { justify-content:space-between; color:var(--muted); font-size:13px }
+.study-heading { gap:8px 24px; margin-bottom:14px }
+.study-caption { flex:auto; justify-content:space-between; color:var(--muted); font-size:13px }
 #study-unit { color:var(--text); font:600 19px/1.2 var(--display); letter-spacing:-.02em }
-.study-key { margin:10px 0 14px; font-size:14px; line-height:1.3; color:var(--muted); gap:8px 20px }
-.study-key a { margin-left:auto }
+.study-key { font-size:14px; line-height:1.3 }
 .study-key .icon,.dns-evidence-foot .icon { width:14px; height:14px }
-#bar-label::before {
-  content:""; width:21px; height:8px;
+.rank-order {
+  display:grid; grid-template-columns:1fr 1.8fr; gap:2px; padding:3px;
+  border:1px solid var(--line); border-radius:12px; background:var(--panel-deep);
+}
+.rank-order button {
+  display:flex; align-items:center; justify-content:center; gap:9px; min-height:44px;
+  padding:0 12px; border:none; border-radius:8px; background:none;
+  font:500 14px/1.2 var(--display); color:var(--muted);
+}
+.rank-order button:hover { color:var(--text) }
+.rank-order [aria-pressed=false]::before { margin-inline:4px }
+.rank-order [aria-pressed=true] { background:#303443; color:var(--text) }
+.rank-order [aria-pressed=true]::before {
+  content:""; width:17px; height:7px; border-radius:1px;
   background:linear-gradient(90deg,var(--d) 40%,var(--c) 40% 60%,var(--b) 60% 80%,var(--a) 80%);
 }
+#study-chart { isolation:isolate }
+#study-chart li { position:relative; background:var(--panel) }
+#study-chart li:focus-within { z-index:3 }
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.paused) #study-chart .reordered {
+    --sort: .54s cubic-bezier(.22,.72,.22,1);
+    animation:rank-slide var(--sort);
+  }
+  #study-chart .rising { z-index:1 }
+  #study-chart li:first-child.reordered { z-index:2 }
+  html:not(.paused) .reordered .study-track i:first-child { animation:rank-width var(--sort) }
+  html:not(.paused) .reordered .study-track::after { animation:rank-marker var(--sort) }
+}
+@keyframes rank-slide { from { transform:translateY(var(--rank-shift)) } to { transform:translateY(0) } }
+@keyframes rank-width { from { width:var(--bar-start) } }
+@keyframes rank-marker { from { left:var(--marker-start) } }
 #study-chart button {
   display:grid; grid-template-columns:20px minmax(132px,1fr) 44% 49px 23px;
   width:100%; text-align:left; align-items:center; gap:10px; padding:0 9px; min-height:44px;
@@ -250,13 +271,24 @@
 }
 @media(max-width:850px) {
   .study-body { grid-template-columns:minmax(0,1fr) }
+  /* Al apilar el medidor y la lista, deja el mismo control al alcance del pulgar. */
+  .study-head { display:contents }
+  .study-options { width:100%; padding:12px 12px 0 }
+  .study-options button { flex:auto }
+  .study-options:has(+ [hidden]) { padding-bottom:12px }
+  #study-metric {
+    position:sticky; top:var(--bar); z-index:4; background:var(--panel);
+    border:0; border-bottom:1px solid var(--stroke); border-radius:0;
+    padding:8px 12px; gap:6px;
+  }
+  #study-metric button:not([aria-pressed=true]) { background:var(--panel-deep) }
+  .study-body :is(a,button),.study-plot { scroll-margin-top:62px }
   .study-context { border-right:0; border-bottom:1px solid var(--stroke) }
   .dial-face { width:min(100%,264px); margin-top:10px }
   .dns-cat-tabs { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
 @media(max-width:740px) {
-  .study-options { width:100% }
-  .study-options button { flex:auto; padding:8px; font-size:14px }
+  .study-options button { padding:8px; font-size:14px }
   .dns-compare-cards { grid-template-columns:minmax(0,1fr); gap:10px }
   .probe-vs { display:none }
   .probe-body { gap:8px; margin-top:10px }
@@ -265,14 +297,13 @@
 }
 @media(max-width:600px) {
   .station-dns { --gap-dns:14px }
-  .study-head { padding:12px; gap:8px }
   .dial-breakdown { padding-top:13px; margin-top:14px }
   #dial-factors { gap:8px }
   #dial-factors small { margin:0; font-size:11px }
   #dial-factors li { grid-template-columns:129px minmax(0,1fr) 62px }
   #dial-metric,.dial-breakdown p { font-size:11px }
-  .study-key { gap:8px 12px; font-size:13px }
-  .study-key a { margin-left:0 }
+  .study-key { font-size:13px }
+  .rank-order button { font-size:13px; padding:0 4px; gap:7px }
   .study-caption { font-size:12px }
   #study-unit { font-size:17px }
   #study-chart button { grid-template-columns:19px 1fr 43px 22px; gap:4px 6px; padding:6px 8px }
@@ -301,7 +332,7 @@
 @media(max-width:370px) {
   .dns-matrix-wrap { padding-inline:5px }
   .study-options button { padding:7px 5px; font-size:13px }
-  .dns-probe-stage .study-key { font-size:12px }
+  .rank-order button { font-size:12px; gap:5px; padding-inline:1px }
   #dial-factors li { grid-template-columns:116px 1fr 57px; font-size:13px; gap:5px }
   #dial-factors li > span:last-child { font-size:12px }
   .probe-card { padding:10px }
