@@ -246,6 +246,11 @@ export function initCourtDemo() {
   canvas.addEventListener('pointerdown',begin);
   origin.addEventListener('pointerdown',begin);
   strip.addEventListener('pointerdown',begin);
+  // En pantalla completa también se puede apuntar desde el espacio libre.
+  dialog.addEventListener('pointerdown',e=>{
+    if (!dialog.open || e.target.closest('canvas, button, .court-layer')) return;
+    begin(e);
+  });
   function drag(e) {
     if (pointer?.id!==e.pointerId) return;
     const {x,y,unit}=pointer;
@@ -331,7 +336,11 @@ export function initCourtDemo() {
 
   let pagePosition;
   const help = tip.innerHTML;
+  const inlineLabel = canvas.getAttribute('aria-label');
   function sizeButton(open) {
+    canvas.setAttribute('aria-label',open
+      ? 'Básquet. Desliza desde cualquier punto y suelta. Con teclado, apunta con las flechas y lanza con Enter o espacio. Escape cierra la cancha.'
+      : inlineLabel);
     expand.textContent = open ? 'Salir' : 'Jugar a pantalla completa';
     tip.innerHTML = open ? 'Desliza y suelta desde cualquier punto' : help;
     expand.setAttribute('aria-expanded',String(open));

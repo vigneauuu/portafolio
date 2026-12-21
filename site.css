@@ -1019,7 +1019,7 @@ a.history-kind {color:#ffbb9f;font-size:14px;padding-block:12px;}
 .court-help {font-size:14px;line-height:1.4;text-align:center;color:#e5deef;margin:10px auto;max-width:48ch}
 #court-expand {width:100%;font:600 16px var(--display);border:1px solid var(--edge);background:#110f21;color:var(--accent);margin-bottom:8px}
 #court-expand:is(:hover,:focus-visible){border-color:var(--accent)}
-#court-dialog {touch-action:none;overscroll-behavior:contain}
+.court-pad {display:none}
 #court-dialog #court-expand {max-width:160px;margin:4px auto}
 #court-dialog #court-tip {font-size:clamp(11px,3.4cqw,16px)}
 .court-hud {position:absolute;inset:0 0 auto;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:1.25cqw 2.5cqw 3cqw;font:400 clamp(17px,4.8cqw,28px)/1 var(--pixel);text-shadow:1px 2px #100e28,0 0 4px #100e28;background:linear-gradient(#0a0926e6,#0a092660 62%,transparent)}
@@ -1058,8 +1058,16 @@ a.history-kind {color:#ffbb9f;font-size:14px;padding-block:12px;}
 #court-result div {display:flex;gap:8px;margin-top:1cqw}
 #court-result button {font:400 clamp(20px,5cqw,28px)/1 var(--pixel);padding:7px 4cqw;min-height:39px}
 #court-again {background:var(--accent);color:#14142e;border-color:var(--accent)}
-#court-dialog {max-width:none;max-height:100dvh;width:min(1120px,98vw,calc((100dvh - 128px) * 1.715 + 24px));min-width:min(98vw,390px);border:0;padding:0;margin:auto;background:none;color:inherit;overflow:auto}
-#court-dialog::backdrop {background:#060519ed}
+#court-dialog {
+  position:fixed;inset:0;margin:0;padding:0;border:0;
+  width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
+  background:#09081b;color:inherit;overflow:hidden;overscroll-behavior:none;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+#court-dialog[open] {display:grid;place-items:center;cursor:grab}
+#court-dialog::backdrop {background:#09081b;touch-action:none}
+#court-dialog .arcade {width:min(100%,calc((100dvh - 176px) * 1.714 + 24px))}
+#court-dialog button {cursor:pointer}
 html:has(#court-dialog[open]),body:has(#court-dialog[open]) {overflow:hidden;overscroll-behavior:none}
 @media screen and (max-width:960px) {
  .bio {grid-template-columns:minmax(0,1fr);gap:26px}
@@ -1082,7 +1090,7 @@ html:has(#court-dialog[open]),body:has(#court-dialog[open]) {overflow:hidden;ove
  .court-top button {width:40px}
 }
 @media (orientation:landscape) and (max-height:570px) {
- #court-dialog {width:min(100vw,calc((100dvh - 18px)*1.714 + 168px));max-height:100dvh}
+ #court-dialog .arcade {width:min(100%,calc((100dvh - 18px)*1.714 + 168px))}
  #court-dialog .arcade {padding:7px;display:grid;grid-template-columns:minmax(0,1fr) 145px;grid-template-rows:1fr auto 1fr;gap:5px 10px}
  #court-dialog .court-screen {grid-column:1;grid-row:1/4;align-self:center}
  #court-dialog .court-top {align-self:end;flex-wrap:wrap;justify-content:center;padding:0}
@@ -1090,6 +1098,30 @@ html:has(#court-dialog[open]),body:has(#court-dialog[open]) {overflow:hidden;ove
  #court-dialog .court-select {align-self:start;display:grid;margin:0;font-size:20px;gap:4px}
  #court-dialog .court-select button {width:100%;gap:5px;background:#ffffff0d}
  #court-dialog .court-select button+button::before {display:none}
+ #court-dialog #court-expand {align-self:start}
+}
+
+/* El espacio bajo la cancha permite apuntar con el pulgar sin tapar el tiro. */
+@media (orientation:portrait) and (min-height:500px) {
+  #court-dialog .arcade {
+    display:flex;flex-direction:column;position:relative;width:100%;height:100%;
+    border:0;border-radius:0;box-shadow:none;
+    padding:max(10px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));
+  }
+  #court-dialog .court-top {padding:0 76px 0 4px}
+  #court-dialog .court-lead {font-size:clamp(21px,6.4cqw,32px)}
+  #court-dialog #court-expand {
+    position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;
+    width:66px;margin:0;z-index:1;
+  }
+  #court-dialog .court-screen {flex:none;margin-top:clamp(10px,calc(25dvh - 15vw - 55px),148px)}
+  #court-dialog .court-select {border-bottom:1px solid var(--edge);padding-block:5px}
+  #court-dialog .court-pad {
+    display:grid;flex:1;min-height:0;place-items:center;
+    color:var(--accent);pointer-events:none;container-type:size;
+  }
+  #court-dialog .court-pad svg {width:min(90%,135cqh);max-height:90%;opacity:.8}
+  #court-dialog .arcade:has(#court-tip[hidden]) .court-flick {display:none}
 }
 /* css/projects.css */
 /* Project views share the city's type, controls and nighttime palette. */

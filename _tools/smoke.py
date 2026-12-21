@@ -373,6 +373,9 @@ class Portfolio:
           for(let i=0;i<a.length;i+=4) v=(Math.imul(v,31)+a[i]+a[i+1]+a[i+2])>>>0
           return v
         }"""
+        # Las imágenes se cargan al acercarse a la cancha, incluso al saltar por ancla.
+        self.p.wait_for_function("""() => document.querySelector('#court-canvas')
+            .getContext('2d').getImageData(240,140,1,1).data[3] > 0""",timeout=opt.timeout)
         initial=c.evaluate(sample)
         assert initial!=0,'Canvas vacío'
         # A key without a new aim must not launch a shot.
@@ -404,6 +407,20 @@ class Portfolio:
         expect(expand).to_have_text('Salir')
         expect(c).to_have_css('touch-action','none')
         expect(self.find('body')).to_have_css('overflow','hidden')
+        dialog=self.find('#court-dialog')
+        assert dialog.evaluate('el=>el.clientWidth===innerWidth && Math.abs(el.clientHeight-innerHeight)<=1')
+        if self.p.evaluate("matchMedia('(orientation:portrait) and (min-height:500px)').matches"):
+            # Un gesto bajo el canvas debe apuntar y permitir cancelar.
+            pad=dialog.locator('.court-pad').bounding_box()
+            assert pad and pad['height'] > 0, pad
+            x,y=pad['x']+pad['width']*.35,pad['y']+pad['height']*.7
+            self.p.mouse.move(x,y)
+            self.p.mouse.down()
+            self.p.mouse.move(x+48,y-66,steps=4)
+            expect(self.find('#court-tip')).to_be_hidden()
+            self.p.mouse.move(x,y)
+            self.p.mouse.up()
+            expect(self.find('#court-tip')).to_be_visible()
         self.p.keyboard.press('Escape')
         expect(self.find('#cancha #court-expand')).to_be_visible()
         self.p.wait_for_function('y=>Math.abs(scrollY-y)<2',arg=before)
