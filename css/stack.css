@@ -1,126 +1,60 @@
-/* Los filtros organizan los ejemplos por proyecto. */
-.station-stack .block-head { margin-bottom: 14px; }
-.stack-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-.stack-controls .stack-context { margin: 0; color: var(--soft); font-size: 16px; }
-.stack-filters { display: flex; gap: 4px; padding: 3px; background: #1e202c; border-radius: 13px; }
+/* Las herramientas comparten una sola descripción. */
+.stack-filters {display:flex;gap:24px}
 .stack-filters button {
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 10px;
-  border: 0;
-  background: none;
-  color: var(--soft);
-  transition: color .2s, background-color .2s;
-  font: 520 15px var(--display);
+  min-height:44px;border:0;background:none;padding:0;
+  color:var(--obs-muted);font:500 16px var(--display);letter-spacing:-.025em;
 }
-.stack-filters button:is(:hover,:focus-visible) { color: var(--obs-ink); background: #282b38; }
-.stack-filters button[aria-pressed=true] {
-  background: #363947;
-  color: var(--obs-ink);
-}
-.stack-group h3 { font-size: 18px; letter-spacing: -.025em; font-weight: 540; }
-.stack-group { border-radius: 12px; }
-.stack-tools :is(img,svg) { flex: none; width: 24px; height: 24px; }
-@media(max-width: 750px) {
-  .stack-filters { width: 100%; }
-  .stack-filters button { flex: 1 0 auto; padding: 0 5px; font-size: 14px; }
-}
-@media(max-width: 700px) {
-  .tool-detail p { min-height: 2em; min-height: 2lh; }
-}
-@media(max-width: 359px) {
-  .stack-filters button { font-size: 13px; }
-}
-@media (scripting: none) {
-  .stack-controls { display: none; }
-}
-
-/* Despiece. El dibujo se arma al elegir una herramienta. */
+.stack-filters button:is(:hover,:focus-visible) {color:var(--obs-ink)}
+.stack-filters button[aria-pressed=true] {color:var(--sunset);box-shadow:inset 0 -2px}
 .tool-detail {
-  padding: 0 22px 0 0;
-  display: grid;
-  grid-template-columns: clamp(148px, 15vw, 194px) minmax(0, 1fr);
-  gap: 24px;
-  border: 1px solid var(--line);
-  background: #1a1c26;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border-block:1px solid var(--line);padding:11px 0;margin-bottom:38px;
+  min-height:72px;background:var(--obs);color:var(--soft);line-height:1.48;
 }
-.tool-info { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:12px 0 }
-.tool-info p { max-width:64ch }
-.tool-plan, #plan-dialog .plan-image {
-  position: relative;
-  color:#f1e9dc;
-  background-color:#11131b;
-  background-image: linear-gradient(#b7c2dd0d 1px, transparent 1px), linear-gradient(90deg,#b7c2dd0d 1px, transparent 1px);
-  background-size:18px 18px;
-  background-position:center;
+.tool-detail strong {color:var(--obs-ink)}
+.tool-detail a {flex:none;min-height:44px}
+.tool-detail a:hover {text-decoration:underline;text-underline-offset:5px}
+@media(min-height:540px) {
+  .tool-detail {position:sticky;top:var(--bar);z-index:3}
+  .stack-tools button {scroll-margin-top:190px}
 }
-.tool-plan {
-  border:0; border-radius:11px 0 0 11px; padding:0 12px; align-self:stretch;
-  display:grid; align-items:center; cursor:zoom-in;
+.stack-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,46px)}
+.stack-group h3 {
+  color:var(--soft);font:500 18px/1.3 var(--display);
+  letter-spacing:-.02em;margin-bottom:18px;text-align:center;
 }
-.tool-plan .icon { position:absolute; bottom:7px; right:7px; color:var(--sunset); width:15px; height:15px }
-.tool-plan[hidden] + .tool-info {grid-column:1/-1;padding-inline:16px}
-.tool-plan .guides {display:none}
-.plan-image svg { display:block; width:100%; height:auto; margin:auto; max-height:122px }
-.tool-plan:is(:hover,:focus-visible) { background-color:#212531 }
-.stack-tools button.same-project { border-color:#7a5245; box-shadow:inset 0 -2px #bb7653 }
-.stack-tools button[aria-pressed=true] { box-shadow:inset 0 -2px var(--sunset) }
-@media(prefers-reduced-motion:no-preference) {
-  html:not(.paused) .tool-detail.in-view .part {
-    animation:assemble-part .8s cubic-bezier(.25,.7,.25,1) both;
-  }
+.stack-tools {
+  list-style:none;padding:0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4px;
 }
-@keyframes assemble-part {
-  0%,18% { transform:scale(.68) translate(var(--dx),var(--dy)); transform-origin:120px 92px }
-  0% { opacity:0 }
-  20% { opacity:1 }
-  100% { transform:scale(1) translate(0,0); transform-origin:120px 92px }
+.stack-tools button {
+  width:100%;height:100%;min-height:82px;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;gap:9px;padding:11px 1px;
+  font:400 14px/1.26 var(--sans);text-wrap:balance;
+  border:0;background:none;border-radius:7px;color:var(--soft);
+  transition:background .2s, color .2s;
 }
-html:has(#plan-dialog[open]),body:has(#plan-dialog[open]) { overflow:hidden; overscroll-behavior:none }
-#plan-dialog {
-  width:min(92vw,610px); max-height:94dvh; padding:0; border:1px solid #3c404f; margin:auto;
-  background:#191b25; color:var(--obs-ink); border-radius:18px;
+.stack-tools :is(img,svg) {width:32px;height:32px;object-fit:contain;transition:transform .22s}
+.stack-tools button:is(:hover,:focus-visible) {background:#ffffff09;color:white}
+.stack-tools button:is(:hover,:focus-visible) :is(img,svg) {transform:translateY(-3px)}
+.stack-tools button[aria-pressed=true] {color:var(--sunset);background:#ffac8410}
+@media(max-width:940px){
+  .stack-groups {grid-template-columns:1fr;gap:30px}
+  .stack-group h3 {text-align:left;margin-bottom:10px}
+  .stack-tools {grid-template-columns:repeat(6,minmax(0,1fr))}
 }
-#plan-dialog::backdrop { background:#080910cf }
-.plan-heading,.plan-range { display:flex;align-items:center;gap:16px;justify-content:space-between }
-.plan-heading {padding:12px 14px 12px 22px}
-.plan-heading h3 {font:600 clamp(19px,4.5vw,26px)/1.12 var(--display);letter-spacing:-.035em}
-.plan-heading button {
-  display:grid;place-items:center;width:44px;height:44px;flex:none;
-  color:inherit;background:transparent;border-radius:50%;border:1px solid #464856;
+@media(max-width:700px){
+  .station-stack .block-head {margin-bottom:0}
+  .stack-filters {width:100%;gap:0;justify-content:space-between}
+  .stack-filters button {padding-inline:5px;font-size:15px}
+  .tool-detail {display:block;padding:14px 0 3px;margin-bottom:26px;border-top:none}
+  .tool-detail p {min-height:3lh;font-size:15px}
 }
-.plan-heading button:is(:hover,:focus-visible) {color:var(--sunset)}
-.plan-heading .icon {width:20px;height:20px}
-#plan-dialog .plan-image {border-block:1px solid var(--line);background-size:26px 26px}
-#plan-dialog .plan-image svg {width:96%;max-height:54dvh;stroke-width:1.15}
-#plan-dialog .guides {opacity:calc(var(--split) * .84)}
-#plan-dialog .part {transform:translate(calc(var(--split) * var(--dx)),calc(var(--split) * var(--dy)))}
-.plan-range {padding:12px 20px 8px;gap:12px;font-size:14px;white-space:nowrap}
-.plan-range input { width:100%;min-width:0;height:44px;accent-color:var(--sunset);cursor:ew-resize }
-#plan-tools {padding:0 20px 20px;font-size:14px;color:var(--soft);line-height:1.5}
-@media(max-width:930px) {
-  .tool-info {display:block;padding:10px 0 3px}
-  .tool-detail {gap:15px}
+@media(max-width:600px){
+  .stack-tools {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:4px}
+  .stack-tools button {padding-block:10px}
+  .stack-tools :is(img,svg) {width:30px;height:30px}
 }
-@media(max-width:700px) {
-  .tool-detail {grid-template-columns:minmax(0,1fr) 31%;padding:0 0 0 14px;gap:8px}
-  .tool-plan {grid-column:2;grid-row:1;padding:0;border-radius:0 11px 11px 0}
-  .tool-info {grid-column:1;grid-row:1}
-  .tool-detail a {font-size:14px}
-  .stack-tools button {scroll-margin-top:210px}
-}
-@media (min-width:540px) and (max-height:500px) {
-  #plan-dialog {width:min(94vw,820px)}
-  .plan-body {display:grid;grid-template-columns:1.15fr minmax(244px,1fr);grid-template-rows:1fr auto 1fr}
-  #plan-dialog .plan-image {grid-area:1 / 1 / 4 / 2;display:grid;align-items:center;border:0}
-  #plan-dialog .plan-image svg {max-height:87dvh}
-  .plan-heading {align-self:start}
-  .plan-heading,.plan-range,#plan-tools {grid-column:2;padding-inline:14px}
+@media(max-width:380px){
+  .stack-tools button,.stack-filters button {font-size:13px}
 }

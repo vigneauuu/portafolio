@@ -67,29 +67,34 @@ class Portfolio:
             expect(self.find('.welcome.playing')).to_have_count(0)
             expect(self.find('.welcome')).to_be_hidden()
         expect(self.find('.train')).to_have_attribute('href','#experiencia')
-        # The visible disc and the accessible button share one day/night state.
+        # El astro y el botón comparten el estado. Solo hay fundido con movimiento activo.
+        def check_sky(night, animated):
+            title = 'Volver al atardecer' if night else 'Ver Santiago de noche'
+            expect(self.find('#night')).to_have_attribute('aria-pressed', 'true' if night else 'false')
+            for selector in ('#night', '.celestial'):
+                expect(self.find(selector)).to_have_attribute('title', title)
+            self.p.wait_for_function("""opacity =>
+                getComputedStyle(document.querySelector('.city'), '::before').opacity === opacity
+            """, arg='1' if night else '0')
+            fades = self.find('.city').evaluate("""city => {
+                const css = getComputedStyle(city, '::before')
+                return css.transitionProperty.includes('opacity') && parseFloat(css.transitionDuration) > 0
+            }""")
+            assert fades == animated, (night, animated, fades)
+
         self.activate('.celestial')
-        expect(self.find('#night')).to_have_attribute('aria-pressed','true')
-        if opt.motion == 'reduce':
-            expect(self.find('.eclipse')).to_have_count(0)
-        else:
+        check_sky(True, opt.motion != 'reduce')
+        self.activate('#night')
+        check_sky(False, opt.motion != 'reduce')
+        if opt.motion != 'reduce':
             self.activate('#pause')
-            expect(self.find('.eclipse')).to_have_count(0)
+            expect(self.find('#pause')).to_have_attribute('aria-pressed', 'true')
+            self.activate('#night')
+            check_sky(True, False)
+            self.activate('.celestial')
+            check_sky(False, False)
             self.activate('#pause')
-        self.activate('.celestial')
-        expect(self.find('#night')).to_have_attribute('aria-pressed','false')
-        for selector in ('#night','#pause'):
-            button=self.find(selector)
-            if selector=='#pause' and opt.motion=='reduce' and (not button.is_visible() or button.is_disabled()):
-                print(' · Pausa inactiva en movimiento reducido. Validar con --motion no-preference', flush=True)
-                continue
-            expect(button).to_be_visible()
-            original=button.get_attribute('aria-pressed')
-            assert original in ('true','false'),(selector,original)
-            self.activate(button)
-            expect(button).to_have_attribute('aria-pressed','true' if original=='false' else 'false')
-            self.activate(button)
-            expect(button).to_have_attribute('aria-pressed',original)
+            expect(self.find('#pause')).to_have_attribute('aria-pressed', 'false')
         assert not self.errors,self.errors
     def menu(self,anchor):
         trigger = self.find('.menu-toggle')
@@ -363,27 +368,6 @@ class Portfolio:
         self.p.wait_for_function('()=>location.hash==="#inicio"')
         self.menu('herramientas')
         expect(self.find('[data-use="featured"]')).to_have_attribute('aria-pressed','true')
-        self.activate('[data-tool="javascript"]')
-        expect(self.find('[data-tool="playwright"].same-project')).to_have_count(1)
-        expect(self.find('[data-tool="python"].same-project')).to_have_count(0)
-        self.activate('.tool-plan')
-        plan=self.find('#plan-dialog')
-        expect(plan).to_be_visible()
-        expect(self.find('#plan-title')).to_have_text('Teclea.io')
-        expect(self.find('#plan-tools')).to_contain_text('Playwright')
-        expect(self.find('#plan-dialog .plan-image svg')).to_be_visible()
-        slider=plan.locator('input')
-        expect(slider).to_have_value('100')
-        slider.press('Home')
-        expect(slider).to_have_value('0')
-        slider.press('End')
-        expect(slider).to_have_value('100')
-        if self.phone:
-            self.activate('#plan-dialog button')
-        else:
-            self.p.keyboard.press('Escape')
-        expect(plan).to_be_hidden()
-        expect(self.find('[data-tool="javascript"]')).to_have_attribute('aria-pressed','true')
         for group,count in [('featured',18),('academic',18),('all',36)]:
             self.activate(f'[data-use="{group}"]')
             expect(self.find('[data-tool]:visible')).to_have_count(count)

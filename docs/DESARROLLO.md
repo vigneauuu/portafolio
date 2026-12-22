@@ -8,11 +8,12 @@ Desde la raíz del repositorio, ejecuta `python3 -m http.server 8790 --bind 127.
 - `en.html` ofrece un resumen en inglés. Para regenerar ambos CV se usa `python3 _tools/cv.py` con Playwright y Chromium.
 - `index.html` contiene el perfil, los proyectos, la experiencia laboral, las tecnologías y el contacto. Cada proyecto destacado tiene un enlace permanente.
 - `styles.css` contiene la composición adaptable. `world.css` define el paisaje, la navegación por proyectos y los ajustes de movimiento.
+- `css/stack.css` agrupa los íconos en tres categorías. Cada botón tiene un ejemplo y un enlace definidos en `js/navigation.js`.
 - `css/projects.css` define las tres fichas. Los archivos `dns.css`, `teclea.css` y `orsay.css` contienen los estilos de cada demo.
-- `app.js` conecta los módulos. `js/navigation.js` controla el menú, las vistas de casos de estudio y los ejemplos de uso de las herramientas. En `js/stack-drawings.js` cada dibujo SVG agrupa las piezas y define cuánto se desplaza cada una en la vista ampliada.
+- `app.js` conecta los módulos. `js/navigation.js` controla el menú, las vistas de casos de estudio y los ejemplos de uso de las herramientas.
 - `data.js` contiene los resultados del estudio, el teclado y las frases de la lección y las vistas del televisor.
 - `js/study-results.js` y `js/dns-explorer.js` presentan los resultados y la comparación por categoría.
-- `js/city.js` controla la portada, el reloj y la música opcional con Web Audio. Los dibujos están en `assets/scene/` y sus generadores en `_tools/art/`. Las escenas se sirven en WebP. Para regenerar los PNG de origen, ejecuta los archivos .mjs con Node.js en un directorio vacío con ImageMagick instalado.
+- `js/city.js` controla la portada, el reloj y la música opcional con Web Audio. Los dibujos están en `assets/scene/` y sus generadores en `_tools/art/`. Los panoramas de Santiago se sirven en WebP. La ilustración del andén en Experiencia se edita directamente en `assets/scene/anden.svg`. Para regenerar los PNG de origen, ejecuta los archivos .mjs con Node.js en un directorio vacío con ImageMagick instalado.
 - `js/showcase.js` gestiona la selección de proyectos y el archivo académico. `js/scene/` contiene los modelos y el visor. Los módulos de Three.js r170 se sirven localmente desde `js/vendor/` con su licencia MIT.
 - `js/typing-demo.js` y `js/orsay-viewer.js` contienen las interacciones de mecanografía y televisor.
 - `court.css` y `js/court-demo.js` controlan la cancha, las partidas y los marcadores. En `js/court/` están la física, los dibujos en Canvas y los efectos de audio. Para comprobar los tiros, ejecuta `node _tools/court.mjs` con Node.js 22 o posterior.

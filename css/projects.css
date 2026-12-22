@@ -1,8 +1,8 @@
 /* Project views share the city's type, controls and nighttime palette. */
 .station {
-  --panel:#191b25;
-  --panel-deep:#11131c;
-  --stroke:#393c4c;
+  --panel:#1d1a2e;
+  --panel-deep:#141123;
+  --stroke:#433c55;
   --text:var(--obs-ink);
   --muted:var(--obs-muted);
   --accent:var(--sunset);
@@ -38,9 +38,10 @@
 }
 .station-index{color:var(--accent);font:400 15px/1.4 var(--sans)}
 .station h2{
-  margin:12px 0 0 -.04em;font:580 clamp(60px,6.45vw,94px)/1.07 var(--display);letter-spacing:-.06em;
+  margin:12px 0 0 -.02em;font:400 clamp(72px,8vw,115px)/.94 var(--pixel);
+  color:#fff1d9;text-shadow:0 .04em #562940;
 }
-.station-dns h2{font-size:clamp(37px,4.4vw,64px)}
+.station-dns h2{font-size:clamp(47px,5.7vw,82px)}
 .station-summary{font-size:clamp(16px,1.38vw,19px);line-height:1.5;color:var(--soft);text-wrap:pretty}
 .station-summary strong{color:var(--text);font-weight:600}
 .station-actions{display:flex;align-items:center;gap:clamp(14px,2vw,26px);margin-top:10px;flex-wrap:wrap}
@@ -92,8 +93,8 @@
 @media(max-width:740px){
   .station-head{display:block;padding:33px 0 22px}
   .station-index{font-size:14px}
-  .station h2{font-size:clamp(46px,12.8vw,76px);margin:9px 0 17px -.04em}
-  .station-dns h2{font-size:clamp(32px,9.7vw,64px)}
+  .station h2{font-size:clamp(58px,16vw,92px);margin:9px 0 17px -.02em}
+  .station-dns h2{font-size:clamp(39px,11.8vw,75px)}
   .station-summary{font-size:16px;line-height:1.45;max-width:56ch}
   .station-actions{margin-top:6px;gap:21px}
   .case-extra{min-height:44px;gap:6px}

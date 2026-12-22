@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 92" shape-rendering="crispEdges">
+  <title>Andén del Metro al atardecer en Santiago</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#231937" stop-opacity="0"/>
+      <stop offset=".26" stop-color="#4a2d67"/>
+      <stop offset=".53" stop-color="#ba547b"/>
+      <stop offset=".8" stop-color="#ffa16d"/>
+      <stop offset="1" stop-color="#de6166"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#fff4b3"/>
+      <stop offset=".37" stop-color="#ffb970" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#fb7d66" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff7b7"/>
+      <stop offset=".3" stop-color="#ffbc5c" stop-opacity=".47"/>
+      <stop offset="1" stop-color="#ff943a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#261f48"/>
+      <stop offset="1" stop-color="#ae586a"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".18" stop-color="white"/>
+      <stop offset=".8" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade"><path fill="url(#edge)" d="M0 0h208v92H0z"/></mask>
+    <g id="window">
+      <path fill="#151431" d="M0 1h1V0h15v1h1v12H0z"/>
+      <path fill="#ed8b57" d="M1 2h15v10H1z"/>
+      <path fill="#ffd998" d="M2 3h13v7H2z"/>
+      <path fill="#fff2bf" d="M2 2h13v1H2z"/>
+      <path fill="#bb6761" d="M5 3h1v3H5zm6 0h1v3h-1z"/>
+      <path fill="#70364e" d="M1 11h3V9h1V8H4V6h2v2H5v1h2v2h2v-1h3V8h1V7h2v5H1z"/>
+      <path fill="#271c3d" d="M8 2h1v10H8z"/>
+      <path fill="#d4887d" d="M0 13h17v1H0z"/>
+    </g>
+    <g id="door">
+      <path fill="#16142f" d="M0 0h12v23H0z"/>
+      <path fill="#535173" d="M1 1h4v21H1zm6 0h4v21H7z"/>
+      <path fill="#db7957" d="M1 3h4v10H1zm6 0h4v10H7z"/>
+      <path fill="#ffd393" d="M2 4h3v6H2zm5 0h3v7H7z"/>
+      <path fill="#915168" d="M1 10h2v1h2v2H1zm7 1h1v-1h2v3H8z"/>
+      <path fill="#e56a60" d="M1 16h4v2H1zm6 0h4v2H7z"/>
+      <path fill="#aaa1b7" d="M1 21h4v1H1zm6 0h4v1H7z"/>
+    </g>
+    <g id="lamp">
+      <path fill="#16132c" d="M-1 0h2v46h-2zM1 2h2V1h2V0h8v3h-3v1H4v1H1z"/>
+      <path fill="#f49173" d="M1 5h1v30H1zM6 1h6v1H6z"/>
+      <circle cx="9" cy="4" r="11" fill="url(#glow)"/>
+      <path fill="#fff6bd" d="M5 3h8v2H5z"/>
+    </g>
+  </defs>
+  <g mask="url(#fade)">
+    <path fill="url(#sky)" d="M0 0h208v62H0z"/>
+    <ellipse cx="78" cy="40" rx="62" ry="32" fill="url(#sun)"/>
+    <path fill="#ffd3af" d="M18 14h1v1h-1zM40 7h1v1h-1zM87 15h1v1h-1zM111 10h1v1h-1zm28 1h1v1h-1zM68 9h1v1h-1zM153 6h1v1h-1zM49 18h1v1h-1zM119 21h1v1h-1zM26 19h1v1h-1z"/>
+    <path fill="#e7c9ff" d="M56 8h1v1h1v1h-1v1h-1v-1h-1V9h1zM128 13h1v1h1v1h-1v1h-1v-1h-1v-1h1z"/>
+    <path fill="#824875" d="M0 15h17v1h7v2h9v1h6v1H12v-1H0zM47 26h4v-2h5v-1h9v1h9v1H61v1zm52-6h8v-2h14v1h4v1h7v1H99zM171 10h8V9h9v-1h20v6h-23v-1h-14z"/>
+    <path fill="#ec807e" d="M9 20h25v1H9zm24 2h11v1H33zm11 5h15v1H44zm17-1h13v1H61zm34-5h37v1H95zm-9 2h13v1H86zm-5 10h20v1H81zm-28 2h10v1H53z"/>
+    <path fill="#fff3b0" d="M74 30h8v1h2v2h2v2h1v8H69v-8h1v-2h2v-2h2z"/>
+    <path fill="#ffbb7f" d="M53 38h21v1H53zm27-2h11v1H80z"/>
+    <!-- La cordillera y los cerros entre la ciudad y la estación. -->
+    <path fill="#9d486d" d="M0 26h14v1h4v3h3v2h6v-2h5v-3h3v-3h3v2h4v2h3v4h3v4h4v-2h6v2h2v2h4v2h4v2h6v2h5v-2h5v-3h3v-3h4v-3h5v-2h3v-3h2v-3h3v-2h2v2h3v3h2v2h3v2h3v-2h3v-2h2v-3h2v-3h4v-2h2v2h2v2h3v3h5v2h4v2h3v3h4v-2h3v-4h3v-2h4v-3h3v1h6v2h5v3h33v30H0z"/>
+    <path fill="#643563" d="M0 30h14v3h8v2h8v-3h3v-4h4v6h-2v3h4v3h5v-3h5v3h9v2h6v4h-8v4h18v-2h8v-3h6v-4h5v-3h2v-4h4v-4h3v-3h3v6h-2v3h4v4h9v-4h4v-6h3v-4h4v4h4v3h3v-3h4v4h10v-5h24v28H0z"/>
+    <path fill="#ffb380" d="M38 24h1v2h3v2h3v2h-2v-1h-3v-2h-2zm7 8h3v3h-1v-2h-2zm12 2h2v2h2v1h-3v-2h-1zm43-6h1v-3h3v-2h1v4h-3v4h-2v2h-2v-3h2zm-8 5h4v2h-3v1h-1zm30-8h2v-3h4v-2h2v2h-1v3h-3v2h-2v2h-3v-1h1z"/>
+    <path fill="#462851" d="M0 39h16v1h8v2h9v2h9v2h10v-2h8v2h5v2h12v1h13v-3h7v-4h9v-2h9v-2h8v3h12v20H0z"/>
+    <path fill="#2c1e44" d="M0 39h11v10h4v-5h4v-3h4v7h9v-9h4v8h4v3h8v-7h4v7h4v-3h4v6h6v-2h7v-2h5v3h6v-6h6v5h5v-7h3v20H0z"/>
+    <path fill="#ffa176" d="M16 46h2v1h-2zm2 3h1v1h-1zm4 4h1v1h-1zm11-12h1v2h-1zm1 4h2v1h-2zm-1 4h1v1h-1zm16-4h2v1h-2zm1 3h1v1h-1zm5 6h2v1h-2zm3-5h1v1h-1zm3 6h2v1h-2zm13-4h2v1h-2zm5 3h2v1h-2zm6-6h1v1h-1zm1 2h2v1h-2zm9-4h1v1h-1z"/>
+    <!-- Cables, faroles y cubierta. -->
+    <path fill="#1b142f" d="M0 16h6v1h6v1h10v1h14v1h17v-1h12v-1h9v-1h8v-1h7v-1h6v-1h4v-1h5v-1h4v1h-3v1h-5v1h-4v1h-6v1h-7v1h-7v1H66v1H54v1H35v-1H21v-1H11v-1H6v-1H0zM105 11h2v30h-2zM101 13h10v1h-10zM107 13h10v1h10v1h14v1h27v1h-28v-1h-14v-1h-10v-1h-9z"/>
+    <use href="#lamp" x="20" y="26"/>
+    <use href="#lamp" x="92" y="32" transform="translate(22 7) scale(.72)"/>
+    <path fill="#18152d" d="M147 13h61v15h-32v16h-4V28h-6v-2h-3v-2h-3v-2h-3v-2h-3v-2h-3v-2h-4z"/>
+    <path fill="#472c51" d="M151 16h57v4h-51v-2h-6zm10 6h42v2h-40v-1h-2z"/>
+    <path fill="#dd8075" d="M147 13h61v1h-61zm24 15h1v10h-1z"/>
+    <ellipse cx="176" cy="25" rx="22" ry="8" fill="url(#glow)"/>
+    <path fill="#ffe9a2" d="M167 24h18v2h-18z"/>
+    <path fill="#19152e" d="M0 50h14v2h3v3h7v2h66v1H24v3h66v1H0zM27 58h2v8h-2zm12 0h2v8h-2zm12 0h2v8h-2zm12 0h2v8h-2zm12 0h2v8h-2zm12 0h2v8h-2zM0 64h208v10H0z"/>
+    <!-- Tren azul con franja roja y ventanas del último servicio. -->
+    <path fill="#121229" d="M89 61h1v-4h1v-4h1v-4h1v-4h1v-4h2v-3h3v-2h30v1h16v-2h27v2h14v-2h22v38H89z"/>
+    <path fill="#845772" d="M99 37h28v1h81v4H96v-2h3z"/>
+    <path fill="#ffbb90" d="M99 37h26v1H99zm-3 2h3v1h-3zm30 0h82v1h-82z"/>
+    <path fill="#474674" d="M123 40h85v27h-85z"/>
+    <path fill="#b6a1b7" d="M124 41h84v1h-84zm0 23h84v2h-84z"/>
+    <path fill="#211f42" d="M124 43h84v16h-84zm0 23h84v3h-84z"/>
+    <path fill="#d84755" d="M123 60h85v3h-85z"/>
+    <path fill="#ff8f68" d="M123 60h85v1h-85z"/>
+    <use href="#window" x="125" y="44"/>
+    <use href="#door" x="144" y="43"/>
+    <use href="#window" x="158" y="44"/>
+    <use href="#door" x="177" y="43"/>
+    <use href="#window" x="191" y="44"/>
+    <path fill="#342c54" d="M132 70h9v2h-9zm34 0h10v2h-10zm20 0h7v2h-7z"/>
+    <path fill="#eda573" d="M90 60h1v-4h1v-4h1v-4h1v-4h1v-3h1v-1h1v8h-1v5h-1v5h-1v7h-4z"/>
+    <path fill="#1b1936" d="M92 58h1v-6h1v-4h1v-4h1v-3h2v-2h21v2h2v5h1v6h1v14H92z"/>
+    <path fill="url(#glass)" d="M95 51h1v-4h1v-2h21v3h1v5h1v4H94v-3h1z"/>
+    <path fill="#ef8b73" d="M97 45h20v1H97zm-2 7h1v-3h1v6h-1v2h-2v-3h1z"/>
+    <path fill="#2b2343" d="M106 45h1v12h-1zm-9 9h1v-2h1v-2h1v3h-1v2h-1v2h-2v-1h1zm18 2h-1v-1h-1v-1h-2v-1h3v1h1v1h1v2h-1z"/>
+    <path fill="#ffac58" d="M101 41h2v2h-2zm3 0h1v2h-1zm2 0h4v1h-4zm5 0h2v2h-2z"/>
+    <path fill="#665680" d="M90 58h32v8H90z"/>
+    <path fill="#dd4956" d="M90 60h32v4H90z"/>
+    <path fill="#ff9963" d="M90 60h32v1H90z"/>
+    <path fill="#262245" d="M92 65h28v3h-2v2H94v-2h-2z"/>
+    <path fill="#f2be97" d="M91 64h30v1H91z"/>
+    <path fill="#10112a" d="M102 66h9v4h-9zM92 59h6v4h-6zm22 0h6v4h-6z"/>
+    <path fill="#ffedb0" d="M93 60h4v2h-4zm22 0h4v2h-4zm-10 1h2v2h-2z"/>
+    <ellipse cx="94" cy="61" rx="17" ry="8" fill="url(#glow)"/>
+    <ellipse cx="117" cy="61" rx="12" ry="7" fill="url(#glow)"/>
+    <!-- Piso, baldosas y banda de seguridad. -->
+    <path fill="#302643" d="M0 72h208v10h-9v2h-18v2h-41v2H93v-2H61v1H34v-2H16v-2H0z"/>
+    <path fill="#75445a" d="M0 73h208v1H0zm54 3h19v1H54zm27 0h45v1H81zm4 4h13v1H85zm25-1h12v1h-12zm40-3h41v1h-41z"/>
+    <path fill="#16132c" d="M0 78h208v1H0zm12 5h174v1H12zm31-9h3v2h-3v2h-3v-2h3zm31 0h2v4h-2zm60 0h3v2h3v2h-3v-2h-3zm-23 5h3v4h-3zM60 79h2v2h-2v2h-3v-2h3z"/>
+    <path fill="#e7905c" d="M0 72h208v1H0zM87 74h10v1H87zm28 1h6v1h-6zm-12 3h5v1h-5zm-72-4h11v1H31z"/>
+    <path fill="#f3b862" d="M87 72h14v1H87zm23 0h12v1h-12z"/>
+    <path fill="#121127" d="M0 76h27v2H0zm48 1h20v1H48zm89 4h45v1h-45zM37 88h33v1H37zm35 1h36v1H72zm61-2h29v1h-29z"/>
+    <!-- Señal de estación. -->
+    <path fill="#17132c" d="M46 42h3v34h-3zM44 75h7v2h-7zM37 34h2v-2h17v2h2v10h-2v2H39v-2h-2z"/>
+    <path fill="#cf4051" d="M38 34h2v-1h15v1h2v9h-2v2H40v-2h-2z"/>
+    <path fill="#ff745a" d="M40 33h15v1H40zm9 14h1v22h-1z"/>
+    <path fill="#fff1cd" d="M40 39l3-4 3 4-3 4zm5 0 3-4 3 4-3 4zm5 0 3-4 3 4-3 4z"/>
+    <!-- Banca y silueta en el andén. -->
+    <path fill="#15122b" d="M22 63h3v2h13v-2h2v8h2v2h-3v4h-2v-4H25v4h-2v-4h-3v-2h2z"/>
+    <path fill="#985466" d="M22 64h18v2H22zm0 3h18v2H22zm-2 4h22v1H20z"/>
+    <path fill="#f39767" d="M22 64h18v1H22zm0 7h20v1H22z"/>
+    <path fill="#100f23" d="M66 54h4v1h1v4h-2v1h1v2h1v4h2v2h-3v4h1v4h2v1h-5v-5h-1v3h-1v2h-3v-2h1v-7h-2v-6h2v-2h2v-1h-1v-4h1z"/>
+    <path fill="#66415a" d="M65 60h4v2h-4zm-3 3h2v4h-2zm6 0h1v6h-1z"/>
+    <path fill="#fb9669" d="M70 55h1v1h-1zm0 2h1v1h-1zm-1 3h1v2h-1zm1 2h1v3h-1z"/>
+  </g>
+</svg>

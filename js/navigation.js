@@ -1,4 +1,3 @@
-import { drawing } from './stack-drawings.js?v=ade1b457f308';
 import { $ } from './dom.js?v=eda65346e763';
 
 const github = 'https://github.com/vigneauuu/';
@@ -44,7 +43,7 @@ const examples = {
   bash: ['Comparé respuestas HTTP en un laboratorio local con scripts de consola.', 'http'],
   dns: ['Comparé 20 perfiles de nueve proveedores desde una red residencial chilena.', 'dns'],
   dohdot: ['Comparé consultas cifradas por HTTPS y TLS con las consultas por UDP y TCP.', 'dns'],
-  dnstools: ['Contrasté la respuesta DNS con la del sitio web para identificar bloqueos.', 'dns'],
+  dnstools: ['Comparé la respuesta DNS con la del sitio vía HTTPX para identificar bloqueos.', 'dns'],
   pytest: ['Comprobé el funcionamiento de pdns-lab con 36 pruebas unitarias.', 'dns'],
   wireshark: ['Observé cómo el cliente y el servidor negocian una conexión SSH.', 'ssh'],
   ssh: ['Configuré los algoritmos que aceptaba el servidor del laboratorio.', 'ssh'],
@@ -58,69 +57,13 @@ function initTools() {
   const panel = $('.tool-detail');
   const buttons = [...document.querySelectorAll('[data-tool]')];
   const filters = $('.stack-filters');
-  const preview = $('.tool-plan', panel);
-  const dialog = $('#plan-dialog');
-  const slider = $('input', dialog);
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const titles = {
-    dns: 'Filtros DNS y VPN', teclea: 'Teclea.io', tv: 'MatiFlix', gallery: 'Galería 3D',
-    frontend: 'Tienda en línea · Interfaz', store: 'Tienda en línea · API', code: 'Programación UDP',
-    queue: 'Mensajería con RabbitMQ', ssh: 'Laboratorio SSH', http: 'Laboratorio HTTP'
-  };
-  let selected, frame;
-  function split(value) {
-    slider.value = value;
-    dialog.style.setProperty('--split', slider.valueAsNumber / 100);
-  }
-  function stop() { cancelAnimationFrame(frame); }
-  preview.addEventListener('click', () => {
-    stop();
-    const diagram = $('.plan-image svg', preview).cloneNode(true);
-    diagram.setAttribute('viewBox', '-13 -42 266 265');
-    $('.plan-image', dialog).replaceChildren(diagram);
-    dialog.showModal();
-    if (motion.matches || document.documentElement.classList.contains('paused')) return split(100);
-    split(0);
-    const start = performance.now();
-    function unfold(now) {
-      const t = Math.min(1, Math.max(0, (now - start) / 760));
-      split(100 * t * t * (3 - 2 * t));
-      if (t < 1) frame = requestAnimationFrame(unfold);
-    }
-    frame = requestAnimationFrame(unfold);
-  });
-  slider.addEventListener('pointerdown', stop);
-  slider.addEventListener('input', () => { stop(); split(slider.value); });
-  dialog.addEventListener('close', () => {
-    if (dialog.open) return;
-    stop();
-    $('.plan-image', dialog).replaceChildren();
-  });
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog || event.target.closest('button')) dialog.close();
-  });
-  window.addEventListener('hashchange', () => { if (dialog.open) dialog.close(); });
-  motion.addEventListener('change', stop);
-  document.addEventListener('mv-motion', stop);
+  let selected;
   function select(button) {
     selected = button;
     const key = button.dataset.tool;
     const [description, id] = examples[key];
     const [label, url] = projects[id];
-    const related = [];
-    for (const b of buttons) {
-      const same = examples[b.dataset.tool][1] === id;
-      b.setAttribute('aria-pressed', String(b === selected));
-      b.classList.toggle('same-project', same && b !== selected);
-      if (same) related.push(b.textContent.trim());
-    }
-    if (dialog.showModal) {
-      preview.hidden = false;
-      preview.setAttribute('aria-label', 'Ver por piezas · ' + titles[id]);
-      $('.plan-image', preview).innerHTML = drawing(id);
-      $('#plan-title').textContent = titles[id];
-      $('#plan-tools').textContent = related.join(' · ');
-    }
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b === selected));
     const name = document.createElement('strong');
     name.textContent = button.textContent.trim();
     $('p', panel).replaceChildren(name, ' · ' + description);
@@ -155,12 +98,6 @@ function initTools() {
     });
   }
   select($('[data-tool="python"]'));
-  const reveal = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < .65) return;
-    panel.classList.add('in-view');
-    reveal.disconnect();
-  }, { threshold: .65 });
-  reveal.observe(panel);
   $('[data-use="featured"]', filters).click();
   filters.hidden = false;
 }
@@ -284,14 +221,4 @@ export function initNavigation() {
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', update);
   new ResizeObserver(update).observe(document.body);
-  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-    for (const box of document.querySelectorAll('.project-small,.stack-group')) {
-      box.addEventListener('pointermove', event => {
-        const bounds = box.getBoundingClientRect();
-        box.style.setProperty('--mx', (event.clientX - bounds.left) + 'px');
-        box.style.setProperty('--my', (event.clientY - bounds.top) + 'px');
-      });
-      box.addEventListener('pointerleave', () => box.style.removeProperty('--mx'));
-    }
-  }
 }
