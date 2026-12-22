@@ -33,13 +33,20 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=d46c4c4437b1">
-  <script type="module" src="./app.js?v=a450ac38d4fb"></script>
-  <link rel="stylesheet" href="./world.css?v=1566a7e5e0ce">
+  <link rel="stylesheet" href="./styles.css?v=0bfef4097d66">
+  <script type="module" src="./app.js?v=71917f14ed3b"></script>
+  <link rel="stylesheet" href="./world.css?v=3767535d1dd7">
   <link rel="stylesheet" href="./court.css?v=33eb447b811a">
+  <link rel="stylesheet" href="./css/projects.css?v=5e718738c643">
+  <link rel="stylesheet" href="./css/dns.css?v=65bdaa361234">
+  <link rel="stylesheet" href="./css/teclea.css?v=049c71fd629a">
+  <link rel="stylesheet" href="./css/orsay.css?v=445282119eca">
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="case-dns" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 3h2v8H2zM20 3h2v8h-2zM0 11h24v9H0zm2 2v5h20v-5zM4 15h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zM8 3h8v2H8zM6 5h2v2H6zm10 0h2v2h-2zM10 7h4v2h-4z"/></symbol>
+    <symbol id="case-teclea" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M0 5h24v15H0zM2 7v11h20V7zM4 9h2v2H4zm4 0h2v2H8zm4 0h2v2h-2zm4 0h3v2h-3zM4 13h2v2H4zm4 0h8v2H8zm10 0h2v2h-2z"/></symbol>
+    <symbol id="case-orsay" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M0 3h24v15H0zM2 5v11h20V5zM9 7h2v1h2v1h2v3h-2v1h-2v1H9zM10 18h4v2h4v2H6v-2h4z"/></symbol>
     <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
     <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></symbol>
     <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
@@ -406,27 +413,64 @@
     <article class="station station-dns" id="proyecto-dns" data-station="dns" aria-labelledby="title-dns" tabindex="-1">
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
-          <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-teclea">Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a class="case-back" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
+          <div class="case-tabs">
+            <a href="#proyecto-dns" aria-current="page"><svg aria-hidden="true"><use href="#case-dns"/></svg><span>DNS y VPN</span></a>
+            <a href="#proyecto-teclea"><svg aria-hidden="true"><use href="#case-teclea"/></svg><span>Teclea.io</span></a>
+            <a href="#proyecto-orsay"><svg aria-hidden="true"><use href="#case-orsay"/></svg><span>MatiFlix</span></a>
+          </div>
         </div>
       </nav>
-      <div class="wrap station-inner">
-        <header class="station-head">
-          <div class="station-meta">
-            <span class="station-index mono">Práctica I · UDP · 2026</span>
-            <h2 id="title-dns">Índice Compuesto de Confiabilidad Parental</h2>
-            <p class="station-summary">Hice 43.840 consultas DNS y diseñé un índice de 0 a 100 para comparar filtros DNS y VPN. La eficacia del bloqueo aporta hasta 55 puntos. Los otros 45 miden precisión, consistencia, transparencia y disponibilidad.</p>
-          </div>
+      <header class="wrap station-head">
+        <div>
+          <span class="station-index">Práctica I · Universidad Diego Portales</span>
+          <h2 id="title-dns">Filtros DNS y VPN</h2>
+        </div>
+        <div>
+          <p class="station-summary"><strong>¿Un filtro que bloquea contenido adulto también frena las apuestas?</strong> Desde Chile probé 42 sitios de la lista de Subtel. DNS4EU Infantil bloqueó 40 y AdGuard Familiar, solo 2.</p>
           <div class="station-actions">
-            <a class="pill light-primary" href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe final (PDF) <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
-            <a class="text-link" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a class="case-extra" href="./assets/practica-i-matias-vigneau.pdf" target="_blank" rel="noopener noreferrer">Informe PDF <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a class="case-extra" href="https://github.com/vigneauuu/Practica_DNS_VPN" target="_blank" rel="noopener noreferrer">Código y datos <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-        </header>
+        </div>
+      </header>
+      <div class="wrap station-inner">
+        <div class="case-heading" id="indice-dns">
+          <h3>Índice de confiabilidad parental</h3>
+          <p><a href="#comparar-dns">Ver mapa de calor <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a></p>
+        </div>
+
+        <div class="weight-intro">
+          <p>Tras 43.840 consultas DNS, DNS4EU Infantil lideró el índice global de DNS con <strong>97,8 de 100</strong>. Asigné <strong>55 puntos</strong> a la eficacia del bloqueo. Con 45 o 65, el orden de los filtros DNS se mantuvo.</p>
+          <details id="dns-weights">
+            <summary>Comparar ponderaciones <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+            <div class="weight-panel">
+              <div>
+                <h4>¿Qué cambia al ajustar los pesos?</h4>
+                <p>Prioricé el bloqueo de contenido adulto, apuestas y armas. Reservé 15 puntos para medir los bloqueos indebidos de portales educativos y repartí el resto entre consistencia, transparencia y disponibilidad.</p>
+                <p>La correlación de rangos fue perfecta (ρ de Spearman = 1). AdGuard Familiar conservó el tercer puesto, pero pasó de la banda B a la C al priorizar el bloqueo.</p>
+                <a href="./assets/practica-i-matias-vigneau.pdf#page=15" target="_blank" rel="noopener noreferrer">Tabla 5 · Cálculo y bandas · PDF p. 15</a>
+              </div>
+              <div id="weight-comparison" hidden>
+                <label for="weight-profile">Perfil DNS</label>
+                <select id="weight-profile"></select>
+                <table>
+                  <caption class="sr-only">Ponderaciones y puntaje global del perfil DNS con tres repartos de 100 puntos.</caption>
+                  <thead><tr><th scope="col">Factor</th><th scope="col">Base</th><th scope="col">Más bloqueo</th><th scope="col">Más operación</th></tr></thead>
+                  <tbody id="weight-rows"></tbody>
+                  <tfoot><tr id="weight-scores"></tr></tfoot>
+                </table>
+                <span id="weight-readout" class="sr-only" role="status"></span>
+                <p>La base corresponde a la tabla 15. Recalculé las dos variantes con los componentes redondeados de cada perfil.</p>
+              </div>
+            </div>
+          </details>
+        </div>
 
         <div class="dns-probe-stage study-summary" id="study-summary">
           <h3>Resultados de la práctica</h3>
           <p>DNS4EU Infantil lideró la evaluación global con <strong>97,8 de 100 puntos</strong>. Al considerar solo contenido adulto, AdGuard Familiar quedó primero con <strong>98,9 puntos</strong>.</p>
-          <a href="./assets/practica-i-matias-vigneau.pdf#page=28">Ver la comparación completa en la tabla 15 (PDF)</a>
+          <a href="./assets/practica-i-matias-vigneau.pdf#page=28" target="_blank" rel="noopener noreferrer">Ver la comparación completa en la tabla 15 (PDF)</a>
         </div>
         <section class="dns-probe-stage study" hidden aria-label="Índice interactivo de confiabilidad parental">
           <div class="study-head">
@@ -435,9 +479,9 @@
               <button type="button" data-study="vpn" aria-pressed="false">VPN</button>
               <button type="button" data-study="proxy" aria-pressed="false">Proxies</button>
             </div>
-            <div class="study-options" id="study-metric" role="group" aria-label="Alcance del índice">
-              <button type="button" data-score="trust" aria-pressed="true">Global</button>
-              <button type="button" data-score="adultTrust" aria-pressed="false">Solo contenido adulto</button>
+            <div class="rank-order" id="study-metric" role="group" aria-label="Alcance del índice">
+              <button type="button" data-score="trust" aria-controls="index-dial study-chart" aria-pressed="true">Global</button>
+              <button type="button" data-score="adultTrust" aria-controls="index-dial study-chart" aria-pressed="false">Solo contenido adulto</button>
             </div>
           </div>
           <div class="study-body">
@@ -449,23 +493,17 @@
                   <button type="button" data-step="1" aria-label="Perfil siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
                 </div>
                 <div class="dial-face" aria-hidden="true">
-                  <svg viewBox="0 0 320 240" fill="none">
-                    <defs>
-                      <linearGradient id="dial-gradient">
-                        <stop stop-color="#bc1c31"/><stop offset=".53" stop-color="#ff4952"/><stop offset="1" stop-color="#ffaba1"/>
-                      </linearGradient>
-                    </defs>
+                  <svg viewBox="0 0 320 222" fill="none" focusable="false">
                     <g id="dial-scale"></g>
-                    <path class="dial-base" d="M 53.48 211.5 A 123 123 0 1 1 266.52 211.5" />
-                    <path id="dial-progress" pathLength="100" d="M 53.48 211.5 A 123 123 0 1 1 266.52 211.5" />
-                    <g id="dial-pin"><circle cx="160" cy="27" r="6" /></g>
+                    <g id="dial-pin"><path d="M160 22l10 12-10 12-10-12z"/></g>
                   </svg>
                   <div class="dial-value">
-                    <span class="mono">Índice / 100</span>
+                    <span class="mono" id="dial-metric"></span>
                     <strong id="dial-score"></strong>
                     <span id="dial-band"></span>
                   </div>
                 </div>
+                <p class="dial-alternate"><span id="dial-other-name"></span> <b id="dial-other-score" class="mono"></b></p>
                 <span class="sr-only" role="status" id="dial-announcement"></span>
                 <div class="dial-breakdown">
                   <p class="mono"><span>Factor · peso</span> <span>Valor medido</span></p>
@@ -479,27 +517,44 @@
               </div>
             </div>
             <div class="study-plot">
-              <div class="study-caption mono"><span id="study-unit"></span><span id="study-sample"></span></div>
+              <div class="study-heading">
+                <div class="study-caption mono"><span id="study-unit"></span><span id="study-sample"></span></div>
+                <a class="study-key" href="./assets/practica-i-matias-vigneau.pdf#page=29" target="_blank" rel="noopener noreferrer">Figura 12 · PDF p. 29 <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+              </div>
               <ul id="study-chart" aria-labelledby="study-unit"></ul>
               <p id="study-bands"><span><b>A</b> alta ≥ 80</span><span><b>B</b> moderada-alta ≥ 60</span><span><b>C</b> limitada ≥ 40</span><span><b>D</b> insuficiente &lt; 40</span></p>
               <p id="study-explanation" role="status"></p>
-              <a id="study-source" href="./assets/practica-i-matias-vigneau.pdf#page=28" target="_blank" rel="noopener noreferrer">Tabla 15 · pág. 26</a>
+              <a id="study-source" href="./assets/practica-i-matias-vigneau.pdf#page=28" target="_blank" rel="noopener noreferrer">Tabla 15 · PDF p. 28</a>
             </div>
           </div>
           <div class="dns-evidence-foot">
             <span id="study-note"></span>
-            <a href="./assets/practica-i-matias-vigneau.pdf#page=29" target="_blank" rel="noopener noreferrer">Leer conclusiones <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a href="./assets/practica-i-matias-vigneau.pdf#page=29" target="_blank" rel="noopener noreferrer">Conclusiones · PDF p. 29 <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
         </section>
 
-        <details class="bench-details details-light" id="comparar-dns" hidden>
+        <details class="bench-details" id="comparar-dns" hidden>
           <summary>
-            <span>Comparar bloqueos por categoría · 8 filtros DNS y 2 referencias</span>
+            <span>Mapa de calor · Bloqueos por categoría</span>
             <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
           </summary>
           <div id="dns-explorer">
+            <div class="dns-matrix-wrap">
+              <div class="dns-matrix-head">
+                <h3>Porcentaje de bloqueo</h3>
+                <span class="mono dns-matrix-note">Elige una celda para comparar ese filtro y esa categoría.</span>
+              </div>
+              <div class="heat-key mono" aria-hidden="true">0 %<i></i>100 %</div>
+              <div class="dns-table-scroll" role="region" aria-label="Matriz de bloqueos por perfil y categoría">
+                <table class="dns-matrix" id="dns-matrix">
+                  <caption class="sr-only">Proporción de dominios bloqueados por ocho filtros parentales, Quad9 Seguro y el DNS del ISP chileno en seis categorías del estudio.</caption>
+                  <thead><tr id="dns-matrix-cols"></tr></thead>
+                  <tbody id="dns-matrix-body"></tbody>
+                </table>
+              </div>
+            </div>
             <div class="dns-query-bar">
-              <h3 class="dns-query-label mono">Compara los bloqueos por categoría</h3>
+              <h3 class="dns-query-label">Elige una muestra</h3>
               <div class="dns-cat-tabs" id="dns-cat-tabs" role="group" aria-label="Elegir categoría de dominios"></div>
               <p class="dns-query-note" id="dns-query-note" aria-live="polite"></p>
             </div>
@@ -507,7 +562,7 @@
             <div class="dns-compare-cards">
               <section class="probe-card probe-a" aria-label="Perfil A">
                 <div class="probe-head">
-                  <label class="mono" for="dns-select-a">Perfil A</label>
+                  <label class="mono" for="dns-select-a">Perfil A <span class="probe-category"></span></label>
                   <select id="dns-select-a" aria-label="Seleccionar primer perfil DNS"></select>
                 </div>
                 <div class="probe-body" id="dns-probe-a" aria-live="polite"></div>
@@ -517,7 +572,7 @@
 
               <section class="probe-card probe-b" aria-label="Perfil B">
                 <div class="probe-head">
-                  <label class="mono" for="dns-select-b">Perfil B</label>
+                  <label class="mono" for="dns-select-b">Perfil B <span class="probe-category"></span></label>
                   <select id="dns-select-b" aria-label="Seleccionar segundo perfil DNS"></select>
                 </div>
                 <div class="probe-body" id="dns-probe-b" aria-live="polite"></div>
@@ -526,33 +581,20 @@
 
             <div class="dns-evidence-foot">
               <span>Registros A · DNS sobre HTTPS el 26 de noviembre · ISP chileno por UDP el 9 de diciembre</span>
-              <a href="./assets/practica-i-matias-vigneau.pdf#page=19" target="_blank" rel="noopener noreferrer">Figura 4 · pág. 17</a>
+              <a href="./assets/practica-i-matias-vigneau.pdf#page=19" target="_blank" rel="noopener noreferrer">Figura 4 · PDF p. 19</a>
             </div>
           </div>
           <div class="dns-full-dossier">
             <div class="dns-matrix-head" id="dns-comparison-label"></div>
             <div class="dns-diff-grid" id="dns-diff-grid" aria-live="polite"></div>
-
-            <div class="dns-matrix-wrap">
-              <div class="dns-matrix-head">
-                <span class="mono">Dominios bloqueados / evaluables</span>
-                <span class="mono dns-matrix-note">Elige una fila para cambiar el perfil B</span>
-              </div>
-              <div class="dns-table-scroll">
-                <table class="dns-matrix" id="dns-matrix">
-                  <caption class="sr-only">Proporción de dominios bloqueados por ocho filtros parentales, Quad9 Seguro y el DNS del ISP chileno en seis categorías del estudio.</caption>
-                  <thead><tr id="dns-matrix-cols"></tr></thead>
-                  <tbody id="dns-matrix-body"></tbody>
-                </table>
-              </div>
-            </div>
           </div>
         </details>
-        <details class="bench-details details-light">
+        <details class="bench-details">
           <summary>
             <span>Cómo medí el filtrado y calculé el índice</span>
             <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
           </summary>
+          <p class="dns-page-note">Los enlaces indican la página del visor PDF. Si buscas por el número impreso al pie, réstale dos.</p>
           <dl class="details-grid dns-method">
             <div>
               <dt class="mono">01 · Depuré la muestra</dt>
@@ -570,246 +612,323 @@
           <div class="dns-index">
             <h3>¿Bloqueo DNS o error web?</h3>
             <p>Ningún perfil bloqueó los portales universitarios evaluables. En una prueba aparte, cinco de nueve enlaces educativos devolvieron errores HTTP incluso sin filtro parental. Por eso distinguí la respuesta del DNS del acceso a cada página.</p>
-            <a href="./assets/practica-i-matias-vigneau.pdf#page=20" target="_blank" rel="noopener noreferrer">Prueba educativa · pág. 18</a>
+            <a href="./assets/practica-i-matias-vigneau.pdf#page=20" target="_blank" rel="noopener noreferrer">Prueba educativa · PDF p. 20</a>
           </div>
           <div class="dns-index">
-            <h3>Índice compuesto de confiabilidad parental</h3>
-            <p>Asigné un 55 % a la eficacia del bloqueo, un 15 % a la precisión en sitios educativos y un 10 % a cada uno de los otros tres factores (consistencia, transparencia y disponibilidad). Un servicio puede sumar hasta 35 puntos sin bloquear contenido, por su precisión, consistencia y disponibilidad. Al probar otras dos distribuciones de pesos, el orden de los perfiles se mantuvo.</p>
-            <a href="./assets/practica-i-matias-vigneau.pdf#page=15" target="_blank" rel="noopener noreferrer">Cálculo y bandas · pág. 13</a>
-            <a href="./assets/practica-i-matias-vigneau.pdf#page=25" target="_blank" rel="noopener noreferrer">Pruebas de red · pág. 23</a>
+            <h3>Alcance de los resultados</h3>
+            <p>Medí desde una conexión residencial chilena. Los resultados describen esa red y los dominios de la muestra. Las dos rondas miden consistencia a corto plazo. Para comparar las VPN usé un grupo común de 15 dominios, por lo que sus puntajes solo se comparan entre sí.</p>
+            <a href="./assets/practica-i-matias-vigneau.pdf#page=25" target="_blank" rel="noopener noreferrer">Pruebas de red · PDF p. 25</a>
           </div>
         </details>
+
+        <div class="case-end">
+          <a class="case-back" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
+          <a class="case-next" href="#proyecto-teclea"><span>Siguiente proyecto</span><strong>Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></strong></a>
+        </div>
       </div>
     </article>
 
     <article class="station station-teclea" id="proyecto-teclea" data-station="teclea" aria-labelledby="title-teclea" tabindex="-1">
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
-          <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-orsay">MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a class="case-back" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
+          <div class="case-tabs">
+            <a href="#proyecto-dns"><svg aria-hidden="true"><use href="#case-dns"/></svg><span>DNS y VPN</span></a>
+            <a href="#proyecto-teclea" aria-current="page"><svg aria-hidden="true"><use href="#case-teclea"/></svg><span>Teclea.io</span></a>
+            <a href="#proyecto-orsay"><svg aria-hidden="true"><use href="#case-orsay"/></svg><span>MatiFlix</span></a>
+          </div>
         </div>
       </nav>
-      <div class="wrap station-inner">
-        <header class="station-head">
-          <div class="station-meta">
-            <div class="kicker-row">
-              <span class="station-index mono">Aplicación web · Mecanografía</span>
-              <span class="keycap-deco mono" aria-hidden="true"><kbd class="deco-cap anchor">f</kbd><kbd class="deco-cap anchor">j</kbd><kbd class="deco-cap">ñ</kbd></span>
-            </div>
-            <h2 id="title-teclea" tabindex="-1">Teclea.io</h2>
-            <p class="station-summary">Desarrollé una escuela de mecanografía en español con una guía de manos que se ajusta al teclado físico, pruebas de velocidad y duelos en vivo. Prueba una lección aquí.</p>
-          </div>
+      <header class="wrap station-head">
+        <div>
+          <span class="station-index">Mecanografía · Proyecto personal</span>
+          <h2 id="title-teclea">Teclea.io</h2>
+        </div>
+        <div>
+          <p class="station-summary">Creé <strong>18 clases en español</strong> para escribir sin mirar el teclado. También puedes medir tu velocidad y competir en duelos 1v1 desde el computador.</p>
           <div class="station-actions">
-            <a class="pill primary" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a class="case-extra" href="https://teclea-io.vercel.app" target="_blank" rel="noopener noreferrer">Abrir Teclea.io <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            <a class="case-extra" href="https://github.com/vigneauuu/teclea-io" target="_blank" rel="noopener noreferrer">Código <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
           </div>
-        </header>
+        </div>
+      </header>
+      <div class="wrap station-inner">
+        <div class="case-heading" id="leccion">
+          <h3>Prueba una lección</h3>
+          <p>Escribe la frase con tu teclado; la guía te muestra qué dedo usar.</p>
+        </div>
 
         <div class="teclea-stage">
-          <!-- Gesto principal directo en el flujo: lección interactiva + guía real de dedo -->
-          <div class="typing-bench" id="typing-bench">
+          <section class="typing-bench" id="typing-bench" aria-label="Práctica de mecanografía" hidden>
             <div class="demo-head">
-              <span class="mono demo-tag">Lección en curso</span>
-              <div class="typing-stats mono" aria-live="off">
-                <span><strong id="typing-wpm">0</strong> ppm</span>
-                <span><strong id="typing-acc">100%</strong></span>
-                <span class="finger-pill" id="typing-finger">Medio izq.</span>
+              <span class="demo-tag" id="typing-phrase"></span>
+              <div class="typing-stats">
+                <span><strong id="typing-wpm">0</strong> <abbr title="Palabras por minuto">ppm</abbr></span>
+                <span><strong id="typing-acc">100%</strong> precisión</span>
               </div>
             </div>
 
             <label class="typing-surface" for="typing-input">
-              <input id="typing-input" class="typing-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe la línea de muestra de Teclea.io">
-              <div class="typing-line mono" id="typing-line" aria-hidden="true"></div>
+              <input id="typing-input" class="typing-input" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe la frase" aria-describedby="typing-line">
+              <span class="typing-line" id="typing-line"></span>
+              <span class="typing-progress-track" aria-hidden="true"><span id="typing-progress"></span></span>
             </label>
 
-            <div class="typing-progress-track" aria-hidden="true"><span id="typing-progress"></span></div>
+            <div class="typing-desk">
+              <div class="finger-guide" id="finger-guide">
+                <div class="next-key" aria-live="polite">
+                  <span id="typing-key" aria-hidden="true"></span>
+                  <span id="typing-finger"></span>
+                </div>
+              </div>
+              <div class="mini-keyboard" id="mini-keyboard" role="group" aria-label="Teclado en pantalla"></div>
+            </div>
 
-            <!-- Guía visual de dedos (mano izquierda · pulgar · mano derecha) -->
-            <div class="finger-guide" id="finger-guide" aria-hidden="true"></div>
-
-            <div class="mini-keyboard" id="mini-keyboard" aria-hidden="true"></div>
-
+            <button type="button" id="watch-class" class="mini-btn" hidden>Ver la clase en video</button>
             <div class="demo-foot">
-              <span class="typing-status" id="typing-status" aria-live="polite">18 clases progresivas, test libre y duelos 1v1.</span>
+              <span class="typing-status" id="typing-status" role="status"></span>
               <div class="demo-controls">
-                <button type="button" class="mini-btn" id="typing-next">Otra frase</button>
-                <button type="button" class="mini-btn icon-only" id="typing-reset" aria-label="Reiniciar línea"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+                <button type="button" class="mini-btn" id="typing-reset" aria-label="Reiniciar frase" title="Reiniciar frase"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+                <button type="button" class="mini-btn" id="typing-next">Otra frase <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
               </div>
             </div>
-          </div>
-
-          <figure class="device-frame app-frame">
-            <img src="./assets/teclea-clase.webp" width="1280" height="906" alt="Captura real de Teclea.io en la clase 1 de mecanografía, con manos vectoriales indicando el dedo derecho sobre la tecla J en teclado español latinoamericano." decoding="async">
-            <figcaption class="frame-caption">
-              <span>Clase 1 de Teclea.io · Colores adaptados al portafolio</span>
-              <span class="mono">teclea-io.vercel.app</span>
-            </figcaption>
-          </figure>
+          </section>
         </div>
 
-        <details class="bench-details details-dark">
+        <section class="teclea-gallery" aria-labelledby="teclea-gallery-title">
+          <header class="case-heading">
+            <h3 id="teclea-gallery-title">La aplicación en uso</h3>
+            <p>Grabé la versión de escritorio en local con dos cuentas de prueba y pulsaciones automatizadas.</p>
+          </header>
+          <div class="teclea-picker" role="group" aria-label="Vistas de Teclea.io" hidden>
+            <button type="button" aria-pressed="true" aria-controls="teclea-class">Clase 1</button>
+            <button type="button" aria-pressed="false" aria-controls="teclea-duel">Duelo 1v1</button>
+            <button type="button" aria-pressed="false" aria-controls="teclea-progress">Progreso</button>
+          </div>
+          <figure class="teclea-preview" id="teclea-class">
+            <video controls playsinline muted preload="none" width="1280" height="950" data-poster="./assets/teclea/clase.webp"
+              src="./assets/teclea/clase.mp4" aria-label="Clase 1 de Teclea.io. Las manos guían la escritura de F, J y espacio. Al terminar aparece el gráfico de velocidad."></video>
+            <figcaption>
+              <h4>Encontrar las teclas sin mirar</h4>
+              <p>La primera clase empieza con el relieve de la F y la J. Dibujé las manos en SVG para mostrar qué dedo mover. La guía se ajusta a la forma del teclado y a la distribución de sus símbolos.</p>
+              <a class="case-extra" href="./assets/teclea/clase.mp4" target="_blank" rel="noopener noreferrer">Abrir video de la clase <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </figcaption>
+          </figure>
+          <figure class="teclea-preview" id="teclea-duel">
+            <video controls playsinline muted preload="none" width="1280" height="950" data-poster="./assets/teclea/duelo.webp"
+              src="./assets/teclea/duelo.mp4" aria-label="Dos sesiones compiten en la misma sala desde la cuenta atrás hasta el resultado. La grabación está acelerada tres veces."></video>
+            <figcaption>
+              <h4>Dos teclados, una carrera</h4>
+              <p>Los jugadores entran con un código y reciben el mismo texto. Para que ambos vean el mismo resultado, el servidor sincroniza la salida, valida las pulsaciones y decide quién ganó.</p>
+              <a class="case-extra" href="./assets/teclea/duelo.mp4" target="_blank" rel="noopener noreferrer">Abrir video del duelo (3×) <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </figcaption>
+          </figure>
+          <figure class="teclea-preview" id="teclea-progress">
+            <a href="./assets/teclea/progreso.webp" target="_blank" rel="noopener noreferrer" class="teclea-screen">
+              <img src="./assets/teclea/progreso.webp" width="1280" height="950" loading="lazy" decoding="async" alt="Ampliar la pantalla de progreso con la primera clase aprobada y el historial de intentos.">
+            </a>
+            <figcaption>
+              <h4>De la primera tecla al párrafo</h4>
+              <p>Organicé el curso en siete unidades. Cada clase se desbloquea al alcanzar la meta de precisión de la anterior. El historial permite comparar el ritmo y los aciertos de cada intento.</p>
+              <a class="case-extra" href="./assets/teclea/progreso.webp" target="_blank" rel="noopener noreferrer">Ampliar captura <svg class="icon" aria-hidden="true"><use href="#arrow-up-right"/></svg></a>
+            </figcaption>
+          </figure>
+        </section>
+
+        <p class="teclea-credit">Definí el alcance y la arquitectura (JavaScript sin framework, Vercel y Turso). Usé asistentes de IA para implementar y exigí pruebas antes de publicar.</p>
+        <details class="bench-details">
           <summary>
-            <span>Cómo está construido · arquitectura, seguridad y duelos 1v1</span>
+            <span>Arquitectura y pruebas</span>
             <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
           </summary>
           <dl class="details-grid">
             <div>
-              <dt class="mono">Frontend sin peso extra</dt>
-              <dd>Módulos ES nativos, Web Audio API y manos SVG calibradas a teclados ISO/ANSI en español, incluyendo capas Shift, AltGr y teclas muertas.</dd>
+              <dt>En el navegador</dt>
+              <dd>JavaScript actualiza la tecla, el dedo y los aciertos sin esperar al servidor. Separé la posición física de cada tecla del carácter escrito para reconocer combinaciones con Shift, AltGr y tildes.</dd>
             </div>
             <div>
-              <dt class="mono">Datos y sesiones</dt>
-              <dd>API serverless en Vercel con Turso (libSQL/SQLite), contraseñas con scrypt, cookies HttpOnly, protección CSRF, CSP estricta y paso automático desde modo invitado.</dd>
+              <dt>En el servidor</dt>
+              <dd>La API en Node.js corre en Vercel. En los duelos agrupé las pulsaciones en envíos con un temporizador de 140 ms y consulto el avance del rival aproximadamente una vez por segundo.</dd>
             </div>
             <div>
-              <dt class="mono">Duelos 1v1</dt>
-              <dd>Salas por código de 6 caracteres con cuenta atrás sincronizada, textos en español y validación de pulsaciones en servidor.</dd>
+              <dt>Datos y validación</dt>
+              <dd>Uso Turso en producción y SQLite en local. El proyecto incluye <a href="https://github.com/vigneauuu/teclea-io/tree/main/cloud/tests" target="_blank" rel="noopener noreferrer">17 pruebas unitarias y de API</a>. Con <a href="https://github.com/vigneauuu/teclea-io/blob/main/tests/e2e.spec.mjs" target="_blank" rel="noopener noreferrer">Playwright</a> pruebo el registro, una clase y un duelo entre dos sesiones independientes de Chromium. La integración continua corre en <a href="https://github.com/vigneauuu/teclea-io/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer">GitHub Actions</a>.</dd>
             </div>
           </dl>
         </details>
+
+        <div class="case-end">
+          <a class="case-back" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
+          <a class="case-next" href="#proyecto-orsay"><span>Siguiente proyecto</span><strong>MatiFlix <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></strong></a>
+        </div>
       </div>
     </article>
 
     <article class="station station-orsay" id="proyecto-orsay" data-station="orsay" aria-labelledby="title-orsay" tabindex="-1">
       <nav class="case-nav" aria-label="Cambiar de proyecto">
         <div class="wrap">
-          <a href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
-          <a href="#proyecto-dns">Investigación <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></a>
+          <a class="case-back" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
+          <div class="case-tabs">
+            <a href="#proyecto-dns"><svg aria-hidden="true"><use href="#case-dns"/></svg><span>DNS y VPN</span></a>
+            <a href="#proyecto-teclea"><svg aria-hidden="true"><use href="#case-teclea"/></svg><span>Teclea.io</span></a>
+            <a href="#proyecto-orsay" aria-current="page"><svg aria-hidden="true"><use href="#case-orsay"/></svg><span>MatiFlix</span></a>
+          </div>
         </div>
       </nav>
+      <header class="wrap station-head">
+        <div>
+          <span class="station-index">Jellyfin en Linux · Proyecto personal</span>
+          <h2 id="title-orsay">MatiFlix</h2>
+        </div>
+        <div>
+          <p class="station-summary">Mi <strong>Samsung Orsay</strong> fallaba al reproducir video por HLS. Preparé los archivos en mi PC con Linux y adapté el cliente de Jellyfin para reproducirlos directamente desde la red de casa.</p>
+          <div class="station-actions">
+            <a class="case-extra" href="#recorrido">Cómo llega el video a la tele <svg class="icon" aria-hidden="true"><use href="#arrow-down"/></svg></a>
+          </div>
+        </div>
+      </header>
       <div class="wrap station-inner">
-        <header class="station-head">
-          <div class="station-meta">
-            <span class="station-index mono">MatiFlix · Hardware y red local</span>
-            <h2 id="title-orsay">MatiFlix · Mi TV antigua, de nuevo en uso</h2>
-            <p class="station-summary">Adapté un cliente para mi Samsung Orsay y lo conecté a Jellyfin. Ahora puedo ver las películas y series de mi PC en la tele, con audio dual y subtítulos, por la red local.</p>
+        <figure class="tv-frame" id="televisor" aria-label="Demostración de la interfaz de MatiFlix">
+          <div class="tv-set">
+            <button type="button" class="tv-viewport" aria-label="Ampliar la vista de MatiFlix" aria-haspopup="dialog">
+              <img loading="lazy" id="orsay-image" src="./assets/orsay-catalogo-real.svg" width="1280" height="720" alt="Vista de demostración de MatiFlix con carátulas de las películas del catálogo original." decoding="async">
+            </button>
+            <div class="tv-bezel" aria-hidden="true">SAMSUNG</div>
           </div>
-        </header>
-
-        <!-- Gesto principal: cine en casa interactivo (catálogo, series y audio/subtítulos) -->
-        <figure class="device-frame tv-frame orsay-cinema-stage">
-          <div class="tv-viewport">
-            <img id="orsay-image" src="./assets/orsay-catalogo-real.svg" width="1280" height="720" alt="Vista de demostración de MatiFlix con carátulas de las películas del catálogo original." decoding="async">
-          </div>
-          <figcaption class="tv-bar">
-            <div class="remote-cluster">
-              <div class="remote-switch" role="group" aria-label="Vista de pantalla Orsay">
-                <button type="button" class="remote-btn" data-orsay="catalogo" aria-pressed="true">Películas</button>
-                <button type="button" class="remote-btn" data-orsay="series" aria-pressed="false">Series</button>
-                <button type="button" class="remote-btn" data-orsay="idioma" aria-pressed="false">Audio y subtítulos</button>
-              </div>
-              <span class="remote-keys" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <figcaption class="tv-control">
+            <div class="tv-indicator">
+              <span>Control remoto</span>
+              <span id="tv-count">01 / 03</span>
             </div>
-            <span class="ref-caption">Interfaz de MatiFlix · recreación con carátulas recuperadas</span>
+            <div class="remote-switch" role="group" aria-label="Vista de MatiFlix">
+              <button type="button" data-orsay="catalogo" aria-pressed="true">
+                <svg aria-hidden="true" viewBox="0 0 20 18"><path d="M1 1h18v16H1zM3 3v2h2V3zm4 0v5h6V3zm8 0v2h2V3zM3 8v2h2V8zm12 0v2h2V8zM3 13v2h2v-2zm4-3v5h6v-5zm8 3v2h2v-2z"/></svg>
+                Películas
+              </button>
+              <button type="button" data-orsay="series" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 20 18"><path d="M1 4h18v12H1zm2 2v8h14V6zM4 0h12v2H4zm4 7h2v1h2v1h2v2h-2v1h-2v1H8z"/></svg>
+                Series
+              </button>
+              <button type="button" data-orsay="idioma" aria-pressed="false" aria-label="Audio y subtítulos">
+                <svg aria-hidden="true" viewBox="0 0 20 18"><path d="M1 1h18v13H9v2H7v2H5v-4H1zm2 2v9h14V3zm2 2h3v2H5zm5 0h5v2h-5zM5 8h7v2H5zm9 0h1v2h-1z"/></svg>
+                <span>Audio <span class="tv-more">y subtítulos</span></span>
+              </button>
+            </div>
+            <p class="tv-hint" role="status">Con las flechas del control de la tele recorro las películas. Pulso OK para abrir una ficha.</p>
+            <button class="tv-open" type="button" aria-haspopup="dialog">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M0 6V0h6v2H2v4zm10-6h6v6h-2V2h-4zm4 10h2v6h-6v-2h4zm-14 0h2v4h4v2H0z"/></svg>
+              Ampliar pantalla
+            </button>
+            <small>Recreación interactiva de los menús con las carátulas originales.</small>
           </figcaption>
         </figure>
 
-        <!-- Recorrido limpio de principio a fin: de archivo local al televisor -->
-        <figure class="orsay-arch" aria-labelledby="orsay-arch-title">
-          <figcaption class="arch-head mono">
-            <span id="orsay-arch-title">Recorrido · de archivo local al televisor</span>
-            <span class="arch-legend" aria-hidden="true">
-              <span class="arch-key"><i class="line-solid"></i>Flujo diario</span>
-              <span class="arch-key"><i class="line-dashed"></i>Instalación única</span>
-            </span>
+        <dialog class="tv-dialog" aria-label="Vistas ampliadas de MatiFlix">
+          <div class="tv-enlarged">
+            <img width="1280" height="720" alt="">
+          </div>
+          <div class="tv-toolbar">
+            <button type="button" data-channel="-1" aria-label="Vista anterior"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg></button>
+            <span role="status"></span>
+            <button type="button" data-channel="1" aria-label="Vista siguiente"><svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></button>
+            <button type="button" class="tv-zoom" aria-label="Ver detalles" aria-pressed="false">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10h6"/><path class="tv-plus" d="M10 7v6"/></svg>
+            </button>
+            <button type="button" class="tv-close" aria-label="Cerrar pantalla ampliada" autofocus>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
+            </button>
+          </div>
+        </dialog>
+
+        <figure class="orsay-arch" id="recorrido" aria-labelledby="orsay-arch-title">
+          <figcaption class="case-heading">
+            <h3 id="orsay-arch-title">Del archivo a la pantalla</h3>
+            <p>Elige una etapa para ver cómo llega una película de mi PC a la tele.</p>
           </figcaption>
-
-          <ol class="arch-pipeline" aria-label="Flujo técnico de Jellyfin en Samsung Orsay">
-            <li class="arch-node">
-              <div class="arch-node-top">
-                <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-media"/></svg></span>
-                <span class="arch-step mono">01 · Preparación</span>
+          <div class="signal-route">
+            <ol class="signal-stops" aria-label="Etapas de reproducción">
+              <li>
+                <button type="button" aria-controls="signal-media" aria-pressed="true">
+                  <svg aria-hidden="true" viewBox="0 0 44 32">
+                    <path fill="#08091b" d="M5 7h3V5h28v2h3v20h-3v2H8v-2H5z"/>
+                    <path fill="#985069" d="M7 8h30v18H7z"/>
+                    <path fill="#ff946c" d="M7 7h30v17H7z"/>
+                    <path fill="#ffdeb2" d="M7 7h30v2H7zM9 10h2v2H9zm5 0h2v2h-2zm5 0h2v2h-2zm5 0h2v2h-2zm5 0h2v2h-2zm5 0h1v2h-1zM9 20h2v2H9zm5 0h2v2h-2zm5 0h2v2h-2zm5 0h2v2h-2zm5 0h2v2h-2zm5 0h1v2h-1z"/>
+                    <path fill="#462242" d="M9 13h26v6H9zM15 10h14v12H15z"/>
+                    <path fill="#fff0d7" d="M20 12h2v1h2v2h2v2h-2v2h-2v1h-2z"/>
+                  </svg>
+                  Archivo
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-controls="signal-jellyfin" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 44 32">
+                    <path fill="#08091b" d="M6 6h3V4h3V2h24v2h2v22h-3v2h-3v2H6z"/>
+                    <path fill="#9a83c1" d="M8 7h3V5h3V4h22v21h-3v2H8z"/>
+                    <path fill="#594578" d="M30 8h3V6h3v18h-3v3h-3z"/>
+                    <path fill="#fcd2aa" d="M8 8h22v20H8z"/>
+                    <path fill="#372a59" d="M10 10h18v4H10zm0 6h18v4H10zm0 6h18v4H10z"/>
+                    <path fill="#c6abff" d="M12 11h6v2h-6zm0 6h6v2h-6zm0 6h6v2h-6z"/>
+                    <path fill="#79efd9" d="M24 11h2v2h-2zm0 6h2v2h-2zm0 6h2v2h-2z"/>
+                  </svg>
+                  Jellyfin
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-controls="signal-lan" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 44 32">
+                    <path fill="#08091b" d="M5 17h3V7h5v10h18V7h5v10h3v11H5z"/>
+                    <path fill="#bca1cf" d="M10 8h2v10h-2zm22 0h2v10h-2zM7 18h30v8H7z"/>
+                    <path fill="#f5d1b9" d="M7 18h30v2H7z"/>
+                    <path fill="#453361" d="M9 21h26v4H9z"/>
+                    <path fill="#ff996c" d="M10 8h2v2h-2zm22 0h2v2h-2zM29 22h4v2h-4z"/>
+                    <path fill="#71e3d0" d="M11 22h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm2-9h2v2h-2zm-3-3h2V9h4v1h2v2h-2v-1h-4v1h-2zm-3-3h2V5h3V4h4v1h3v2h2v2h-2V8h-2V7h-6v1h-2v1h-2z"/>
+                  </svg>
+                  Red local
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-controls="signal-tv" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 44 32">
+                    <path fill="#08091b" d="M3 3h38v23H26v2h7v3H11v-3h7v-2H3z"/>
+                    <path fill="#8d799e" d="M5 5h34v18H5zm14 20h6v3h-6zm-6 3h18v1H13z"/>
+                    <path fill="#401e50" d="M6 6h32v16H6z"/>
+                    <path fill="#be5879" d="M6 10h32v12H6z"/>
+                    <path fill="#ff9663" d="M6 13h32v9H6z"/>
+                    <path fill="#fff0c3" d="M25 11h5v1h2v5h-2v1h-5v-1h-2v-5h2zM9 8h2v1H9z"/>
+                    <path fill="#582f60" d="M6 13h3v2h3v-3h3v2h2v2h3v2h4v1h5v-2h3v-2h3v-1h3v8H6z"/>
+                    <path fill="#1c1839" d="M6 17h4v2h3v-3h2v4h3v-6h2v5h2v-2h3v4h3v-2h5v-2h5v5H6z"/>
+                  </svg>
+                  Televisor
+                </button>
+              </li>
+            </ol>
+            <div class="signal-detail" aria-live="polite">
+              <div id="signal-media">
+                <h4>Preparo el video con Python y FFmpeg</h4>
+                <p>Para cada idioma genero un MP4 con video H.264 de 8 bits, hasta 1080p, y una pista de audio AAC estéreo. Guardo los subtítulos en archivos SRT. Así evito la conversión a HLS, que falla en mi tele.</p>
               </div>
-              <strong>Python + FFmpeg</strong>
-              <ul class="arch-specs">
-                <li>H.264 8-bit · hasta 1080p</li>
-                <li>1 audio AAC estéreo por MP4</li>
-                <li>Subtítulos SRT + volumen TV</li>
-              </ul>
-            </li>
-
-            <li class="arch-link" aria-hidden="true">
-              <span class="arch-proto mono">MP4 · SRT</span>
-              <span class="arch-track"><i class="arch-pulse"></i></span>
-            </li>
-
-            <li class="arch-node">
-              <div class="arch-node-top">
-                <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-server"/></svg></span>
-                <span class="arch-step mono">02 · Servidor</span>
+              <div id="signal-jellyfin">
+                <h4>Organizo la biblioteca en Linux</h4>
+                <p>Jellyfin funciona como servicio de usuario con <code>systemd --user</code>. Agrupa las versiones por idioma y las temporadas, y entrega el archivo directamente al televisor.</p>
               </div>
-              <strong>Jellyfin en Linux</strong>
-              <ul class="arch-specs">
-                <li>Servicio <span class="mono">systemd --user</span></li>
-                <li>Versiones por idioma y series</li>
-                <li>Entrega directa sin HLS</li>
-              </ul>
-            </li>
-
-            <li class="arch-link" aria-hidden="true">
-              <span class="arch-proto mono">Solo LAN</span>
-              <span class="arch-track"><i class="arch-pulse"></i></span>
-            </li>
-
-            <li class="arch-node">
-              <div class="arch-node-top">
-                <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-lan"/></svg></span>
-                <span class="arch-step mono">03 · Red local</span>
+              <div id="signal-lan">
+                <h4>El video se queda en casa</h4>
+                <p>Mi tele y mi servidor están en la misma red local. La tele pide el MP4 y el SRT al servidor sin abrir puertos a Internet. Puedo sumar títulos sin reinstalar la aplicación.</p>
               </div>
-              <strong>LAN doméstica</strong>
-              <ul class="arch-specs">
-                <li>Tráfico 100 % interno</li>
-                <li>Sin puertos a Internet</li>
-                <li>Sumar títulos sin reinstalar</li>
-              </ul>
-            </li>
-
-            <li class="arch-link" aria-hidden="true">
-              <span class="arch-proto mono">Directo</span>
-              <span class="arch-track"><i class="arch-pulse"></i></span>
-            </li>
-
-            <li class="arch-node arch-node-tv">
-              <div class="arch-node-top">
-                <span class="arch-icon" aria-hidden="true"><svg class="icon"><use href="#ico-tv"/></svg></span>
-                <span class="arch-step mono">04 · Televisor</span>
-                <span class="tv-standby-led" aria-hidden="true"></span>
+              <div id="signal-tv">
+                <h4>Adapto los menús a Samsung Orsay</h4>
+                <p>El navegador de Orsay no admite Flexbox moderno ni fuentes externas. Rediseñé el catálogo y el selector de capítulos para una pantalla fija de 1920 × 1080 y el control remoto de la tele.</p>
               </div>
-              <strong>Samsung Orsay</strong>
-              <ul class="arch-specs">
-                <li>Motor fijo 1920×1080</li>
-                <li>UI propia sin flexbox</li>
-                <li>Control remoto físico</li>
-              </ul>
-            </li>
-          </ol>
-
-          <div class="arch-bypass">
-            <span class="bypass-rail left" aria-hidden="true"></span>
-            <p class="bypass-pill mono"><strong>Instalación única</strong> · HTTP local (XML + ZIP) → Widget Orsay · sin tocar firmware</p>
-            <span class="bypass-rail right" aria-hidden="true"></span>
+            </div>
+            <p class="signal-setup"><strong>Instalación única</strong> Instalé la aplicación por HTTP local con un XML y un ZIP, sin modificar el firmware de la tele.</p>
           </div>
         </figure>
 
-        <details class="bench-details details-dark">
-          <summary>
-            <span>Restricciones del televisor y preparación de medios</span>
-            <svg class="icon details-chevron" aria-hidden="true"><use href="#chevron-down"/></svg>
-          </summary>
-          <dl class="details-grid">
-            <div>
-              <dt class="mono">Motor legacy 1920×1080</dt>
-              <dd>El navegador interno de Orsay no soporta flexbox moderno ni fuentes externas. La interfaz del catálogo, fichas y selector de capítulos se reescribió para ese motor fijo.</dd>
-            </div>
-            <div>
-              <dt class="mono">Reproducción directa</dt>
-              <dd>Un flujo de audio AAC estéreo por archivo MP4 (H.264 8-bit) y subtítulos SRT limpios evitan la transcodificación HLS que falla en este modelo de televisor.</dd>
-            </div>
-            <div>
-              <dt class="mono">Reversible y solo LAN</dt>
-              <dd>Jellyfin corre como servicio de usuario en Linux limitado a la red de casa, sin modificar el firmware del televisor y sin reinstalar el widget al agregar películas nuevas.</dd>
-            </div>
-          </dl>
-        </details>
+        <div class="case-end">
+          <a class="case-back" href="#proyectos"><svg class="icon" aria-hidden="true"><use href="#arrow-left"/></svg> Proyectos</a>
+          <a class="case-next" href="#proyecto-dns"><span>Siguiente proyecto</span><strong>Filtros DNS y VPN <svg class="icon" aria-hidden="true"><use href="#arrow-right"/></svg></strong></a>
+        </div>
       </div>
     </article>
 

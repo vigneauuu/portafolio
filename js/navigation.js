@@ -83,6 +83,7 @@ export function initNavigation() {
   const menu = $('#menu');
   const toggle = $('.menu-toggle');
   const sections = [...menu.querySelectorAll('a')].map(link => [link, $(link.hash)]);
+  const skip = $('.skip-link');
   const title = document.title;
   const progress = $('.scroll-track');
   let activeCase;
@@ -131,6 +132,7 @@ export function initNavigation() {
     const next = target?.closest('article.station');
     const switchView = activeCase !== next;
     activeCase = next;
+    skip.setAttribute('href', next ? '#' + next.id : '#contenido');
     document.title = next ? $('h2', next).textContent + ' · Matías Vigneau' : title;
     if (next) document.dispatchEvent(new CustomEvent('mv-case', {detail: next.dataset.station}));
     if (target?.id === 'comparar-dns') target.open = true;

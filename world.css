@@ -1,12 +1,5 @@
 /* Un mismo ambiente de trabajo, con contraste propio para los gráficos. */
 .stack-context{max-width:74ch;color:var(--obs-muted);margin:0 0 18px;font-size:.94rem}
-.station-teclea{background-color:#14151d;background-image:radial-gradient(ellipse at 30% 18%,#bfa9ff12,transparent 65%),radial-gradient(#ffffff09 1px,transparent 1px);background-size:100% 100%,24px 24px}
-.station-orsay{background-color:#101119;background-image:radial-gradient(ellipse at 50% 32%,#ffbc9010,transparent 65%),linear-gradient(#101119,#0d0f16)}
-.station-dns{background-color:#e8e4df;background-image:linear-gradient(#15141308 1px,transparent 1px),linear-gradient(90deg,#15141308 1px,transparent 1px);background-size:32px 32px}
-.station-dns .station-head{background:#171720;color:#f8f7fb;padding:clamp(18px,3vw,36px);border-radius:10px;border:1px solid #35313d}
-.station-dns .station-head h2{color:#f8f7fb}
-.station-dns .station-head .station-summary{color:#c5c0ca}
-.station-dns .station-head .station-index,.station-dns .station-head .text-link,.station-dns .station-head #study-source{color:#ffad9f}
 
 
 

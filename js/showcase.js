@@ -8,6 +8,7 @@ export function initShowcase({ profiles, screens }) {
   const stops = [...document.querySelectorAll('[data-stop]')];
   const chapters = [...document.querySelectorAll('.world-project')];
   const cases = chapters.map(item=>item.dataset.case);
+  const stations = cases.map(name => $('#proyecto-' + name));
   const categories = ['Cambiar filtro', 'Probar teclado', 'Cambiar pantalla'];
   const tvTitles = ['Catálogo', 'Series', 'Audio y subtítulos'];
   const hints = $('.model-hint');
@@ -51,6 +52,17 @@ export function initShowcase({ profiles, screens }) {
     studio?.show(index);
     setLabel();
   }
+  // Each project and its 3D model share a selection. The router only shows
+  // the global DNS ranking, in the same order as the prerendered images.
+  stations.forEach((station, index) => {
+    station.addEventListener('mv-preview', ({detail}) => {
+      positions[index] = detail;
+      if (index === active) {
+        frame = 0;
+        setLabel();
+      }
+    });
+  });
   function interact() {
     frame=0;
     studio?.face();
@@ -67,8 +79,8 @@ export function initShowcase({ profiles, screens }) {
       },160);
       return;
     }
-    positions[active]=(positions[active]+1) % (active===0?scoreboard.length:views.length);
-    setLabel();
+    const next = (positions[active]+1) % (active===0?scoreboard.length:views.length);
+    stations[active].dispatchEvent(new CustomEvent('mv-preview', { detail: next }));
   }
   function turn(direction) {
     if (studio) return studio.rotate(direction*Math.PI/4);

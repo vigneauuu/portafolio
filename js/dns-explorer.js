@@ -1,16 +1,8 @@
-import { DNS_DEFAULTS } from '../data.js?v=e17aa8c551b9';
+import { DNS_DEFAULTS } from '../data.js?v=330f8310926f';
 import { $, escapeHTML } from './dom.js?v=eda65346e763';
 
 function formatPct(num) {
   return num.toFixed(1).replace('.', ',') + '\u00A0%';
-}
-
-function heatStyle(rate) {
-  if (rate <= 0) return 'background:#f0eeea;color:#57534e;';
-  if (rate < 15) return 'background:#fae2e3;color:#7c1419;';
-  if (rate < 55) return 'background:#ec8d91;color:#3d080b;';
-  if (rate < 95) return 'background:#cc2930;color:#ffffff;';
-  return 'background:#8f141a;color:#ffffff;';
 }
 
 export function initDnsExplorer({ categories, profiles }) {
@@ -51,7 +43,7 @@ export function initDnsExplorer({ categories, profiles }) {
 
   if (matrixCols) {
     matrixCols.innerHTML = '<th>Perfil DNS</th>' + categories
-      .map(c => `<th>${escapeHTML(c.short)}<small>${escapeHTML(c.detail)}</small></th>`)
+      .map(c => `<th scope="col"><span>${escapeHTML(c.short)}<small>${escapeHTML(c.detail)}</small></span></th>`)
       .join('');
   }
 
@@ -79,7 +71,7 @@ export function initDnsExplorer({ categories, profiles }) {
         <span class="probe-policy">${escapeHTML(scope)}</span>
       </div>
       <div class="probe-signal-row">
-        <span class="probe-signal-label mono">Índice global de confiabilidad</span>
+        <span class="probe-signal-label mono">Índice global</span>
         <code class="probe-signal mono">${prof.trust.toFixed(1).replace('.', ',')} / 100</code>
       </div>
     `;
@@ -99,6 +91,9 @@ export function initDnsExplorer({ categories, profiles }) {
       }
     }
     if (queryNote) queryNote.textContent = cat.queryNote;
+    for (const label of comparison.querySelectorAll('.probe-category')) {
+      label.textContent = cat.short + ' · ' + cat.detail;
+    }
 
     renderProbeCard(cardA, a, 'a', cat, activeCatIdx);
     renderProbeCard(cardB, b, 'b', cat, activeCatIdx);
@@ -107,14 +102,14 @@ export function initDnsExplorer({ categories, profiles }) {
       diffGrid.innerHTML = categories.map((c, idx) => `
         <div class="diff-card ${idx === activeCatIdx ? 'is-focused' : ''}">
           <div class="diff-cat"><span>${escapeHTML(c.short)}</span><small>${escapeHTML(c.detail)}</small></div>
-          <div class="diff-bar-row mono">
+          <div class="diff-bar-row mono a">
             <span class="diff-tag">A</span>
-            <div class="diff-track"><div class="diff-fill a" style="width:${a.rates[idx]}%"></div></div>
+            <div class="diff-track"><div class="diff-fill" style="width:${a.rates[idx]}%"></div></div>
             <span class="diff-val">${formatPct(a.rates[idx])}</span>
           </div>
-          <div class="diff-bar-row mono">
+          <div class="diff-bar-row mono b">
             <span class="diff-tag">B</span>
-            <div class="diff-track"><div class="diff-fill b" style="width:${b.rates[idx]}%"></div></div>
+            <div class="diff-track"><div class="diff-fill" style="width:${b.rates[idx]}%"></div></div>
             <span class="diff-val">${formatPct(b.rates[idx])}</span>
           </div>
         </div>
@@ -125,8 +120,8 @@ export function initDnsExplorer({ categories, profiles }) {
       matrixBody.innerHTML = profiles.map(prof => {
         const cls = prof.id === a.id ? 'selected-a' : prof.id === b.id ? 'selected-b' : '';
         const cells = prof.rates.map((r, i) => `
-          <td class="dns-cell ${i === activeCatIdx ? 'is-col' : ''}" style="${heatStyle(r)}">
-            <strong>${formatPct(r)}</strong>
+          <td class="dns-cell ${r >= 50 ? 'high' : ''} ${i === activeCatIdx ? 'is-col' : ''}" style="--rate:${r}%">
+            <strong>${String(r).replace('.', ',')}<span> %</span></strong>
             <small>${escapeHTML(prof.counts[i])}</small>
           </td>
         `).join('');
@@ -138,6 +133,13 @@ export function initDnsExplorer({ categories, profiles }) {
 
   const comparison = $('#comparar-dns');
   if (location.hash === '#comparar-dns') comparison.open = true;
+  // A second click on the same fragment doesn't trigger hashchange.
+  $('#indice-dns a').addEventListener('click', () => {
+    comparison.open = true;
+    if (location.hash === '#comparar-dns') {
+      requestAnimationFrame(() => comparison.scrollIntoView({ block: 'start' }));
+    }
+  });
 
   catTabs?.addEventListener('click', event => {
     const btn = event.target.closest('.dns-cat-btn');
@@ -149,11 +151,14 @@ export function initDnsExplorer({ categories, profiles }) {
   selectA.addEventListener('change', render);
   selectB.addEventListener('change', render);
   matrixBody?.addEventListener('click', event => {
+    const cell = event.target.closest('td');
     const button = event.target.closest('tr')?.querySelector('button[data-profile]');
-    if (!button || button.disabled) return;
-    selectB.value = button.dataset.profile;
+    if (!button || (button.disabled && !cell)) return;
+    if (cell) activeCatIdx = cell.cellIndex - 1;
+    const isA = button.dataset.profile === selectA.value;
+    if (!isA) selectB.value = button.dataset.profile;
     render();
-    selectB.focus({ preventScroll: true });
+    if (!event.detail) (isA ? selectA : selectB).focus({ preventScroll: true });
     selectB.closest('.dns-compare-cards').scrollIntoView({ block: 'center' });
   });
 
