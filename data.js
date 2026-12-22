@@ -1,7 +1,7 @@
 export const TYPING_LINES = [
   'cada dedo encuentra su tecla sin mirar abajo',
   'la señal cruza la red local en milisegundos',
-  'teclear con ritmo rápido en español y con tildes'
+  'teclear con ritmo en español y con tildes'
 ];
 
 export const KB_ROWS = [

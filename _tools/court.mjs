@@ -1,6 +1,6 @@
 // Node.js 22+. The same trajectory and collision functions run in the browser.
 import assert from 'node:assert/strict';
-import { heldBall, launch, project, preview, stageFor, step, swipe, STEP } from '../js/court/physics.js';
+import { launch, project, preview, stageFor, step, swipe, STEP } from '../js/court/physics.js';
 
 function play(stage, aim, start=0) {
   const ball=launch(stage,aim);
@@ -17,17 +17,6 @@ function play(stage, aim, start=0) {
 // No shot on a tap, a backward gesture, or a return to the starting point.
 for (const vector of [[0,0],[4,8],[20,-50],[-60,60]]) assert.equal(swipe(...vector),null);
 const free=stageFor('free',0), hard=stageFor('extreme',0), aim=swipe(76,98);
-assert.deepEqual(heldBall(free),{x:142,y:201});
-for (const mode of ['free','time','extreme']) {
-  for (let i=0;i<8;i++) {
-    const stage=stageFor(mode,i);
-    const {x,y}=heldBall(stage);
-    // Keep a 60px thumb target inside a narrow 290px court.
-    assert.ok(Math.min(x,480-x,y,280-y)*290/480>=30);
-    const b=launch(stage,aim);
-    assert.deepEqual(heldBall(stage,true),{x:b.x,y:b.y});
-  }
-}
 assert.deepEqual(preview(free,null),[]);
 assert.equal(preview(free,aim).length,5);
 assert.equal(preview(hard,aim).length,2);

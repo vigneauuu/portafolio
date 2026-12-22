@@ -1,5 +1,5 @@
-import { clamp, heldBall, launch, hoop, stageFor, step, swipe, STEP } from './court/physics.js?v=98d7a245b57f';
-import { createCourtArt } from './court/art.js?v=8de3b897a3e1';
+import { clamp, launch, hoop, stageFor, step, swipe, STEP } from './court/physics.js?v=9de52a4e60f3';
+import { createCourtArt } from './court/art.js?v=759a569a2288';
 import { courtSound } from './court/sound.js?v=c20c3c768295';
 
 // Keep the records for gesture-based play separate from the older control scheme.
@@ -12,7 +12,6 @@ export function initCourtDemo() {
   const id = name => document.getElementById('court-'+name);
   const canvas = id('canvas'), figure = document.getElementById('cancha');
   const panel = figure.querySelector('.arcade');
-  const origin = id('origin'), strip = id('strip');
   const modes = [...panel.querySelectorAll('[data-mode]')];
   const scenes = [...panel.querySelectorAll('[data-scene]')];
   const dialog = id('dialog'), expand = id('expand'), pause = id('pause');
@@ -37,16 +36,8 @@ export function initCourtDemo() {
     pending=last=null;
     remainder=0;
   }
-  function syncOrigin() {
-    origin.hidden=strip.hidden=!ready();
-    if (origin.hidden || pointer) return;
-    const {x,y}=heldBall(g.stage,g.aim);
-    origin.style.left=(100*x/canvas.width)+'%';
-    origin.style.top=(100*y/canvas.height)+'%';
-  }
   function refresh() {
     tip.hidden=!!(g.aim || g.attempts || g.menu);
-    syncOrigin();
     paint(g);
     queue();
   }
@@ -106,6 +97,7 @@ export function initCourtDemo() {
       menu:null,ended:false,night:document.querySelector('.intro-hero').classList.contains('night'),quiet:quiet()
     };
     canvas.inert=false;
+    tip.firstChild.textContent=mode==='extreme' ? 'Solo canastas limpias ' : 'Desliza en diagonal y suelta ';
     id('note').textContent=modes.find(b=>b.dataset.mode===mode).querySelector('small').textContent;
     hud();
     refresh();
@@ -162,7 +154,6 @@ export function initCourtDemo() {
         changeScene(scenes[next].dataset.scene);
       }
     }
-    syncOrigin();
     hud();
   }
   function update() {
@@ -231,9 +222,7 @@ export function initCourtDemo() {
     sound('throw');
     refresh();
   }
-  // Solo el círculo y la franja reservan el gesto antes de pointerdown.
-  function begin(e) {
-    if (e.pointerType==='touch' && !dialog.open && e.target===canvas) return;
+  canvas.addEventListener('pointerdown',e=>{
     if (!e.isPrimary || e.button!==0 || !ready() || pointer) return;
     canvas.focus({preventScroll:true});
     pointer={id:e.pointerId,x:e.clientX,y:e.clientY,unit:480/canvas.getBoundingClientRect().width};
@@ -242,14 +231,6 @@ export function initCourtDemo() {
     g.aim=null;
     g.from=null;
     refresh();
-  }
-  canvas.addEventListener('pointerdown',begin);
-  origin.addEventListener('pointerdown',begin);
-  strip.addEventListener('pointerdown',begin);
-  // En pantalla completa también se puede apuntar desde el espacio libre.
-  dialog.addEventListener('pointerdown',e=>{
-    if (!dialog.open || e.target.closest('canvas, button, .court-layer')) return;
-    begin(e);
   });
   function drag(e) {
     if (pointer?.id!==e.pointerId) return;
@@ -294,11 +275,6 @@ export function initCourtDemo() {
   });
   panel.addEventListener('keydown',e=>{
     if (e.key!=='Escape') return;
-    if (dialog.open) {
-      e.preventDefault();
-      dialog.close();
-      return;
-    }
     if ((g.menu && !g.ended) || (g.ended && g.menu!=='result')) {
       e.preventDefault();
       menu(null);
@@ -334,21 +310,14 @@ export function initCourtDemo() {
     });
   });
 
-  let pagePosition;
-  const help = tip.innerHTML;
-  const inlineLabel = canvas.getAttribute('aria-label');
   function sizeButton(open) {
-    canvas.setAttribute('aria-label',open
-      ? 'Básquet. Desliza desde cualquier punto y suelta. Con teclado, apunta con las flechas y lanza con Enter o espacio. Escape cierra la cancha.'
-      : inlineLabel);
-    expand.textContent = open ? 'Salir' : 'Jugar a pantalla completa';
-    tip.innerHTML = open ? 'Desliza y suelta desde cualquier punto' : help;
+    expand.title=open ? 'Reducir cancha' : 'Ampliar cancha';
+    expand.setAttribute('aria-label',expand.title);
     expand.setAttribute('aria-expanded',String(open));
   }
   expand.onclick=()=>{
     if (dialog.open) return dialog.close();
     cancelAim();
-    pagePosition={top:scrollY,hash:location.hash};
     figure.style.height=figure.offsetHeight+'px';
     dialog.append(panel);
     dialog.showModal();
@@ -360,10 +329,7 @@ export function initCourtDemo() {
     cancelAim();
     figure.style.height='';
     sizeButton(false);
-    if (pagePosition.hash === location.hash) {
-      expand.focus({preventScroll:true});
-      window.scrollTo({top:pagePosition.top,behavior:'instant'});
-    }
+    expand.focus({preventScroll:true});
   });
   window.addEventListener('hashchange',()=>{if(dialog.open) dialog.close();});
   function visibility() {

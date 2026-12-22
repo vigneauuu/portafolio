@@ -5,6 +5,7 @@ export function initCity() {
   const stars = $('.stars');
   const night = $('#night');
   const pause = $('#pause');
+  const replay = $('#replay');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   $('.scene-settings').hidden = false;
@@ -19,7 +20,7 @@ export function initCity() {
   updateClock();
   setInterval(updateClock, 15000);
 
-  for (let i = 0; i < 32; i++) {
+  for (let i = 0; i < 75; i++) {
     const star = document.createElement('i');
     star.style.left = Math.random() * 99 + '%';
     star.style.top = Math.random() * 25 + '%';
@@ -27,14 +28,28 @@ export function initCity() {
     star.style.animationDelay = (-Math.random() * 8) + 's';
     stars.append(star);
   }
-  const sky = $('.celestial');
-  // El sol y la luna son un atajo al mismo botón accesible del paisaje.
-  sky.title = night.title;
-  sky.addEventListener('click', () => night.click());
+  let introTimeout;
+  const close = () => root.classList.remove('entering');
+  const finish = () => {
+    clearTimeout(introTimeout);
+    introTimeout = setTimeout(close, 2300);
+  };
+  finish();
+  $('.welcome').onclick = close;
+  window.addEventListener('keydown', event => {
+    if (['Escape', 'Tab', 'Enter'].includes(event.key)) close();
+  });
+  window.addEventListener('hashchange', close);
+  replay.addEventListener('click', () => {
+    close();
+    if (root.classList.contains('paused')) pause.click();
+    window.scrollTo({top:0, behavior:'instant'});
+    requestAnimationFrame(() => { root.classList.add('entering'); finish(); });
+  });
   night.addEventListener('click', () => {
     const enabled = hero.classList.toggle('night');
     night.setAttribute('aria-pressed', String(enabled));
-    night.title = sky.title = enabled ? 'Volver al atardecer' : 'Ver Santiago de noche';
+    night.title = enabled ? 'Volver al atardecer' : 'Ver Santiago de noche';
   });
   pause.addEventListener('click', () => {
     const stopped = root.classList.toggle('paused');
@@ -52,9 +67,6 @@ export function initCity() {
     hero.style.removeProperty('--pan');
     hero.style.removeProperty('--rise');
   });
-  new IntersectionObserver(([entry]) => {
-    hero.classList.toggle('offscreen', !entry.isIntersecting);
-  }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
   initMusic();
 }
 

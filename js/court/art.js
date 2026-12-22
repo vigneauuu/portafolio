@@ -1,4 +1,4 @@
-import { RADIUS, FLOOR, heldBall, preview, project, hoop } from './physics.js?v=98d7a245b57f';
+import { RADIUS, FLOOR, preview, project, hoop } from './physics.js?v=9de52a4e60f3';
 
 const W = 480, H = 280, ink = '#140f2a', cream = '#fff3cc';
 const assets = ['santiago','noche','metro','piso','piso-noche','player','tree','arena','beach'];
@@ -276,14 +276,9 @@ export function createCourtArt(canvas, invalidate) {
   function load(name) {
     const img = new Image();
     img.onload = () => { images[name] = img; invalidate(); };
-    img.src = './assets/scene/'+name+'.webp';
+    img.src = './assets/scene/'+name+'.png';
   }
-  const preload = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    preload.disconnect();
-    for (const name of assets) load(name);
-  }, {rootMargin:'600px'});
-  preload.observe(canvas);
+  for(const name of assets) load(name);
   document.fonts.ready.then(invalidate);
 
   function backdrop(g,place) {
@@ -326,8 +321,10 @@ export function createCourtArt(canvas, invalidate) {
     rect(c,x-19,FLOOR+2,43,2,'#20133770');
     c.drawImage(images.player,frame*64,0,64,88,x-27,FLOOR-87-jump,64,88);
     if (g.aim) trajectory(c,g);
-    let {x:bx,y:by}=b || heldBall(g.stage,g.aim);
+    let bx=x+(g.aim ? 16 : 20), by=g.aim ? 164 : FLOOR-45;
     if (b) {
+      bx=b.x;
+      by=b.y;
       if (b.over && !g.quiet && b.y>=FLOOR-RADIUS) {
         const t=g.time-g.bounceAt;
         by=FLOOR-RADIUS-Math.min(145,b.vy*.43)*t+310*t*t;
@@ -346,14 +343,6 @@ export function createCourtArt(canvas, invalidate) {
         rect(c,p.x-3,p.y-3,8-i,8-i,g.streak>=3 ? '#ff7a36' : '#ffdb8a');
       }
       c.globalAlpha=1;
-    }
-    if (!g.attempts && !g.aim && !g.menu) {
-      // Four pixel corners hint at the starting point, clear of the ball.
-      for (const dx of [-1,1]) for (const dy of [-1,1]) {
-        const cx=bx+dx*15, cy=by+dy*15;
-        rect(c,cx,cy,-dx*6,-dy*2,cream);
-        rect(c,cx,cy,-dx*2,-dy*6,cream);
-      }
     }
     if (by < -5) {
       for(let i=0;i<=4;i++) rect(c,bx-i,28+i,i*2+1,1,'#ffba74');

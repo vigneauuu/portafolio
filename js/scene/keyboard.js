@@ -1,5 +1,3 @@
-import { sunsetMaterial } from './shade.js?v=2c94ef45c208';
-
 // MV·65. Units are in desk space. The front edge is +Z and the base rests at Y=0.
 export function makeKeyboard(THREE) {
   const group = new THREE.Group();
@@ -19,13 +17,12 @@ export function makeKeyboard(THREE) {
     ArrowLeft:'←', ArrowRight:'→', ArrowUp:'↑', ArrowDown:'↓', Space:' ', Spacebar:' ',
     Comma:',', Minus:'-', Period:'.', Semicolon:'Ñ', AltGraph:'AltGr'
   };
-  const atlasW = 2048, atlasH = 1024;
   const atlas = document.createElement('canvas');
-  atlas.width = atlasW;
-  atlas.height = atlasH;
+  atlas.width = 2048;
+  atlas.height = 1024;
   const ctx = atlas.getContext('2d');
   ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, atlasW, atlasH);
+  ctx.fillRect(0, 0, atlas.width, atlas.height);
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
 
@@ -49,7 +46,7 @@ export function makeKeyboard(THREE) {
           rgb.push(c.r * light, c.g * light, c.b * light);
           if (texture) {
             const [u,v,tw,td] = texture;
-            uv.push((u + tw * dx / w) / atlasW, 1 - (v + td * dz / d) / atlasH);
+            uv.push((u + tw * dx / w) / atlas.width, 1 - (v + td * dz / d) / atlas.height);
           } else uv.push(.99,.01);
         }
       }
@@ -83,6 +80,8 @@ export function makeKeyboard(THREE) {
       geometry.computeVertexNormals();
       const object = new THREE.Mesh(geometry, material);
       object.name = name;
+      object.castShadow = true;
+      object.receiveShadow = true;
       group.add(object);
       return object;
     }
@@ -152,16 +151,16 @@ export function makeKeyboard(THREE) {
       ctx.font = 'bold ' + (label.length > 1 ? 43 : 72) + 'px monospace';
       ctx.fillText(label, u, v+2, units*105);
       const cap = (inset, dy, brightness, texArea=null) =>
-        caps.ring(x,y+dy,z,w-inset,d-inset,Math.max(.017,.031-inset*.125),c,brightness,1,texArea);
+        caps.ring(x,y+dy,z,w-inset,d-inset,Math.max(.017,.031-inset*.125),c,brightness,2,texArea);
       cap(.004,-.134,.33);
       cap(0,-.113,.55);
       cap(.022,-.053,.75);
       cap(.038,-.017,.92);
       cap(.051,-.004,1.12);
       cap(.065,0,1.08);
-      caps.finish(false,false,1);
-      caps.ring(x,y,z,w-.065,d-.065,.031-.065*.125,c === violet ? '#ffffff' : c,1,1,tex);
-      caps.finish(false,true,1);
+      caps.finish(false,false,2);
+      caps.ring(x,y,z,w-.065,d-.065,.031-.065*.125,c === violet ? '#ffffff' : c,1,2,tex);
+      caps.finish(false,true,2);
       if (home) caps.part(x,y,z+.066,.078,.006,.012,'#784a37',.006);
       keys.set(label.toLowerCase(), {start,end:caps.xyz.length,down:null});
       place+=units;
@@ -170,7 +169,8 @@ export function makeKeyboard(THREE) {
 
   const map = new THREE.CanvasTexture(atlas);
   map.colorSpace = THREE.SRGBColorSpace;
-  const plastic = sunsetMaterial(THREE,{map,specular:0x241d30,shininess:16});
+  map.anisotropy = 4;
+  const plastic = new THREE.MeshStandardMaterial({vertexColors:true,map,roughness:.71});
   base.mesh(plastic,'Chasis');
   const movable = caps.mesh(plastic,'Teclas');
   lamps.mesh(new THREE.MeshBasicMaterial({vertexColors:true}),'Indicadores');
@@ -185,12 +185,12 @@ export function makeKeyboard(THREE) {
     active.add(cap);
     return true;
   };
-  group.userData.tick = (time, quiet) => {
+  group.userData.tick = time => {
     if (!active.size) return false;
     let moved = false;
     for (const cap of active) {
       if (cap.down === null) cap.down = time;
-      const dt = quiet ? .232 : Math.max(0,time - cap.down);
+      const dt = Math.max(0,time - cap.down);
       const dip = dt < .072 ? 1 : Math.pow(Math.max(0,1-(dt-.072)/.16),2);
       if (dt >= .232) active.delete(cap);
       if (cap.dip === dip) continue;
@@ -202,7 +202,7 @@ export function makeKeyboard(THREE) {
       moved = true;
     }
     if (moved) position.needsUpdate = true;
-    return active.size > 0;
+    return moved;
   };
   return group;
 }

@@ -7,16 +7,16 @@ import {
   DNS_CATEGORIES,
   DNS_PROFILES,
   ORSAY_VIEWS
-} from './data.js?v=330f8310926f';
+} from './data.js?v=e17aa8c551b9';
 import { $, bindCopy } from './js/dom.js?v=eda65346e763';
-import { initCity } from './js/city.js?v=3996abb366e6';
-import { initShowcase } from './js/showcase.js?v=87a2958edf94';
-import { initTypingDemo } from './js/typing-demo.js?v=fb4faa4d756d';
-import { initDnsExplorer } from './js/dns-explorer.js?v=240efd85fb08';
-import { initStudyResults } from './js/study-results.js?v=ca6f132e393e';
-import { initOrsayViewer } from './js/orsay-viewer.js?v=0289a2630a1e';
-import { initCourtDemo } from './js/court-demo.js?v=c80a36f10767';
-import { initNavigation } from "./js/navigation.js?v=a4ed354d3ee5";
+import { initCity } from './js/city.js?v=d6e92fd3c3af';
+import { initShowcase } from './js/showcase.js?v=97e83b9f141d';
+import { initTypingDemo } from './js/typing-demo.js?v=0285ef3f0574';
+import { initDnsExplorer } from './js/dns-explorer.js?v=f5afb0e0257d';
+import { initStudyResults } from './js/study-results.js?v=978fadf02b89';
+import { initOrsayViewer } from './js/orsay-viewer.js?v=9cb4b08da72a';
+import { initCourtDemo } from './js/court-demo.js?v=54dbc6b0c263';
+import { initNavigation } from "./js/navigation.js?v=31f46910b3e2";
 
 initStudyResults();
 initDnsExplorer({ categories: DNS_CATEGORIES, profiles: DNS_PROFILES });
@@ -34,3 +34,4 @@ initShowcase({ profiles: DNS_PROFILES, screens: ORSAY_VIEWS });
 initNavigation();
 
 bindCopy($('#copy-email'), $('#contact-email'), $('#copy-status'), 'Correo copiado', 'Correo seleccionado');
+bindCopy($('#copy-discord'), $('#discord-user'), $('#discord-status'), 'Usuario copiado', 'Usuario seleccionado');
